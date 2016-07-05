@@ -39,9 +39,9 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `iconColor`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to white, which is [0xff0000ff](http://wiki.sa-mp.com/wiki/Colors_List).
 >  * `iconStyle`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
 >  * `maxHealth`: See [WOW_SetBossMaxHealth](#wow_setbossmaxhealth) with `keepHealthPercent` false. Defaults to 100000.0.
->  * `rangeDisplay`: See [WOW_SetBossDisplayRange](#wow_setbossdisplayrange). The range at which the boss's TextDraws should appear for a player. Defaults to 100.0.
->  * `rangeAggro`: See [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` false. The range at which a player aggros the boss. Defaults to 20.0.
->  * `displayIfDead`: See [WOW_SetBossDisplayIfDead](#wow_setbossdisplayifdead). Display the boss's TextDraws when he is dead. Defaults to true.
+>  * `rangeDisplay`: See [WOW_SetBossDisplayRange](#wow_setbossdisplayrange). Defaults to 100.0.
+>  * `rangeAggro`: See [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` false.
+>  * `displayIfDead`: See [WOW_SetBossDisplayIfDead](#wow_setbossdisplayifdead). Defaults to true.
 >  * `currentHealth`: See [WOW_SetBossCurrentHealth](#wow_setbosscurrenthealth) with `keepHealthPercent` false. The current health the boss should have. Defaults to -1.0. Set to the `maxHealth` parameter if -1.0 is used.
 >  * `targetid`: See [WOW_SetBossTarget](#wow_setbosstarget) with `checkIfValid` false and  with `checkForAggroRange` false. The player the boss should attack. Defaults to INVALID_PLAYER_ID.
 >  * `moveType`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to MOVE_TYPE_SPRINT.
@@ -108,15 +108,17 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false); 
 #####WOW_SetBossMaxHealth
 >* **Description:** Set a boss's maximum health.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the maxHealth of.
 >  * `health`: The maxHealth to set. If a value <= 0 was given, it will be reset to 0 and the boss will die immediately.
->    * `Note`: When using very large values >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
->  * `bool:keepHealthPercent `: Defaults to false.
->    * `true`: This will update the boss's current health as well so that the boss keeps the same health percentage. For example: `maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4`.
+>    * `Note`: When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
+>  * `bool:keepHealthPercent `: Should currentHealth be adapted? Defaults to false.
+>     * `true`: This will update the boss's current health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
+>     * `false`: 
+>       1. `Value >= currentHealth`: This will not change the boss's current health. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth is still 200, percent is now 0.2.
+>       2. `Value < currentHealth`: This will as well lower the boss's current health to be equal to the value given, because a boss can't have more current health than maximum health. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 150, currentHealth will change to 150, percent is now 1.0.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -130,7 +132,14 @@ WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false);
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossDisplayRange(bossid, Float:range);
+#####WOW_SetBossDisplayRange
+>* **Description:** Set the range at which the boss's TextDraws should appear for a player.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the displayRange of.
+>  * `range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0 and the boss's TextDraws will never show.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossAggroRange
 >* **Description:** Get a boss's aggroRange.
@@ -141,7 +150,20 @@ WOW_SetBossDisplayRange(bossid, Float:range);
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossAggroRange(bossid, Float:range, bool:checkForTarget = false);
+#####WOW_SetBossAggroRange
+>* **Description:** Set the range at which a player aggros the boss.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the aggroRange of.
+>  * `range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0 and no player will take aggro from the boss by approaching him.
+>    * `Note`: If aggroRange is 0.0, a target can still be set with [WOW_SetBossTarget](#wow_setbosstarget). But the encounter will stop when his current target becomes invalid.
+>  * `checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
+>     * `true`: 
+>       1. `Target in range`: The target (if there is one) will keep aggro.
+>       2. `Target not in range`: The target (if there is one) will lose aggro.
+>     * `false`: The target (if there is one) will keep aggro.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossDisplayIfDead
 >* **Description:** Get a boss's displayIfDead.
@@ -152,7 +174,14 @@ WOW_SetBossAggroRange(bossid, Float:range, bool:checkForTarget = false);
 >  * `0`: The function executed successfully. DisplayIfDead is false.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossDisplayIfDead(bossid, bool:displayIfDead);
+#####WOW_SetBossDisplayIfDead
+>* **Description:** Set wether the boss's TextDraws should keep being shown to players when he is dead. 
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the displayIfDead of.
+>  * `displayIfDead`: True to keep displaying the TextDraws, false to do not.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossCurrentHealth
 >* **Description:** Get a boss's currentHealth.
@@ -163,7 +192,20 @@ WOW_SetBossDisplayIfDead(bossid, bool:displayIfDead);
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossCurrentHealth(bossid, Float:health, bool:keepHealthPercent = false);
+#####WOW_SetBossCurrentHealth
+>* **Description:** Set a boss's current health.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the currentHealth of.
+>  * `health`: The currentHealth to set. If a value == 0.0 was given, the boss will die immediately. If a value < 0.0 was given, it will be reset to the boss's maximum health.
+>    * `Note`: When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
+>  * `bool:keepHealthPercent `: Should maxHealth be adapted? Defaults to false.
+>     * `true`: This will update the boss's max health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> currentHealth is set to 400, maxHealth will change to 1000, percent is still 0.4.
+>     * `false`: 
+>       1. `Value <= maxHealth`: This will not change the boss's max health. For example: maxHealth 1500, currentHealth 600, percent is 0.4 ==> currentHealth set to 1000, maxHealth is still 1500, percent is now 0.66.
+>       2. `Value > maxHealth`: This will as well lower the boss's max health to be equal to the value given, because a boss can't have more current health than maximum health. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> currentHealth set to 600, maxHealth will change to 600, percent is now 1.0.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossTarget
 >* **Description:** Get a boss's target.
