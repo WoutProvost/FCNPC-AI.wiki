@@ -1,6 +1,9 @@
 #####WOW_USE_MAP_ANDREAS
 >* **Description**
+> plugin for bot z-position while moving.
 >* **Possible values**
+>** true: Use MapAndreas.
+>** false: Don't use MapAndreas.
 
 #####WOW_UPDATE_TIME
 >* **Description**
