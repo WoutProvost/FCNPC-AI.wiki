@@ -27,7 +27,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `name`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
 >* **Return values:**  
 >  * `Valid bossid`: The function executed successfully.
->  * `WOW_INVALID_BOSS_ID`: The function failed to execute. The boss limit (WOW_MAX_BOSSES) was reached, or FCNPC_Create failed.
+>  * `[WOW_INVALID_BOSS_ID](./Critical-defines)`: The function failed to execute. The boss limit (WOW_MAX_BOSSES) was reached, or FCNPC_Create failed.
 
 #####WOW_CreateBossFull
 >* **Description:** Creates a boss with customized settings.
@@ -70,7 +70,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Description:** Set a boss's fullName which is displayed in a TextDraw.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the fullName of.
->  * `name`: The name to set. Max length is [WOW_MAX_BOSS_FULL_NAME](https://github.com/WoutProvost/FCNPC-Boss/wiki/Boss-defines#wow_max_boss_full_name). If a [null string](./Critical-defines) or WOW_INVALID_STRING is given, this will be set to be the same as the playerName. To give the boss no name, use "".
+>  * `name`: The name to set. Max length is [WOW_MAX_BOSS_FULL_NAME](https://github.com/WoutProvost/FCNPC-Boss/wiki/Boss-defines#wow_max_boss_full_name). If a [null string](./Critical-defines) or [WOW_INVALID_STRING](./Critical-defines) is given, this will be set to be the same as the playerName. To give the boss no name, use "".
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
