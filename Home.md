@@ -1,4 +1,4 @@
-#Reference
+Everything in the include is prefixed with "WOW_".
 * [Critical defines](./Critical-defines)
 * [General defines](./General-defines)
 * [Boss defines](./Boss-defines)
