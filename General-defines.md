@@ -19,13 +19,13 @@ If a define should be changed from its default value, [redefine](https://wiki.sa
 >  * `any negative integer or 0`: Don't show castbar extra.
 >* **Default:** 1000
 
-#####WOW_DECIMAL_MARK[link to decimal_mark]
+#####WOW_DECIMAL_MARK
 >* **Description:** The decimal mark that should be used in floats. If `'.'` is used this also sets the [number separator](https://en.wikipedia.org/wiki/Decimal_mark#Digit_grouping) to `','`. If any other value is used, the number separator will be `'.'`.
 >* **Possible values:** Any character, within ''.
 >* **Default:** '.'
 
 #####WOW_SHORTEN_HEALTH
->* **Description:** Shorten the displayed boss health to K when above 999 and to M when above 999999. Both will be a displayed as a float with 2 decimals. So if the [decimal mark][link to decimal_mark] is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the health will always be displayed as an integer.
+>* **Description:** Shorten the displayed boss health to K when above 999 and to M when above 999999. Both will be a displayed as a float with 2 decimals. So if the [decimal mark]() is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the health will always be displayed as an integer.
 >* **Possible values:** 
 >  * `true`: Use shortened boss health.
 >  * `false`: Don't use shortened boss health.
