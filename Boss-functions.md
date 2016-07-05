@@ -61,7 +61,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the fullname of.
 >  * `name`: An array into which to store the name, passed by reference.
->  * `len`: The length of the string that should be stored. Recommended to be [https://github.com/WoutProvost/FCNPC-Boss/wiki/Boss-defines#wow_max_boss_full_name](WOW_MAX_BOSS_FULL_NAME);
+>  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_BOSS_FULL_NAME](https://github.com/WoutProvost/FCNPC-Boss/wiki/Boss-defines#wow_max_boss_full_name).
 >* **Return values:**  
 >  * `Fullname length`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
