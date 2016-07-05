@@ -56,7 +56,40 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
 >* **Return values:** See [WOW_CreateBoss](#wow_createboss).
 
+#####WOW_GetBossFullName
+>* **Description:** Get a boss's fullname.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the fullname of.
+>  * `name`: An array into which to store the name, passed by reference.
+>  * `len`: The length of the string that should be stored. Recommended to be [https://github.com/WoutProvost/FCNPC-Boss/wiki/Boss-defines#wow_max_boss_full_name](WOW_MAX_BOSS_FULL_NAME);
+>* **Return values:**  
+>  * `Fullname length`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 WOW_GetBossFullName(bossid, name[], len);
 WOW_SetBossFullName(bossid, name[]);
 WOW_GetBossMapiconInfo(bossid, &iconid, &iconMarker, &iconColor, &iconStyle);
 WOW_SetBossMapiconInfo(bossid, iconid, iconMarker, iconColor, iconStyle);
+WOW_GetBossMaxHealth(bossid, &Float:health);
+WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false);
+WOW_GetBossDisplayRange(bossid, &Float:range);
+WOW_SetBossDisplayRange(bossid, Float:range);
+WOW_GetBossAggroRange(bossid, &Float:range);
+WOW_SetBossAggroRange(bossid, Float:range, bool:checkForTarget = false);
+WOW_GetBossDisplayIfDead(bossid);
+WOW_SetBossDisplayIfDead(bossid, bool:displayIfDead);
+WOW_GetBossCurrentHealth(bossid, &Float:health);
+WOW_SetBossCurrentHealth(bossid, Float:health, bool:keepHealthPercent = false);
+WOW_GetBossTarget(bossid);
+WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkForAggroRange = false);
+WOW_GetBossMoveInfo(bossid, &type, &Float:speed, &Float:radius, &bool:setAngle);
+WOW_SetBossMoveInfo(bossid, type, Float:speed, Float:radius, bool:setAngle);
+WOW_GetBossRangedAttackInfo(bossid, &Float:attackDistance, &delay, &bool:setAngle);
+WOW_SetBossRangedAttackInfo(bossid, Float:attackDistance, delay, bool:setAngle);
+WOW_GetBossMeleeAttackInfo(bossid, &Float:attackDistance, &delay, &bool:useFightStyle);
+WOW_SetBossMeleeAttackInfo(bossid, Float:attackDistance, delay, bool:useFightStyle);
+WOW_GetBossNPCId(bossid);
+WOW_GetBossTextDraw(bossid, textdraw);
+WOW_GetBossCurrentHealthPercent(bossid);
+WOW_GetBossIdFromPlayerid(playerid);
+WOW_IsBossValidForPlayer(playerid, bossid);
