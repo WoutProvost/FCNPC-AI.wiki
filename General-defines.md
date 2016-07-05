@@ -20,7 +20,7 @@ If a define should be changed from its default value, [redefine](https://wiki.sa
 >* **Default:** 1000
 
 #####WOW_DECIMAL_MARK
->* **Description:** The decimal mark that should be used in floats. If ',' is used this also changes the number separator to '.' and vice versa.
+>* **Description:** The decimal mark that should be used in floats. If '.' is used this also sets the number separator to ','. If any other value is used, the number separator will be '.'.
 >* **Possible values:** Any character, within ''.
 >* **Default:** '.'
 
