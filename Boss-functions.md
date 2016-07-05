@@ -35,10 +35,10 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `name`: See [WOW_CreateBoss](#wow_createboss).
 >  * `fullname`: See [WOW_SetBossFullName](#wow_setbossfullname). Defaults to [WOW_INVALID_STRING](./Critical-defines).
 >  * `iconid`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [WOW_INVALID_ICON_ID](./Critical-defines).
->  * `iconMarker`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [23](https://wiki.sa-mp.com/wiki/MapIcons) (Skull or Loco marker).
+>  * `iconMarker`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
 >  * `iconColor`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to white, which is [0xff0000ff](http://wiki.sa-mp.com/wiki/Colors_List).
 >  * `iconStyle`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
->  * `maxHealth`: See [WOW_SetBossMaxHealth](#wow_setbossmaxhealth) with `keepHealthPercent` false. The maximum health the boss should have. Defaults to 100000.0.
+>  * `maxHealth`: See [WOW_SetBossMaxHealth](#wow_setbossmaxhealth) with `keepHealthPercent` false. Defaults to 100000.0.
 >  * `rangeDisplay`: See [WOW_SetBossDisplayRange](#wow_setbossdisplayrange). The range at which the boss's TextDraws should appear for a player. Defaults to 100.0.
 >  * `rangeAggro`: See [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` false. The range at which a player aggros the boss. Defaults to 20.0.
 >  * `displayIfDead`: See [WOW_SetBossDisplayIfDead](#wow_setbossdisplayifdead). Display the boss's TextDraws when he is dead. Defaults to true.
@@ -67,7 +67,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossFullName
->* **Description:** Set a boss's fullName which is displayed in a TextDraw.
+>* **Description:** Set a boss's full name which is displayed in a TextDraw.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the fullName of.
 >  * `name`: The name to set. Max length is [WOW_MAX_BOSS_FULL_NAME](./Boss-defines#wow_max_boss_full_name). If a [null string](./Critical-defines) or [WOW_INVALID_STRING](./Critical-defines) is given, this will be set to be the same as the playerName. To give the boss no name, use "".
@@ -108,7 +108,16 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false);
+WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false); 
+#####WOW_SetBossMaxHealth
+>* **Description:** Set a boss's maximum health.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the maxHealth of.
+>  * `health`: The maxHealth to set. If a value <= 0 was given, it will be reset to 0 and the boss will die immediately.
+>  * `bool:keepHealthPercent `: Defaults to false. If true was given, this will update the boss's current health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4. If false was given and the value given is >= the boss's current health, this will not change the boss's current health. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth is still 200, percent is now 0.2. If false was given and the value given is < the boss's current health, this will as well lower the boss's current health to be equal to the value given, because a boss can't have more current health than maximum health. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 150, currentHealth will change to 150, percent is now 1.0.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossDisplayRange
 >* **Description:** Get a boss's displayRange.
