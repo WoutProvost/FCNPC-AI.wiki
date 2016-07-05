@@ -1,8 +1,8 @@
 #####WOW_USE_MAP_ANDREAS
 >* **Description**: Use the MapAndreas plugin for npc z-position while moving.
 >* **Possible values**
-> * true: Use MapAndreas.
-> * false: Don't use MapAndreas.
+> * `true`: Use MapAndreas.
+> * `false`: Don't use MapAndreas.
 
 #####WOW_UPDATE_TIME
 >* **Description**
