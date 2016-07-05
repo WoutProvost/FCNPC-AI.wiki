@@ -188,8 +188,45 @@ WOW_SetBossRangedAttackInfo(bossid, distance, delay, bool:setAngle);
 
 WOW_SetBossMeleeAttackInfo(bossid, Float:attackDistance, delay, bool:useFightStyle);
 
-WOW_GetBossNPCId(bossid);
-WOW_GetBossTextDraw(bossid, textdraw);
-WOW_GetBossCurrentHealthPercent(bossid);
-WOW_GetBossIdFromPlayerid(playerid);
+#####WOW_GetBossNPCId
+>* **Description:** Get a boss's npcid/playerid.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the npcid of.
+>* **Return values:**  
+>  * `Valid playerid`: The function executed successfully.
+>  * `INVALID_PLAYER_ID`: The function failed to execute. An invalid bossid was given.
+
+#####WOW_GetBossTextDraw
+>* **Description:** Get one of a boss's TextDraw IDs.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the TextDraw of.
+>  * `textdraw`: The TextDraw of the boss.
+>* **Return values:**  
+>  * `Text:Valid TextDraw`: The function executed successfully.
+>  * `Text:INVALID_TEXT_DRAW`: The function failed to execute. An invalid bossid was given, or a textdraw < 0 was given, or a textdraw >= WOW_MAX_BOSS_TEXTDRAWS was given.
+
+#####WOW_GetBossCurrentHealthPercent
+>* **Description:** Get a boss's currentHealthPercent displayed in his TextDraw. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the currentHealthPercent of.
+>* **Return values:**  
+>  * `Valid percent`: The function executed successfully.
+>  * `-1`: The function failed to execute. An invalid bossid was given.
+
+#####WOW_GetBossIdFromPlayerid
+>* **Description:** Get a player's bossid.
+>* **Parameters:** 
+>  * `playerid`: The ID of the player to get the bossid of.
+>* **Return values:**  
+>  * `Valid bossid`: Player is a boss.
+>  * `WOW_INVALID_BOSS_ID`: Player is not a boss.
+
 WOW_IsBossValidForPlayer(playerid, bossid);
+#####WOW_IsBossValidForPlayer
+>* **Description:** Checks if a player is valid for a boss.
+>* **Parameters:** 
+>  * `playerid`: The ID of the player to check if he is valid for the bossid.
+>  * `bossid`: The ID of the boss to check the player for.
+>* **Return values:**  
+>  * `true`: The player is connected, the boss is valid, the player is not equal to the boss's npcid, (the boss is not dead or the boss's displayIfDead is true), (the player is no npc and his interior equals the boss's interior and his world equals the boss's world and his state is not equal to PLAYER_STATE_NONE and his state is not equal to PLAYER_STATE_WASTED and his state is not equal to PLAYER_STATE_SPAWNED and his state is not equal to PLAYER_STATE_SPECTATING) or (the player is an npc created with FCNPC and he is valid and he is spawned and he is not dead and his interior equals the boss's interior and his world equals the boss's world).
+>  * `false`: The player is not valid for the boss.
