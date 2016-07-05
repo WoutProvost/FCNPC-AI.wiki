@@ -66,11 +66,31 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `Fullname length`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_GetBossFullName(bossid, name[], len);
 WOW_SetBossFullName(bossid, name[]);
-WOW_GetBossMapiconInfo(bossid, &iconid, &iconMarker, &iconColor, &iconStyle);
+
+#####WOW_GetBossMapiconInfo
+>* **Description:** Get a boss's iconid, iconMarker, iconColor and iconStyle.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the fullname of.
+>  * `iconid`: The variable into which to store the iconid, passed by reference.
+>  * `iconMarker`: The variable into which to store the iconMarker, passed by reference.
+>  * `iconColor`: The variable into which to store the iconColor, passed by reference.
+>  * `iconStyle`: The variable into which to store the iconStyle, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossMapiconInfo(bossid, iconid, iconMarker, iconColor, iconStyle);
-WOW_GetBossMaxHealth(bossid, &Float:health);
+
+#####WOW_GetBossMaxHealth
+>* **Description:** Get a boss's iconid, iconMarker, iconColor and iconStyle.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the fullname of.
+>  * `health`: The variable into which to store the maxHealth, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false);
 WOW_GetBossDisplayRange(bossid, &Float:range);
 WOW_SetBossDisplayRange(bossid, Float:range);
