@@ -97,7 +97,7 @@ WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false);
 >* **Description:** Get a boss's displayRange.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the displayRange of.
->  * `Float:range`: The variable into which to store the displayRange, passed by reference.
+>  * `range`: The variable into which to store the displayRange, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -108,7 +108,7 @@ WOW_SetBossDisplayRange(bossid, Float:range);
 >* **Description:** Get a boss's aggroRange.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the aggroRange of.
->  * `Float:range`: The variable into which to store the aggroRange, passed by reference.
+>  * `range`: The variable into which to store the aggroRange, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -142,17 +142,52 @@ WOW_SetBossCurrentHealth(bossid, Float:health, bool:keepHealthPercent = false);
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the target of.
 >* **Return values:** 
->  * `Any valid playerid`: The function executed successfully. The boss has a target.
+>  * `Valid playerid`: The function executed successfully. The boss has a target.
 >  * `INVALID_PLAYER_ID`: The function executed successfully. The boss has no target.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
 WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkForAggroRange = false);
-WOW_GetBossMoveInfo(bossid, &type, &Float:speed, &Float:radius, &bool:setAngle);
+
+#####WOW_GetBossMoveInfo
+>* **Description:** Get a boss's moveType, moveSpeed, moveRadius and moveSetAngle.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the moveInfo of.
+>  * `moveType`: The variable into which to store the moveType, passed by reference.
+>  * `moveSpeed`: The variable into which to store the moveSpeed, passed by reference.
+>  * `moveRadius`: The variable into which to store the moveRadius, passed by reference.
+>  * `moveSetAngle`: The variable into which to store the moveSetAngle, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossMoveInfo(bossid, type, Float:speed, Float:radius, bool:setAngle);
-WOW_GetBossRangedAttackInfo(bossid, &Float:attackDistance, &delay, &bool:setAngle);
-WOW_SetBossRangedAttackInfo(bossid, Float:attackDistance, delay, bool:setAngle);
-WOW_GetBossMeleeAttackInfo(bossid, &Float:attackDistance, &delay, &bool:useFightStyle);
+
+#####WOW_GetBossRangedAttackInfo
+>* **Description:** Get a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the rangedAttackInfo of.
+>  * `distance`: The variable into which to store the rangedAttackDistance, passed by reference.
+>  * `delay`: The variable into which to store the rangedAttackDelay, passed by reference.
+>  * `setAngle`: The variable into which to store the rangedAttackSetAngle, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
+WOW_SetBossRangedAttackInfo(bossid, distance, delay, bool:setAngle);
+
+#####WOW_GetBossMeleeAttackInfo
+>* **Description:** Get a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the meleeAttackInfo of.
+>  * `distance`: The variable into which to store the meleeAttackDistance, passed by reference.
+>  * `delay`: The variable into which to store the meleeAttackDelay, passed by reference.
+>  * `useFightStyle`: The variable into which to store the useFightStyle, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossMeleeAttackInfo(bossid, Float:attackDistance, delay, bool:useFightStyle);
+
 WOW_GetBossNPCId(bossid);
 WOW_GetBossTextDraw(bossid, textdraw);
 WOW_GetBossCurrentHealthPercent(bossid);
