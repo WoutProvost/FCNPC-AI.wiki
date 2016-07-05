@@ -8,19 +8,19 @@
 #####WOW_UPDATE_TIME
 >* **Description:** 
 >* **Possible values:** 
->* **Default:** 
+>* **Default:** 50
 
 #####WOW_CAST_BAR_SHOW_EXTRA_TIME
 >* **Description:** 
 >* **Possible values:** 
->* **Default:** 
+>* **Default:** 1000
 
 #####WOW_DECIMAL_MARK
 >* **Description:** 
 >* **Possible values:** 
->* **Default:** 
+>* **Default:** '.'
 
 #####WOW_SHORTEN_HEALTH
 >* **Description:** 
 >* **Possible values:** 
->* **Default:** 
+>* **Default:** false
