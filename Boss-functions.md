@@ -33,7 +33,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Description:** Creates a boss with customized settings.
 >* **Parameters:** 
 >  * `name`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
->  * `fullname`: The name to display in the TextDraw. Defaults to WOW_INVALID_STRING. If a [null string](https://wiki.sa-mp.com/wiki/Isnull) or WOW_INVALID_STRING is given, this will be set to be the same as the `name` parameter.
+>  * `fullname`: The name to display in the TextDraw. Defaults to WOW_INVALID_STRING. If a [null string](../Critical-defines) or WOW_INVALID_STRING is given, this will be set to be the same as the `name` parameter.
 >  * `iconid`: See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) iconid. Defaults to WOW_INVALID_ICON_ID. If WOW_INVALID_ICON_ID is used, no mapicon will display.
 >  * `iconMarker`: See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) markertype. Defaults to 23 (Skull or Loco marker).
 >  * `iconColor`: See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) color. Defaults to 0xff0000ff (white).
@@ -58,3 +58,16 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Return values:**  
 >  * `Valid bossid`: The function executed successfully.
 >  * `WOW_INVALID_BOSS_ID`: The function failed to execute. The boss limit (WOW_MAX_BOSSES) was reached, or FCNPC_Create failed.
+
+#####WOW_GetBossFullName
+>* **Description:** Creates a boss with all settings as their default values.
+>* **Parameters:** 
+>  * `name`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
+>* **Return values:**  
+>  * `Valid bossid`: The function executed successfully.
+>  * `WOW_INVALID_BOSS_ID`: The function failed to execute. The boss limit (WOW_MAX_BOSSES) was reached, or FCNPC_Create failed.
+
+WOW_GetBossFullName(bossid, name[], len);
+WOW_SetBossFullName(bossid, name[]);
+WOW_GetBossMapiconInfo(bossid, &iconid, &iconMarker, &iconColor, &iconStyle);
+WOW_SetBossMapiconInfo(bossid, iconid, iconMarker, iconColor, iconStyle);
