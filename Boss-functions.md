@@ -114,7 +114,12 @@ WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false);
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the maxHealth of.
 >  * `health`: The maxHealth to set. If a value <= 0 was given, it will be reset to 0 and the boss will die immediately.
->  * `bool:keepHealthPercent `: Defaults to false. If true was given, this will update the boss's current health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4. If false was given and the value given is >= the boss's current health, this will not change the boss's current health. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth is still 200, percent is now 0.2. If false was given and the value given is < the boss's current health, this will as well lower the boss's current health to be equal to the value given, because a boss can't have more current health than maximum health. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 150, currentHealth will change to 150, percent is now 1.0.
+>  * `bool:keepHealthPercent `: Defaults to false. If true was given, this will update the boss's current health as well so that the boss keeps the same health percentage.
+    For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
+If false was given and the value given is >= the boss's current health, this will not change the boss's current health.
+    For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth is still 200, percent is now 0.2.
+If false was given and the value given is < the boss's current health, this will as well lower the boss's current health to be equal to the value given, because a boss can't have more current health than maximum health.
+    For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 150, currentHealth will change to 150, percent is now 1.0.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
