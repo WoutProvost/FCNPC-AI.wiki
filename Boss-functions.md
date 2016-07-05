@@ -33,7 +33,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Description:** Creates a boss with customized settings.
 >* **Parameters:** 
 >  * `name`: See [WOW_CreateBoss](#wow_createboss).
->  * `fullname`: See [WOW_SetBossFullName](#wow_setbossfullname). The name to display in the TextDraw. Defaults to WOW_INVALID_STRING. If a [null string](./Critical-defines) or WOW_INVALID_STRING is given, this will be set to be the same as the `name` parameter.
+>  * `fullname`: See [WOW_SetBossFullName](#wow_setbossfullname). Defaults to WOW_INVALID_STRING.
 >  * `iconid`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) iconid. Defaults to WOW_INVALID_ICON_ID. If WOW_INVALID_ICON_ID is used, no mapicon will display.
 >  * `iconMarker`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) markertype. Defaults to 23 (Skull or Loco marker).
 >  * `iconColor`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) color. Defaults to 0xff0000ff (white).
@@ -66,7 +66,14 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `FullName length`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossFullName(bossid, name[]);
+#####WOW_SetBossFullName
+>* **Description:** Set a boss's fullName which is displayed in a TextDraw.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the fullName of.
+>  * `name`: The name to set. Max length is [WOW_MAX_BOSS_FULL_NAME](https://github.com/WoutProvost/FCNPC-Boss/wiki/Boss-defines#wow_max_boss_full_name). If a [null string](./Critical-defines) or WOW_INVALID_STRING is given, this will be set to be the same as the playerName. To give the boss no name, use "".
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossMapiconInfo
 >* **Description:** Get a boss's iconid, iconMarker, iconColor and iconStyle.
