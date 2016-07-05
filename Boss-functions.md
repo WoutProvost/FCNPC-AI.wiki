@@ -34,10 +34,10 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Parameters:** 
 >  * `name`: See [WOW_CreateBoss](#wow_createboss).
 >  * `fullname`: See [WOW_SetBossFullName](#wow_setbossfullname). Defaults to [WOW_INVALID_STRING](./Critical-defines).
->  * `iconid`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) iconid. Defaults to [WOW_INVALID_ICON_ID](./Critical-defines). If WOW_INVALID_ICON_ID is used, no mapicon will display.
->  * `iconMarker`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) markertype. Defaults to 23 (Skull or Loco marker).
->  * `iconColor`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) color. Defaults to 0xff0000ff (white).
->  * `iconStyle`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) style. Defaults to MAPICON_LOCAL.
+>  * `iconid`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [WOW_INVALID_ICON_ID](./Critical-defines).
+>  * `iconMarker`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [23](https://wiki.sa-mp.com/wiki/MapIcons) (Skull or Loco marker).
+>  * `iconColor`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to white, which is [0xff0000ff](http://wiki.sa-mp.com/wiki/Colors_List).
+>  * `iconStyle`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
 >  * `maxHealth`: See [WOW_SetBossMaxHealth](#wow_setbossmaxhealth) with `keepHealthPercent` false. The maximum health the boss should have. Defaults to 100000.0.
 >  * `rangeDisplay`: See [WOW_SetBossDisplayRange](#wow_setbossdisplayrange). The range at which the boss's TextDraws should appear for a player. Defaults to 100.0.
 >  * `rangeAggro`: See [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` false. The range at which a player aggros the boss. Defaults to 20.0.
@@ -87,7 +87,17 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossMapiconInfo(bossid, iconid, iconMarker, iconColor, iconStyle);
+#####WOW_SetBossMapiconInfo
+>* **Description:** Set a boss's iconid, iconMarker, iconColor and iconStyle which will display on the map at the bosses position. See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If WOW_INVALID_ICON_ID is used, no mapicon will display.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the mapiconInfo of.
+>  * `iconid`: The iconid to set.
+>  * `iconMarker`: The iconMarker to set.
+>  * `iconColor`: The iconColor to set.
+>  * `iconStyle`: The iconStyle to set.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossMaxHealth
 >* **Description:** Get a boss's maxHealth.
