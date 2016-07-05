@@ -125,9 +125,27 @@ WOW_SetBossAggroRange(bossid, Float:range, bool:checkForTarget = false);
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
 WOW_SetBossDisplayIfDead(bossid, bool:displayIfDead);
-WOW_GetBossCurrentHealth(bossid, &Float:health);
+
+#####WOW_GetBossCurrentHealth
+>* **Description:** Get a boss's currentHealth.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the currentHealth of.
+>  * `health`: The variable into which to store the currentHealth, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossCurrentHealth(bossid, Float:health, bool:keepHealthPercent = false);
-WOW_GetBossTarget(bossid);
+
+#####WOW_GetBossTarget
+>* **Description:** Get a boss's target.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the target of.
+>* **Return values:** 
+>  * `Any valid playerid`: The function executed successfully. The boss has a target.
+>  * `INVALID_PLAYER_ID`: The function executed successfully. The boss has no target.
+>  * `-1`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkForAggroRange = false);
 WOW_GetBossMoveInfo(bossid, &type, &Float:speed, &Float:radius, &bool:setAngle);
 WOW_SetBossMoveInfo(bossid, type, Float:speed, Float:radius, bool:setAngle);
