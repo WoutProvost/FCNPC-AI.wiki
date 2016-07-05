@@ -1,4 +1,4 @@
-If a define should be changed from its default value, [redefined](https://wiki.sa-mp.com/wiki/Keywords:Directives#.23define) it before `#include <WOW>`.
+If a define should be changed from its default value, [redefine](https://wiki.sa-mp.com/wiki/Keywords:Directives#.23define) it before `#include <WOW>`.
 
 #####WOW_USE_MAP_ANDREAS
 >* **Description:** Use the MapAndreas plugin for npc z-position while moving.
@@ -20,7 +20,7 @@ If a define should be changed from its default value, [redefined](https://wiki.s
 >* **Default:** 1000
 
 #####WOW_DECIMAL_MARK
->* **Description:** The decimal mark that should be used in floats.
+>* **Description:** The decimal mark that should be used in floats. If This also changes the number separator.
 >* **Possible values:** Any character, within ''.
 >* **Default:** '.'
 
