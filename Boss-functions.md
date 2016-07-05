@@ -32,7 +32,7 @@ All setters update the functionality without the need of recreating the boss/spe
 #####WOW_CreateBossFull
 >* **Description:** Creates a boss with customized settings.
 >* **Parameters:** 
->  * `name`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
+>  * `name`: See [WOW_CreateBoss](WOW_CreateBoss).
 >  * `fullname`: The name to display in the TextDraw. Defaults to WOW_INVALID_STRING. If a [null string](./Critical-defines) or WOW_INVALID_STRING is given, this will be set to be the same as the `name` parameter.
 >  * `iconid`: See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) iconid. Defaults to WOW_INVALID_ICON_ID. If WOW_INVALID_ICON_ID is used, no mapicon will display.
 >  * `iconMarker`: See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) markertype. Defaults to 23 (Skull or Loco marker).
