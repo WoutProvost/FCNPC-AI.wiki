@@ -1,10 +1,10 @@
 #Reference
 * [General defines](./General-defines)
-* Boss defines
-* Spell defines
-* Boss functions
-* Spell functions
-* Boss callbacks
-* Spell callbacks
-* Spell types
-* Percent types
+* [Boss defines](./Boss-defines)
+* [Spell defines](./Spell-defines)
+* [Boss functions](./Boss-functions)
+* [Spell functions](./Spell-functions)
+* [Boss callbacks](./Boss-callbacks)
+* [Spell callbacks](./Spell-callbacks)
+* [Spell types](./Spell-types)
+* [Percent types](./Percent-types)
