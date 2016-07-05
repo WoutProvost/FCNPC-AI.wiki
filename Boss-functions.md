@@ -57,13 +57,13 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Return values:** See [WOW_CreateBoss](#wow_createboss).
 
 #####WOW_GetBossFullName
->* **Description:** Get a boss's fullname.
+>* **Description:** Get a boss's fullName.
 >* **Parameters:** 
->  * `bossid`: The ID of the boss to get the fullname of.
->  * `name`: An array into which to store the name, passed by reference.
+>  * `bossid`: The ID of the boss to get the fullName of.
+>  * `name`: An array into which to store the fullName, passed by reference.
 >  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_BOSS_FULL_NAME](https://github.com/WoutProvost/FCNPC-Boss/wiki/Boss-defines#wow_max_boss_full_name).
 >* **Return values:**  
->  * `Fullname length`: The function executed successfully.
+>  * `fullName length`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 WOW_SetBossFullName(bossid, name[]);
@@ -71,7 +71,7 @@ WOW_SetBossFullName(bossid, name[]);
 #####WOW_GetBossMapiconInfo
 >* **Description:** Get a boss's iconid, iconMarker, iconColor and iconStyle.
 >* **Parameters:** 
->  * `bossid`: The ID of the boss to get the fullname of.
+>  * `bossid`: The ID of the boss to get the mapiconInfo of.
 >  * `iconid`: The variable into which to store the iconid, passed by reference.
 >  * `iconMarker`: The variable into which to store the iconMarker, passed by reference.
 >  * `iconColor`: The variable into which to store the iconColor, passed by reference.
@@ -83,20 +83,47 @@ WOW_SetBossFullName(bossid, name[]);
 WOW_SetBossMapiconInfo(bossid, iconid, iconMarker, iconColor, iconStyle);
 
 #####WOW_GetBossMaxHealth
->* **Description:** Get a boss's iconid, iconMarker, iconColor and iconStyle.
+>* **Description:** Get a boss's maxHealth.
 >* **Parameters:** 
->  * `bossid`: The ID of the boss to get the fullname of.
+>  * `bossid`: The ID of the boss to get the maxHealth of.
 >  * `health`: The variable into which to store the maxHealth, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false);
-WOW_GetBossDisplayRange(bossid, &Float:range);
+
+#####WOW_GetBossDisplayRange
+>* **Description:** Get a boss's displayRange.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the displayRange of.
+>  * `Float:range`: The variable into which to store the displayRange, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossDisplayRange(bossid, Float:range);
-WOW_GetBossAggroRange(bossid, &Float:range);
+
+#####WOW_GetBossAggroRange
+>* **Description:** Get a boss's aggroRange.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the aggroRange of.
+>  * `Float:range`: The variable into which to store the aggroRange, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossAggroRange(bossid, Float:range, bool:checkForTarget = false);
-WOW_GetBossDisplayIfDead(bossid);
+
+#####WOW_GetBossDisplayIfDead
+>* **Description:** Get a boss's displayIfDead.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the displayIfDead of.
+>* **Return values:** 
+>  * `1`: The function executed successfully. DisplayIfDead is true.
+>  * `0`: The function executed successfully. DisplayIfDead is false.
+>  * `-1`: The function failed to execute. An invalid bossid was given.
+
 WOW_SetBossDisplayIfDead(bossid, bool:displayIfDead);
 WOW_GetBossCurrentHealth(bossid, &Float:health);
 WOW_SetBossCurrentHealth(bossid, Float:health, bool:keepHealthPercent = false);
