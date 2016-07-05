@@ -1,5 +1,5 @@
 #Reference
-* General defines
+* [General defines](./General-defines)
 * Boss defines
 * Spell defines
 * Boss functions
