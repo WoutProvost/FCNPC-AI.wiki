@@ -52,20 +52,10 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `Float:rangedAttackDistance`: See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 20.0.
 >  * `rangedAttackDelay`: See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.
 >  * `rangedAttackSetAngle`: See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
->  * `meleeAttackDistance`: See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to 1.0.
->  * `meleeAttackDelay`: See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to -1.
->  * `meleeAttackUseFightStyle`: See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
->* **Return values:**  
->  * `Valid bossid`: The function executed successfully.
->  * `WOW_INVALID_BOSS_ID`: The function failed to execute. The boss limit (WOW_MAX_BOSSES) was reached, or FCNPC_Create failed.
-
-#####WOW_GetBossFullName
->* **Description:** Creates a boss with all settings as their default values.
->* **Parameters:** 
->  * `name`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
->* **Return values:**  
->  * `Valid bossid`: The function executed successfully.
->  * `WOW_INVALID_BOSS_ID`: The function failed to execute. The boss limit (WOW_MAX_BOSSES) was reached, or FCNPC_Create failed.
+>  * `meleeAttackDistance`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to 1.0.
+>  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to -1.
+>  * `meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
+>* **Return values:** See [WOW_CreateBoss](#wow_createboss).
 
 WOW_GetBossFullName(bossid, name[], len);
 WOW_SetBossFullName(bossid, name[]);
