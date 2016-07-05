@@ -114,12 +114,9 @@ WOW_SetBossMaxHealth(bossid, Float:health, bool:keepHealthPercent = false);
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the maxHealth of.
 >  * `health`: The maxHealth to set. If a value <= 0 was given, it will be reset to 0 and the boss will die immediately.
->   * `Note`: When using very large values >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
+>    * `Note`: When using very large values >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 >  * `bool:keepHealthPercent `: Defaults to false.
->   * `true`: This will update the boss's current health as well so that the boss keeps the same health percentage. For example: `maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4`.
->   * `false`: 
->    * `Value >= currentHealth`: This will not change the boss's current health. For example: `maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth is still 200, percent is now 0.2`.
->    * `Value < currentHealth`: This will as well lower the boss's current health to be equal to the value given, because a boss can't have more current health than maximum health. For example: `maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 150, currentHealth will change to 150, percent is now 1.0`.
+>    * `true`: This will update the boss's current health as well so that the boss keeps the same health percentage. For example: `maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4`.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
