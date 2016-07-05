@@ -1,5 +1,5 @@
 #Reference
-* [Invalid defines](./Invalid-defines)
+* [Critical defines](./Critical-defines)
 * [General defines](./General-defines)
 * [Boss defines](./Boss-defines)
 * [Spell defines](./Spell-defines)
