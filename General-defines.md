@@ -25,7 +25,7 @@ If a define should be changed from its default value, [redefine](https://wiki.sa
 >* **Default:** '.'
 
 #####WOW_SHORTEN_HEALTH
->* **Description:** Shorten the displayed boss health to K when above 999 and to M when above 999999. Both will be a displayed as a float with 2 decimals. So if the [decimal mark]() is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the health will always be displayed as an integer.
+>* **Description:** Shorten the displayed boss health to K when above 999 and to M when above 999999. Both will be a displayed as a float with 2 decimals. So if the [decimal mark](#wow_decimal_mark) is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the health will always be displayed as an integer.
 >* **Possible values:** 
 >  * `true`: Use shortened boss health.
 >  * `false`: Don't use shortened boss health.
