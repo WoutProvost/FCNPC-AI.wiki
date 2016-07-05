@@ -1,23 +1,27 @@
+If a define should be changed from its default value, redefined it before `#include <WOW>`.
+
 #####WOW_USE_MAP_ANDREAS
 >* **Description:** Use the MapAndreas plugin for npc z-position while moving.
->* **Possible values:**
+>* **Possible values:** 
 >  * `true`: Use MapAndreas. Make sure you have the [plugin](http://forum.sa-mp.com/showthread.php?t=275492) installed. `#include <MapAndreas>` is done automatically in the script.
 >  * `false`: Don't use MapAndreas.
 >* **Default:** true
 
 #####WOW_UPDATE_TIME
->* **Description:** The amount in ms everything gets updated (show or hide textdraws, show or hide mapicon, increase boss cast progress, increase boss show castbar extra progress, set or unset boss target, boss attack or stop attack target, boss move or stop moving to target).
+>* **Description:** The amount in ms everything gets updated (show or hide textdraws, show or hide mapicon, increase boss cast progress, increase boss show castbar extra progress, set or unset boss target, boss attack or stop attacking target, boss move or stop moving to target).
 >* **Possible values:** See [SetTimer](https://wiki.sa-mp.com/wiki/SetTimer) interval.
 >* **Default:** 50
 
 #####WOW_CAST_BAR_SHOW_EXTRA_TIME
->* **Description:** 
+>* **Description:** The amount in ms to continue to show the castbar after the cast has finished. If a new spell is cast while the castbar is shown extra, the castbar will be reset and will show the new values.
 >* **Possible values:** 
+>  * `any positive`: Show castbar extra.
+>  * `any negative integer or 0`: Don't show castbar extra.
 >* **Default:** 1000
 
 #####WOW_DECIMAL_MARK
->* **Description:** 
->* **Possible values:** 
+>* **Description:** The decimal mark that should be used in floats.
+>* **Possible values:** Any character, within ''.
 >* **Default:** '.'
 
 #####WOW_SHORTEN_HEALTH
