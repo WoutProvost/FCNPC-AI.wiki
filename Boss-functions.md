@@ -63,7 +63,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `name`: An array into which to store the fullName, passed by reference.
 >  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_BOSS_FULL_NAME](https://github.com/WoutProvost/FCNPC-Boss/wiki/Boss-defines#wow_max_boss_full_name).
 >* **Return values:**  
->  * `fullName length`: The function executed successfully.
+>  * `FullName length`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 WOW_SetBossFullName(bossid, name[]);
