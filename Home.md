@@ -1,5 +1,7 @@
 #Reference
-* Defines
+* General defines
+* Boss defines
+* Spell defines
 * Boss functions
 * Spell functions
 * Boss callbacks
