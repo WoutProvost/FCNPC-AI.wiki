@@ -12,5 +12,5 @@ If a define should be changed from its default value, [redefine](https://wiki.sa
 
 #####WOW_MAX_SPELL_INFO
 >* **Description:** The maximum amount of characters a spell info can be.
->* **Possible values:** Any valid [textdraw string length](https://wiki.sa-mp.com/wiki/Limits).
+>* **Possible values:** Any valid [text output size](https://wiki.sa-mp.com/wiki/Limits).
 >* **Default:** 144
