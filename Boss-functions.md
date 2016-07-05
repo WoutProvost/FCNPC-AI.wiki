@@ -38,23 +38,23 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `iconMarker`: See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) markertype. Defaults to 23 (Skull or Loco marker).
 >  * `iconColor`: See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) color. Defaults to 0xff0000ff (white).
 >  * `iconStyle`: See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon) style. Defaults to MAPICON_LOCAL.
->  * `maxHealth`: Defaults to 100000.0.
->  * `rangeDisplay`: Defaults to 100.0.
->  * `rangeAggro`: Defaults to 20.0.
->  * `displayIfDead`: Defaults to true.
->  * `currentHealth`: Defaults to -1.0. Set to the `maxHealth` parameter if -1.0 is used.
->  * `targetid`: Defaults to INVALID_PLAYER_ID.
->  * `checkForAggroRange`: Defaults to false.
->  * `moveType`: Defaults to MOVE_TYPE_SPRINT.
->  * `moveSpeed`: Defaults to 0.5.
->  * `moveRadius`: Defaults to 0.0.
->  * `bool:moveSetAngle`: Defaults to true.
->  * `Float:rangedAttackDistance`: Defaults to 20.0.
->  * `rangedAttackDelay`: Defaults to 0.
->  * `rangedAttackSetAngle`: Defaults to true.
->  * `meleeAttackDistance`: Defaults to 1.0.
->  * `meleeAttackDelay`: Defaults to -1.
->  * `meleeAttackUseFightStyle`: Defaults to true.
+>  * `maxHealth`: The maximum health the boss should have. Defaults to 100000.0.
+>  * `rangeDisplay`: The range at which the boss's TextDraws should appear for a player. Defaults to 100.0.
+>  * `rangeAggro`: The range at which a player aggros the boss. Defaults to 20.0.
+>  * `displayIfDead`: Display the boss's TextDraws when he is dead. Defaults to true.
+>  * `currentHealth`: The current health the boss should have. Defaults to -1.0. Set to the `maxHealth` parameter if -1.0 is used.
+>  * `targetid`: The player the boss should attack. Defaults to INVALID_PLAYER_ID.
+>  * `checkForAggroRange`: Check if the target is within the `aggroRange` parameter. Defaults to false.
+>  * `moveType`: See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to MOVE_TYPE_SPRINT.
+>  * `moveSpeed`: See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.5.
+>  * `moveRadius`: See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.0.
+>  * `bool:moveSetAngle`: See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
+>  * `Float:rangedAttackDistance`: See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 20.0.
+>  * `rangedAttackDelay`: See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.
+>  * `rangedAttackSetAngle`: See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
+>  * `meleeAttackDistance`: See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to 1.0.
+>  * `meleeAttackDelay`: See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to -1.
+>  * `meleeAttackUseFightStyle`: See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
 >* **Return values:**  
 >  * `Valid bossid`: The function executed successfully.
 >  * `WOW_INVALID_BOSS_ID`: The function failed to execute. The boss limit (WOW_MAX_BOSSES) was reached, or FCNPC_Create failed.
