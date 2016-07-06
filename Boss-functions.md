@@ -225,21 +225,21 @@ WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkIfStrea
 >  * `checkIfValid `: Should there be checked if this new target is valid for the boss? Defaults to false.
 >     * `true`: 
 >       1. `Target valid`: The target will possibly be set to the new target. See `checkifstreamedin` for further outcome.
->       2. `Target not valid`: The will not be set and the old target (if there is one) will keep aggro.
->     * `false`: The will not be set and the old target (if there is one) will keep aggro.
+>       2. `Target not valid`: The target will not be set and the old target (if there is one) will keep aggro.
+>     * `false`: The target will not be set and the old target (if there is one) will keep aggro.
 >  * `checkIfStreamedIn `: Should there be checked if this new target is streamed in for the boss? Defaults to false.
 >     * `true`: 
 >       1. `Target streamed in`: The target will possibly be set to the new target. See `checkForAggroRange` for further outcome.
->       2. `Target not streamed in`: The will not be set and the old target (if there is one) will keep aggro.
->     * `false`: The will not be set and the old target (if there is one) will keep aggro.
+>       2. `Target not streamed in`: The target will not be set and the old target (if there is one) will keep aggro.
+>     * `false`: The target will not be set and the old target (if there is one) will keep aggro.
 >  * `checkForAggroRange`: Should there be checked if this new target is within the aggroRange? Defaults to false.
 >     * `true`: 
->       1. `Target in range`: The old target (if there is one) will lose aggro. The target will be set to the new target and the new target will get aggro.
->       2. `Target not in range`: The will not be set and the old target (if there is one) will keep aggro.
->     * `false`: The will not be set and the old target (if there is one) will keep aggro.
+>       1. `Target in range`: The old target (if there is one) will lose aggro. The target will be set to the new target and the new target will get aggro. If there was no target before, the encounter will start. If the new target is INVALID_PLAYER_ID, the encounter will stop.
+>       2. `Target not in range`: The target will not be set and the old target (if there is one) will keep aggro.
+>     * `false`: The target will not be set and the old target (if there is one) will keep aggro.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid bossid was given, or the boss's npcid was equal to playerid, or an invalid playerid was given when `checkIfValid` was true, or an the player was not streamed in when `checkIfStreamedIn` was true, or the player was not in aggro range when `checkForAggroRange` was true.
+>  * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or an invalid playerid was given when `checkIfValid` was true, or the player was not streamed in when `checkIfStreamedIn` was true, or the player was not in aggro range when `checkForAggroRange` was true.
 
 #####WOW_GetBossMoveInfo
 >* **Description:** Get a boss's moveType, moveSpeed, moveRadius and moveSetAngle.
