@@ -42,8 +42,8 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `rangeDisplay`: See [WOW_SetBossDisplayRange](#wow_setbossdisplayrange). Defaults to 100.0.
 >  * `rangeAggro`: See [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` false.
 >  * `displayIfDead`: See [WOW_SetBossDisplayIfDead](#wow_setbossdisplayifdead). Defaults to true.
->  * `currentHealth`: See [WOW_SetBossCurrentHealth](#wow_setbosscurrenthealth) with `keepHealthPercent` false. The current health the boss should have. Defaults to -1.0. Set to the `maxHealth` parameter if -1.0 is used.
->  * `targetid`: See [WOW_SetBossTarget](#wow_setbosstarget) with `checkIfValid` false and  with `checkForAggroRange` false. The player the boss should attack. Defaults to INVALID_PLAYER_ID.
+>  * `currentHealth`: See [WOW_SetBossCurrentHealth](#wow_setbosscurrenthealth) with `keepHealthPercent` false. Defaults to -1.0.
+>  * `targetid`: See [WOW_SetBossTarget](#wow_setbosstarget) with `checkIfValid` false and with `checkIfStreamedIn ` false and with `checkForAggroRange` false. Defaults to INVALID_PLAYER_ID.
 >  * `moveType`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to MOVE_TYPE_SPRINT.
 >  * `moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.5.
 >  * `moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.0.
@@ -216,7 +216,30 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `INVALID_PLAYER_ID`: The function executed successfully. The boss has no target.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkForAggroRange = false);
+WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkIfStreamedIn = false, bool:checkForAggroRange = false);
+#####WOW_SetBossTarget
+>* **Description:** Set boss's target which he will move to and attack.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the aggroRange of.
+>  * `playerid`: The target to set. Can be INVALID_PLAYER_ID if `checkIfValid` is false.
+>  * `checkIfValid `: Should there be checked if this new target is valid for the boss? Defaults to false.
+>     * `true`: 
+>       1. `Target valid`: The target will possibly be set to the new target. See `checkifstreamedin` for further outcome.
+>       2. `Target not valid`: The will not be set and the old target (if there is one) will keep aggro.
+>     * `false`: The will not be set and the old target (if there is one) will keep aggro.
+>  * `checkIfStreamedIn `: Should there be checked if this new target is streamed in for the boss? Defaults to false.
+>     * `true`: 
+>       1. `Target streamed in`: The target will possibly be set to the new target. See `checkForAggroRange` for further outcome.
+>       2. `Target not streamed in`: The will not be set and the old target (if there is one) will keep aggro.
+>     * `false`: The will not be set and the old target (if there is one) will keep aggro.
+>  * `checkForAggroRange`: Should there be checked if this new target is within the aggroRange? Defaults to false.
+>     * `true`: 
+>       1. `Target in range`: The old target (if there is one) will lose aggro. The target will be set to the new target and the new target will get aggro.
+>       2. `Target not in range`: The will not be set and the old target (if there is one) will keep aggro.
+>     * `false`: The will not be set and the old target (if there is one) will keep aggro.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given, or the boss's npcid was equal to playerid, or an invalid playerid was given when `checkIfValid` was true, or an the player was not streamed in when `checkIfStreamedIn` was true, or the player was not in aggro range when `checkForAggroRange` was true.
 
 #####WOW_GetBossMoveInfo
 >* **Description:** Get a boss's moveType, moveSpeed, moveRadius and moveSetAngle.
@@ -291,7 +314,6 @@ WOW_SetBossMeleeAttackInfo(bossid, Float:attackDistance, delay, bool:useFightSty
 >  * `Valid bossid`: Player is a boss.
 >  * `WOW_INVALID_BOSS_ID`: Player is not a boss.
 
-WOW_IsBossValidForPlayer(playerid, bossid);
 #####WOW_IsBossValidForPlayer
 >* **Description:** Checks if a player is valid for a boss.
 >* **Parameters:** 
