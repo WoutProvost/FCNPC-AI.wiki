@@ -44,16 +44,16 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `displayIfDead`: See [WOW_SetBossDisplayIfDead](#wow_setbossdisplayifdead). Defaults to true.
 >  * `currentHealth`: See [WOW_SetBossCurrentHealth](#wow_setbosscurrenthealth) with `keepHealthPercent` false. Defaults to -1.0.
 >  * `targetid`: See [WOW_SetBossTarget](#wow_setbosstarget) with `checkForAggroRange` false. Defaults to INVALID_PLAYER_ID.
->  * `moveType`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to MOVE_TYPE_SPRINT.
->  * `moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.5.
->  * `moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.0.
->  * `moveSetAngle`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
->  * `rangedAttackDistance`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 20.0.
->  * `rangedAttackDelay`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to 0.
->  * `rangedAttackSetAngle`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
->  * `meleeAttackDistance`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to 1.0.
->  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to -1.
->  * `meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives). Defaults to true.
+>  * `moveType`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to MOVE_TYPE_SPRINT.
+>  * `moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.5.
+>  * `moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.0.
+>  * `moveSetAngle`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to true.
+>  * `rangedAttackDistance`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 20.0.
+>  * `rangedAttackDelay`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 0.
+>  * `rangedAttackSetAngle`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to true.
+>  * `meleeAttackDistance`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to 1.0.
+>  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to -1.
+>  * `meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to true.
 >* **Return values:** See [WOW_CreateBoss](#wow_createboss).
 
 #####WOW_GetBossFullName
@@ -216,7 +216,6 @@ All setters update the functionality without the need of recreating the boss/spe
 >  * `INVALID_PLAYER_ID`: The function executed successfully. The boss has no target.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkIfStreamedIn = false, bool:checkForAggroRange = false);
 #####WOW_SetBossTarget
 >* **Description:** Set boss's target which he will move to and attack.
 >* **Parameters:** 
@@ -226,7 +225,7 @@ WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkIfStrea
 >     * `true`: 
 >       1. `Target in range`: The old target (if there is one) will lose aggro. The target will be set to the new target and the new target will get aggro. If there was no target before, the encounter will start. If the new target is INVALID_PLAYER_ID, the encounter will stop.
 >       2. `Target not in range`: The target will not be set and the old target (if there is one) will keep aggro.
->     * `false`: The old target (if there is one) will lose aggro. The target will be set to the new target and the new target will get aggro. If there was no target before, the encounter will start. If the new target is INVALID_PLAYER_ID, the encounter will stop.
+>     * `false`: See `Target in range`.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or the player was not in aggro range when `checkForAggroRange` was true, or the player was invalid for the boss, or the player was not streamed in for the boss.
@@ -243,7 +242,17 @@ WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkIfStrea
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossMoveInfo(bossid, type, Float:speed, Float:radius, bool:setAngle);
+#####WOW_SetBossMoveInfo
+>* **Description:** Set a boss's moveType, moveSpeed, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the moveInfo of.
+>  * `type`: The moveType to set.
+>  * `speed`: The moveSpeed to set.
+>  * `radius`: The moveRadius to set.
+>  * `setAngle`: The moveSetAngle to set.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossRangedAttackInfo
 >* **Description:** Get a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle.
@@ -256,7 +265,16 @@ WOW_SetBossMoveInfo(bossid, type, Float:speed, Float:radius, bool:setAngle);
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossRangedAttackInfo(bossid, distance, delay, bool:setAngle);
+#####WOW_SetBossRangedAttackInfo
+>* **Description:** Set a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the rangedAttackInfo of.
+>  * `distance`: The rangedAttackDistance to set.
+>  * `delay`: The rangedAttackDelay to set.
+>  * `setAngle`: The rangedAttackSetAngle to set.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossMeleeAttackInfo
 >* **Description:** Get a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle.
@@ -269,7 +287,16 @@ WOW_SetBossRangedAttackInfo(bossid, distance, delay, bool:setAngle);
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-WOW_SetBossMeleeAttackInfo(bossid, Float:attackDistance, delay, bool:useFightStyle);
+#####WOW_SetBossMeleeAttackInfo
+>* **Description:** Set a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the meleeAttackInfo of.
+>  * `distance`: The meleeAttackDistance to set.
+>  * `delay`: The meleeAttackDelay to set.
+>  * `useFightStyle `: The useFightStyle to set.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossNPCId
 >* **Description:** Get a boss's npcid/playerid.
