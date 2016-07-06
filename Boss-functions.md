@@ -1,4 +1,7 @@
-All setters update the functionality without the need of recreating the boss/spell, the change gets executed immediately and any functionality that uses the feature gets updated automatically.
+* All setters update the functionality without the need of recreating the boss/spell, the change gets executed immediately and any functionality that uses the feature gets updated automatically.
+* All textdraws are hidden for a player if that player dies.
+* A player will aggro a boss with no target, if the player shoots him from afar.
+* A player will lose aggro from a boss if the boss streames out for that player.
 
 #####WOW_IsValidBoss
 >* **Description:** Checks if a boss is created.
@@ -155,7 +158,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the aggroRange of.
 >  * `range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0 and no player will take aggro from the boss by approaching him.
->    * `Note`: If aggroRange is 0.0, a target can still be set with [WOW_SetBossTarget](#wow_setbosstarget). But the encounter will stop when his current target becomes invalid.
+>    * `Note`: If aggroRange is 0.0, a target can still be set with [WOW_SetBossTarget](#wow_setbosstarget) or when the boss takes damage from a player. But the encounter will stop when his current target becomes invalid.
 >  * `checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
 >     * `true`: 
 >       1. `Target in range`: The target (if there is one) will keep aggro.
