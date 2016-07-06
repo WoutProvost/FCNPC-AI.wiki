@@ -229,6 +229,7 @@ All setters update the functionality without the need of recreating the boss/spe
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or the player was not in aggro range when `checkForAggroRange` was true, or the player was invalid for the boss, or the player was not streamed in for the boss.
+>* **Notes:** The boss will automatically try to find a new target if his old target becomes invalid or streams out for the boss. If no new target is found the encounter will stop. The boss will automatically target a player if the boss takes damage from that player an the boss has no target yet. The old target will lose aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` true is used.
 
 #####WOW_GetBossMoveInfo
 >* **Description:** Get a boss's moveType, moveSpeed, moveRadius and moveSetAngle.
