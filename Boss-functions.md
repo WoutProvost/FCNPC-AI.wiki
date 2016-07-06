@@ -221,7 +221,7 @@ WOW_SetBossTarget(bossid, playerid, bool:checkIfValid = false, bool:checkIfStrea
 >* **Description:** Set boss's target which he will move to and attack.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the aggroRange of.
->  * `playerid`: The target to set. Can be INVALID_PLAYER_ID if `checkIfValid` is false.
+>  * `playerid`: The target to set. Can be INVALID_PLAYER_ID if `checkIfValid` and `checkIfStreamedIn ` and `checkForAggroRange` are false.
 >  * `checkIfValid `: Should there be checked if this new target is valid for the boss? Defaults to false.
 >     * `true`: 
 >       1. `Target valid`: The target will possibly be set to the new target. See `checkifstreamedin` for further outcome.
