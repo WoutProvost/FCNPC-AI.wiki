@@ -1,5 +1,5 @@
-* All setters update the functionality without the need of recreating the boss/spell, the change gets executed immediately and any functionality that uses the feature gets updated automatically.
-* All textdraws are hidden for a player if that player dies.
+* All setters update the functionality without the need of recreating the boss or waiting for the [update timer](./General-defines#wow_update_time) to tick, the change gets executed immediately and any functionality that uses the feature gets updated automatically.
+* All boss textdraws are hidden for a player if that player dies.
 * A player will aggro a boss with no target, if the player shoots him from afar.
 * A player will lose aggro from a boss if the boss streames out for that player.
 
