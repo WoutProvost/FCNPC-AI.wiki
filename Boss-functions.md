@@ -1,7 +1,7 @@
-* All setters update the functionality without the need of recreating the boss or waiting for the [update timer](./General-defines#wow_update_time) to tick. The change gets executed immediately and any functionality that uses the feature gets updated automatically.
-* All boss textdraws are hidden for a player if that player dies.
-* A player will aggro a boss with no target, if the player shoots him from afar.
-* A player will lose aggro from a boss if the boss streames out for that player.
+All setters update the functionality without the need of recreating the boss or waiting for the [update timer](./General-defines#wow_update_time) to tick. The change gets executed immediately and any functionality that uses the feature gets updated automatically.
+All boss textdraws are hidden for a player if that player dies.
+A player will aggro a boss with no target, if the player shoots him from afar.
+A player will lose aggro from a boss if the boss streames out for that player.
 
 #####WOW_IsValidBoss
 >* **Description:** Checks if a boss is created.
