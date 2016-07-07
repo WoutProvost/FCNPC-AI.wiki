@@ -1,5 +1,5 @@
 * Defines
- * [Critical defines]()
+ * [Critical defines](Critical-defines)
  * [General defines]()
  * [Boss defines]()
  * [Spell defines]()
