@@ -194,7 +194,7 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossCurrentHealth
->* **Description:** Set a boss's current health.
+>* **Description:** Set a boss's current health which is displayed in a TextDraw and a TextDraw health bar.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the currentHealth of.
 >  * `health`: The currentHealth to set. If a value == 0.0 was given, the boss will die immediately. If a value < 0.0 was given, it will be reset to the boss's maximum health.
@@ -318,7 +318,7 @@
 >  * `Text:INVALID_TEXT_DRAW`: The function failed to execute. An invalid bossid was given, or a textdraw < 0 was given, or a textdraw >= [WOW_MAX_BOSS_TEXTDRAWS](./Critical-defines) was given.
 
 #####WOW_GetBossCurrentHealthPercent
->* **Description:** Get a boss's currentHealthPercent displayed in his TextDraw. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
+>* **Description:** Get a boss's currentHealthPercent which is displayed in a TextDraw. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the currentHealthPercent of.
 >* **Return values:**  
