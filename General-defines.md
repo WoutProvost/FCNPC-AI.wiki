@@ -1,5 +1,3 @@
-If a define should be changed from its default value, [redefine](https://wiki.sa-mp.com/wiki/Keywords:Directives#.23define) it before `#include <WOW>`.
-
 #####WOW_USE_MAP_ANDREAS
 >* **Description:** Use MapAndreas for npc z-position while moving.
 >* **Possible values:** 
