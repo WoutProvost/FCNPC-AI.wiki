@@ -6,7 +6,7 @@
 >  * `targetid`: The ID of the player, or INVALID_PLAYER_ID if there is none, that the boss is starting to cast the spell on.
 >* **Return values:** This callback does not handle returns.
 >* **Notes:**
->  * This callback is only called when [WOW_StartBossCastingSpell](./#wow_startbosscastingspell) is successfully executed.
+>  * This callback is only called when TODO[WOW_StartBossCastingSpell](./#wow_startbosscastingspell) is successfully executed.
 
 #####WOW_OnBossStopCasting
 >* **Description:** This callback is called when a boss stops casting a spell.
