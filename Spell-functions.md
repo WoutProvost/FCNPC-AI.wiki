@@ -107,3 +107,21 @@ TODO
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellAmount
+>* **Description:** Get a spell's amount.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the amount of.
+>  * `amount`: The variable into which to store the amount, passed by reference.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellAmount
+>* **Description:** Set a spell's amount.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the amount of.
+>  * `amount`: The amount to set. If a value < 0.0 was given, it will be reset to 0.0.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
