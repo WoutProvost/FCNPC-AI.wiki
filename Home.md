@@ -9,3 +9,20 @@
 * Put the `WOW.inc` file in the `pawno/include`.
 * Put `#include <WOW>` in the filterscript/gamemode you want to use the include in.
 * Any [redefinitions](./Defines) should be put before `#include <WOW>`.
+
+##Notes
+I chose not to use many timers and work with only 1 timer that handles everything. This however has the disadvantage of slight inaccuracy.
+* **Method 1:**
+  * We use only 1 global timer.
+  * Say [WOW_UPDATE_TIME](../../wiki/General-defines#wow_update_time) = 50.
+  * Say Spell1 has a casttime of 2120 ms.
+  * ==> The cast will take 2150 ms instead of 2120.
+  * ==> If you have 200 bosses, you wil still have only 1 timer.
+* **Method 2:**
+  * We use a timer for every boss.
+  * WOW_UPDATE_TIME is irrelevant.
+  * Say Spell1 has a casttime of 2120 ms.
+  * ==> The cast will take 2120 ms.
+  * ==> If you have 200 bosses, you wil have 200 timers!
+* **Conclusion:**
+With the second method we can potentially use a lot of timers. With the first method we use only 1 timer and the difference in ms is not even noticable, so thats why I chose this method.
