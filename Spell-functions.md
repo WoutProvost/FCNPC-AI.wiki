@@ -44,5 +44,24 @@
 >  * `castTimeInverted`: See [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted). Defaults to false.
 >  * `canMove`: See [WOW_SetSpellCanMove](#wow_setspellcanmove). Defaults to false.
 >  * `canAttack`: See [WOW_SetSpellCanAttack](#wow_setspellcanattack). Defaults to false.
->  * `info[]`: See [WOW_SetSpellInfo](#wow_setspellinfo). Defaults to [WOW_INVALID_STRING](./Critical-defines).
+>  * `info`: See [WOW_SetSpellInfo](#wow_setspellinfo). Defaults to [WOW_INVALID_STRING](./Critical-defines).
 >* **Return values:** See [WOW_CreateSpell](#wow_createspell).
+
+#####WOW_GetSpellName
+>* **Description:** Get a spell's name.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the name of.
+>  * `name`: An array into which to store the name, passed by reference.
+>  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_SPELL_NAME](./Spell-defines#wow_max_spell_name).
+>* **Return values:**  
+>  * `Name length`: The function executed successfully.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellName
+>* **Description:** Set a spell's name which is displayed in a TextDraw.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the name of.
+>  * `name`: The name to set. Max length is [WOW_MAX_SPELL_NAME](./Spell-defines#wow_max_spell_name). Any string can be usedIf a [null string](./Critical-defines) or [WOW_INVALID_STRING](./Critical-defines) is given, this will be set to be the same as the playerName. To give the boss no name, use `""`.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
