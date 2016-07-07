@@ -93,6 +93,7 @@
 >  * `CastTime == 0`: The function executed successfully. The spell is instant.
 >  * `-1`: The function failed to execute. An invalid spellid was given.
 
+TODO
 #####WOW_SetSpellCastTime
 >* **Description:** Set a spell's castTime.
 >* **Parameters:** 
@@ -102,8 +103,7 @@
 >     * `true`: This will update any boss that is casting this spell his castProgress as well so that the boss keeps the same cast percentage. For example: castTime 500, castProgress 200, percent is 0.4 ==> castTime set to 1000, castProgress will change to 400, percent is still 0.4.
 >     * `false`: 
 >       1. `Value >= castProgress`: This will not change the boss's castProgress. For example: castTime 500, castProgress 200, percent is 0.4 ==> castTime set to 1000, castProgress is still 200, percent is now 0.2.
->       2. `Value < castProgress`: This will as well lower the boss's castProgress to be equal to the value given, because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200, percent is 0.4 ==> castTime set to 150, castProgress will change to 150, percent is now 1.0.
-
+>       2. `Value < castProgress`: This will as well lower the boss's castProgress to be equal to the value given, because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200, percent is 0.4 ==> castTime set to 150, castProgress will change to 150, percent is now 1.0. [WOW_OnBossStopCasting](./Spell-callbacks#wow_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts showing extra, except if `castTime` was 0.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
