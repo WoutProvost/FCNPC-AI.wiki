@@ -14,3 +14,20 @@
 	output = WOW_strtokdelim(input, 'a', index); //output will be "1"
 	output = WOW_strtokdelim(input, 'a', index); //output will be "234"
 	output = WOW_strtokdelim(input, 'a', index); //output will be "56"
+
+#####WOW_DisplayReadableInteger
+>* **Description:** Create a string that contains an integer with [thousands separators](https://en.wikipedia.org/wiki/Decimal_mark#Digit_grouping).
+>* **Parameters:** 
+>  * `amount`: The number to make readable.
+>  * `separator`: The separator (character) to make the number readable.
+>* **Return values:** A new string that holds the readable integer.
+>* **Notes:**
+>  * Digits after the [decimal mark](https://en.wikipedia.org/wiki/Decimal_mark) are not grouped.
+>  * Digits are grouped by 3.
+>* **Example usage:**
+
+	new input[8 + 1], output[21 + 1], index;
+	format(input, sizeof(input), "1a234a56");
+	output = WOW_strtokdelim(input, 'a', index); //output will be "1"
+	output = WOW_strtokdelim(input, 'a', index); //output will be "234"
+	output = WOW_strtokdelim(input, 'a', index); //output will be "56"
