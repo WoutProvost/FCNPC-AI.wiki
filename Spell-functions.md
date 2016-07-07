@@ -61,7 +61,7 @@
 >* **Description:** Set a spell's name which is displayed in a TextDraw.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the name of.
->  * `name`: The name to set. Max length is [WOW_MAX_SPELL_NAME](./Spell-defines#wow_max_spell_name). Any string can be usedIf a [null string](./Critical-defines) or [WOW_INVALID_STRING](./Critical-defines) is given, this will be set to be the same as the playerName. To give the boss no name, use `""`.
+>  * `name`: The name to set. Max length is [WOW_MAX_SPELL_NAME](./Spell-defines#wow_max_spell_name). Any string can be used, including a [null string](./Critical-defines) which is `""` and [WOW_INVALID_STRING](./Critical-defines).
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid bossid was given.
+>  * `0`: The function failed to execute. An invalid spellid was given.
