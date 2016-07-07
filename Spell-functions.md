@@ -35,7 +35,6 @@
 >* **Parameters:** 
 >  * `name`: See [WOW_CreateSpell](#wow_createspell).
 >  * `type`: See [WOW_SetSpellType](#wow_setspelltype). Defaults to [WOW_SPELL_TYPE_CUSTOM](./Spell-types).
-
 >  * `castTime`: See [WOW_SetSpellCastTime](#wow_setspellcasttime). Defaults to 2000.
 >  * `amount`: See [WOW_SetSpellAmount](#wow_setspellamount). Defaults to 0.0.
 >  * `percentType`: See [WOW_SetSpellPercentType](#wow_setspellpercenttype). Defaults to [WOW_PERCENT_TYPE_CUSTOM](./Percent-types).
