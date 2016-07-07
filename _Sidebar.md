@@ -1,4 +1,4 @@
-* [Home](../wiki)
+* [Home](..)
 * [Defines](../wiki)
  * [Critical defines](Critical-defines)
  * [General defines](General-defines)
