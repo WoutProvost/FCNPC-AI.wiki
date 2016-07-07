@@ -176,3 +176,100 @@ TODO
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellCastBarInverted
+>* **Description:** Get a spell's castBarInverted.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the castBarInverted of.
+>* **Return values:** 
+>  * `1`: The function executed successfully. CastBarInverted is true.
+>  * `0`: The function executed successfully. CastBarInverted is false.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+//TODO
+#####WOW_SetSpellCastBarInverted
+>* **Description:** Set wether the spell's cast bar TextDraw should go from full to empty, instead of the normal empty to full.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the castBarInverted of.
+>  * `castBarInverted`: True to invert the TextDraw, false to do not.
+>  * `invertProgressMade`: Should the boss's current castProgress be inverted as well?
+
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellCastTimeInverted
+>* **Description:** Get a spell's castTimeInverted.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the castTimeInverted of.
+>* **Return values:** 
+>  * `1`: The function executed successfully. CastTimeInverted is true.
+>  * `0`: The function executed successfully. CastTimeInverted is false.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+//TODO
+#####WOW_SetSpellCastTimeInverted
+>* **Description:** Set wether the spell's cast time TextDraw should go from castTime to 0, instead of the normal 0 to castTime.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the castTimeInverted of.
+>  * `castBarInverted`: True to invert the TextDraw, false to do not.
+>  * `invertProgressMade`: Should the boss's current castProgress be inverted as well?
+
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellCanMove
+>* **Description:** Get a spell's canMove.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the canMove of.
+>* **Return values:** 
+>  * `1`: The function executed successfully. CanMove is true.
+>  * `0`: The function executed successfully. CanMove is false.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellCanMove
+>* **Description:** Set wether a boss can move while he is casting the spell.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the canMove of.
+>  * `canMove`: True if the boss can move while casting, false to do not.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellCanAttack
+>* **Description:** Get a spell's canAttack.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the canAttack of.
+>* **Return values:** 
+>  * `1`: The function executed successfully. CanAttack is true.
+>  * `0`: The function executed successfully. CanAttack is false.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellCanAttack
+>* **Description:** Set wether a boss can attack while he is casting the spell.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the canAttack of.
+>  * `canAttack`: True if the boss can attack while casting, false to do not.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellInfo
+>* **Description:** Get a spell's info.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the info of.
+>  * `info`: An array into which to store the info, passed by reference.
+>  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_SPELL_INFO](./Spell-defines#wow_max_spell_info).
+>* **Return values:**  
+>  * `Info length`: The function executed successfully.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellInfo
+>* **Description:** Set a spell's info.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the info of.
+>  * `info`: The info to set. Max length is [WOW_MAX_SPELL_INFO](./Spell-defines#wow_max_spell_info). Any string can be used, including a [null string](./Critical-defines) which is `""` and [WOW_INVALID_STRING](./Critical-defines).
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
