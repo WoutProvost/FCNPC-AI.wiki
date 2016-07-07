@@ -10,12 +10,12 @@
 >  * `false`: The boss is not created, or a bossid < 0 was given, or a bossid >= [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) was given.
 
 #####WOW_DestroyAllBosses
->* **Description:** Destroys all bosses that were created using one of the WOW_CreateBoss functions. This gets executed automatically when OnFilterScript/OnGameMode Exit is called.
+>* **Description:** Destroys all bosses that were created using one of the WOW_CreateBoss functions. This function gets executed automatically when OnFilterScript/OnGameMode Exit is called.
 >* **Parameters:** This function has no parameters.
 >* **Return values:** This function always returns 1.
 
 #####WOW_DestroyBoss
->* **Description:** Destroys a boss that was created using one of the WOW_CreateBoss functions.
+>* **Description:** Destroys a boss that was created using one of the [WOW_CreateBoss](#wow_createboss) functions.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to destroy.
 >* **Return values:**  
