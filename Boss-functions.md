@@ -65,7 +65,7 @@
 >  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_BOSS_FULL_NAME](./Boss-defines#wow_max_boss_full_name).
 >* **Return values:**  
 >  * `FullName length`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid bossid was given.
+>  * `-1`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossFullName
 >* **Description:** Set a boss's full name which is displayed in a TextDraw.
