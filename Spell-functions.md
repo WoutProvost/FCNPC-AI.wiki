@@ -25,7 +25,25 @@
 #####WOW_CreateSpell
 >* **Description:** Creates a spell with all settings as their default values.
 >* **Parameters:** 
->  * `name`: The playername the spell should have.
+>  * `name`: See [WOW_SetSpellName](#wow_setspellname).
 >* **Return values:**  
 >  * `Valid spellid`: The function executed successfully.
 >  * `WOW_INVALID_SPELL_ID`: The function failed to execute. [WOW_MAX_SPELLS](./Spell-defines#wow_max_spells) limit was reached before.
+
+#####WOW_CreateSpellFull
+>* **Description:** Creates a spell with customized settings.
+>* **Parameters:** 
+>  * `name`: See [WOW_CreateSpell](#wow_createspell).
+>  * `type`: See [WOW_SetSpellType](#wow_setspelltype). Defaults to [WOW_SPELL_TYPE_CUSTOM](./Spell-types).
+
+>  * `castTime`: See [WOW_SetSpellCastTime](#wow_setspellcasttime). Defaults to 2000.
+>  * `amount`: See [WOW_SetSpellAmount](#wow_setspellamount). Defaults to 0.0.
+>  * `percentType`: See [WOW_SetSpellPercentType](#wow_setspellpercenttype). Defaults to [WOW_PERCENT_TYPE_CUSTOM](./Percent-types).
+>  * `castBarColorDark`: See [WOW_SetSpellCastBarColorDark](#wow_setspellcastbarcolordark). Defaults to [0x645005ff](http://www.colorpicker.com/645005).
+>  * `castBarColorLight`: See [WOW_SetSpellCastBarColorLight](#wow_setspellcastbarcolorlight). Defaults to [0xb4820aff](http://www.colorpicker.com/B4820A).
+>  * `castBarInverted`: See [WOW_SetSpellCastBarInverted](#wow_setspellcastbarinverted). Defaults to false.
+>  * `castTimeInverted`: See [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted). Defaults to false.
+>  * `canMove`: See [WOW_SetSpellCanMove](#wow_setspellcanmove). Defaults to false.
+>  * `canAttack`: See [WOW_SetSpellCanAttack](#wow_setspellcanattack). Defaults to false.
+>  * `info[]`: See [WOW_SetSpellInfo](#wow_setspellinfo). Defaults to [WOW_INVALID_STRING](./Critical-defines).
+>* **Return values:** See [WOW_CreateSpell](#wow_createspell).
