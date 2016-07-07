@@ -1,7 +1,7 @@
 #####WOW_strtokdelim
 >* **Description:** Tokenize (separate into parts) a string with a delimiter.
 >* **Parameters:** 
->  * `const string[]`: The string to tokenize.
+>  * `const string[]`: The string to tokenize. The string will not be changed when the function executes.
 >  * `delimiter`: The delimiter (character) to tokenize the string with.
 >  * `&index`: The index of the token (part) that should be returned, passed by reference.
 >* **Return values:** A new string that holds the token.
