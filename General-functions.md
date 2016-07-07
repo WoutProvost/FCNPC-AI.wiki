@@ -4,7 +4,7 @@
 >  * `const string[]`: The string to tokenize.
 >  * `delimiter`: The delimiter (character) to tokenize the string with.
 >  * `&index`: The index of the token (part) that should be returned, passed by reference.
->* **Return values:** The token.
+>* **Return values:** A new string that holds the token.
 >* **Notes:**
 >  * The returned token length is limited to 21, because this include doesn't need more and this function is mainly only used internally. Additional characters will be cut off. If you want similar functionality, you should really use [sscanf](http://forum.sa-mp.com/showthread.php?t=570927) instead.
 >* **Example usage:**
