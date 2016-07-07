@@ -5,7 +5,7 @@
 * [Callbacks](./Callbacks)
 * [Types](./Types)
 
-#Installation
+##Installation
 * Put the `WOW.inc` file in the `pawno/include`.
 * Put `#include <WOW>` in the filterscript/gamemode you want to use the include in.
 * Any redefinitions should be put before `#include <WOW>`.
