@@ -65,3 +65,20 @@
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellType
+>* **Description:** Get a spell's type.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the type of.
+>* **Return values:**  
+>  * `Valid spell type`: The function executed successfully.
+>  * `WOW_SPELL_TYPE_INVALID`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellType
+>* **Description:** Set a spell's type.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the type of.
+>  * `type`: The type to set.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given, or a type < 0 was given, or a type == [WOW_SPELL_TYPE_INVALID](./Spell-types) was given.
