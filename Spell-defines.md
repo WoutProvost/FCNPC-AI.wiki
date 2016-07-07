@@ -1,5 +1,3 @@
-If a define should be changed from its default value, [redefine](https://wiki.sa-mp.com/wiki/Keywords:Directives#.23define) it before `#include <WOW>`.
-
 #####WOW_MAX_SPELLS
 >* **Description:** The maximum amount of spells your server will use.
 >* **Possible values:** Any valid [array](https://wiki.sa-mp.com/wiki/Scripting_Basics#Arrays) size.
