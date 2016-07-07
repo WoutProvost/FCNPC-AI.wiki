@@ -5,6 +5,7 @@
  * [Boss defines](./Boss-defines)
  * [Spell defines](./Spell-defines)
 * [Functions](./Functions)
+ * [General functions](./General-functions)
  * [Boss functions](./Boss-functions)
  * [Spell functions](./Spell-functions)
 * [Callbacks](./Callbacks)
