@@ -37,7 +37,7 @@
 >  * `fullname`: See [WOW_SetBossFullName](#wow_setbossfullname). Defaults to [WOW_INVALID_STRING](./Critical-defines).
 >  * `iconid`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [WOW_INVALID_ICON_ID](./Critical-defines).
 >  * `iconMarker`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
->  * `iconColor`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to white, which is [0xff0000ff](http://wiki.sa-mp.com/wiki/Colors_List).
+>  * `iconColor`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [0xff0000ff](http://www.colorpicker.com/FF0000).
 >  * `iconStyle`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
 >  * `maxHealth`: See [WOW_SetBossMaxHealth](#wow_setbossmaxhealth) with `keepHealthPercent` false. Defaults to 100000.0.
 >  * `rangeDisplay`: See [WOW_SetBossDisplayRange](#wow_setbossdisplayrange). Defaults to 100.0.
