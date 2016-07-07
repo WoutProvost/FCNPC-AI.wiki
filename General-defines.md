@@ -19,7 +19,7 @@
 
 #####WOW_DECIMAL_MARK
 >* **Description:** The decimal mark that should be used in floats. If `'.'` is used this also sets the [number separator](https://en.wikipedia.org/wiki/Decimal_mark#Digit_grouping) to `','`. If any other value is used, the number separator will be `'.'`.
->* **Possible values:** Any character, within ''.
+>* **Possible values:** Any character, within `''`.
 >* **Default:** '.'
 
 #####WOW_SHORTEN_HEALTH
