@@ -16,7 +16,7 @@ I chose not to use many timers and work with only 1 timer that handles everythin
   * We use only 1 global timer.
   * Say [WOW_UPDATE_TIME](./General-defines#wow_update_time) == 50.
   * Say Spell1 has a casttime of 2120 ms.
-  * ==> The cast will take 2150 ms instead of 2120.
+  * ==> The cast will take 2150 ms instead of 2120 ms.
   * ==> If you have 200 bosses, you wil still have only 1 timer.
 * **Method 2:**
   * We use a timer for every boss.
