@@ -1,6 +1,6 @@
 * The castbar is shown a bit longer after the cast has finished. This can be changed by defining [WOW_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#wow_cast_bar_show_extra_time) as 0.
 * Cast progress is always a positive number and will always increase while casting (even if [WOW_SetSpellCastBarInverted](#wow_setspellcastbarinverted) or [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted) are set to true). The representation on the TextDraw is just adapted.
-* Instant spells don't show the cast bar for an additional time, regardless of the value of [WOW_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#wow_cast_bar_show_extra_time);
+* Instant spells don't show the cast bar for an additional time, regardless of the value of [WOW_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#wow_cast_bar_show_extra_time).
 
 #####WOW_IsValidSpell
 >* **Description:** Checks if a spell is created.
@@ -36,13 +36,13 @@
 >* **Parameters:** 
 >  * `name`: See [WOW_CreateSpell](#wow_createspell).
 >  * `type`: See [WOW_SetSpellType](#wow_setspelltype). Defaults to [WOW_SPELL_TYPE_CUSTOM](./Spell-types).
->  * `castTime`: See [WOW_SetSpellCastTime](#wow_setspellcasttime). Defaults to 2000.
+>  * `castTime`: See [WOW_SetSpellCastTime](#wow_setspellcasttime) with `keepCastPercent` false. Defaults to 2000.
 >  * `amount`: See [WOW_SetSpellAmount](#wow_setspellamount). Defaults to 0.0.
 >  * `percentType`: See [WOW_SetSpellPercentType](#wow_setspellpercenttype). Defaults to [WOW_PERCENT_TYPE_CUSTOM](./Percent-types).
 >  * `castBarColorDark`: See [WOW_SetSpellCastBarColorDark](#wow_setspellcastbarcolordark). Defaults to [0x645005ff](http://www.colorpicker.com/645005).
 >  * `castBarColorLight`: See [WOW_SetSpellCastBarColorLight](#wow_setspellcastbarcolorlight). Defaults to [0xb4820aff](http://www.colorpicker.com/B4820A).
->  * `castBarInverted`: See [WOW_SetSpellCastBarInverted](#wow_setspellcastbarinverted). Defaults to false.
->  * `castTimeInverted`: See [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted). Defaults to false.
+>  * `castBarInverted`: See [WOW_SetSpellCastBarInverted](#wow_setspellcastbarinverted) with `invertProgressMade` false. Defaults to false.
+>  * `castTimeInverted`: See [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted) with `invertProgressMade` false. Defaults to false.
 >  * `canMove`: See [WOW_SetSpellCanMove](#wow_setspellcanmove). Defaults to false.
 >  * `canAttack`: See [WOW_SetSpellCanAttack](#wow_setspellcanattack). Defaults to false.
 >  * `info`: See [WOW_SetSpellInfo](#wow_setspellinfo). Defaults to [WOW_INVALID_STRING](./Critical-defines).
@@ -83,3 +83,27 @@
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given, or a type < 0 was given, or a type == [WOW_SPELL_TYPE_INVALID](./Spell-types) was given.
+
+#####WOW_GetSpellCastTime
+>* **Description:** Get a spell's castTime.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the castTime of.
+>* **Return values:**  
+>  * `CastTime > 0`: The function executed successfully. The spell is not instant.
+>  * `CastTime == 0`: The function executed successfully. The spell is instant.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellCastTime
+>* **Description:** Set a spell's castTime.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the castTime of.
+>  * `castTime`: The castTime to set. If a value <= 0 was given, it will be reset to 0 and the spell will be instant.
+>  * `keepCastPercent `: Should any boss that is casting this spell his castProgress be adapted? Defaults to false.
+>     * `true`: This will update any boss that is casting this spell his castProgress as well so that the boss keeps the same cast percentage. For example: castTime 500, castProgress 200, percent is 0.4 ==> castTime set to 1000, castProgress will change to 400, percent is still 0.4.
+>     * `false`: 
+>       1. `Value >= castProgress`: This will not change the boss's castProgress. For example: castTime 500, castProgress 200, percent is 0.4 ==> castTime set to 1000, castProgress is still 200, percent is now 0.2.
+>       2. `Value < castProgress`: This will as well lower the boss's castProgress to be equal to the value given, because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200, percent is 0.4 ==> castTime set to 150, castProgress will change to 150, percent is now 1.0.
+
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
