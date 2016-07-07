@@ -5,6 +5,11 @@
 * [Callbacks](./Callbacks)
 * [Types](./Types)
 
+##Requirements
+* The latest working version of [FCNPC](http://forum.sa-mp.com/showthread.php?t=428066).
+* A [samp version](https://www.sa-mp.com/download.php) which is compatible with the latest FCNPC version.
+* If [WOW_USE_MAP_ANDREAS](./General-defines#wow_use_map_andreas) is defined true, [MapAndreas v1.2.1](http://forum.sa-mp.com/showthread.php?t=275492).
+
 ##Installation
 * Put the `WOW.inc` file in the `pawno/include`.
 * Put `#include <WOW>` in the filterscript/gamemode you want to use the include in.
