@@ -10,12 +10,12 @@
 >  * `false`: The spell is not created, or a spellid < 0 was given, or a spellid >= [WOW_MAX_SPELLS](./Spell-defines#wow_max_spells) was given.
 
 #####WOW_DestroyAllSpells
->* **Description:** Destroys all spells that were created using one of the WOW_CreateSpell functions. This gets executed automatically when OnFilterScript/OnGameMode Exit is called.
+>* **Description:** Destroys all spells that were created using one of the WOW_CreateSpell functions. This function gets executed automatically when OnFilterScript/OnGameMode Exit is called.
 >* **Parameters:** This function has no parameters.
 >* **Return values:** This function always returns 1.
 
 #####WOW_DestroySpell
->* **Description:** Destroys a spell that was created using one of the WOW_CreateSpell functions.
+>* **Description:** Destroys a spell that was created using one of the [WOW_CreateSpell](#wow_createspell) functions.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to destroy.
 >* **Return values:**  
