@@ -142,3 +142,37 @@ TODO
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given, or a percentType < 0 was given, or a percentType == [WOW_PERCENT_TYPE_INVALID](./Percent-types) was given.
+
+#####WOW_GetSpellCastBarColorDark
+>* **Description:** Get a spell's castBarColorDark.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the castBarColorDark of.
+>* **Return values:**  
+>  * `Valid color`: The function executed successfully.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellCastBarColorDark
+>* **Description:** Set a spell's castBarColorDark.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the castBarColorDark of.
+>  * `castBarColorDark`: The castBarColorDark to set.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellCastBarColorLight
+>* **Description:** Get a spell's castBarColorLight.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the castBarColorLight of.
+>* **Return values:**  
+>  * `Valid color`: The function executed successfully.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellCastBarColorLight
+>* **Description:** Set a spell's castBarColorLight.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the castBarColorLight of.
+>  * `castBarColorLight`: The castBarColorLight to set.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
