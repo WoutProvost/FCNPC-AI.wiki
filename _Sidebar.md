@@ -1,15 +1,15 @@
 * [Home](../wiki)
-* Defines
+* [Defines](../wiki)
  * [Critical defines](Critical-defines)
  * [General defines](General-defines)
  * [Boss defines](Boss-defines)
  * [Spell defines](Spell-defines)
-* Functions
+* [Functions](../wiki)
  * [Boss functions](Boss-functions)
  * [Spell functions](Spell-functions)
-* Callbacks
+* [Callbacks](../wiki)
  * [Boss callbacks](Boss-callbacks)
  * [Spell callbacks](Spell-callbacks)
-* Types
+* [Types](../wiki)
  * [Spell types](Spell-types)
  * [Percent types](Percent-types)
