@@ -1,14 +1,14 @@
 * Defines
  * [Critical defines](Critical-defines)
- * [General defines]()
- * [Boss defines]()
- * [Spell defines]()
+ * [General defines](General-defines)
+ * [Boss defines](Boss-defines)
+ * [Spell defines](Spell-defines)
 * Functions
- * [Boss functions]()
- * [Spell functions]()
+ * [Boss functions](Boss-functions)
+ * [Spell functions](Spell-functions)
 * Callbacks
- * [Boss callbacks]()
- * [Spell callbacks]()
+ * [Boss callbacks](Boss-callbacks)
+ * [Spell callbacks](Spell-callbacks)
 * Types
- * [Spell types]()
- * [Percent types]()
+ * [Spell types](Spell-types)
+ * [Percent types](Percent-types)
