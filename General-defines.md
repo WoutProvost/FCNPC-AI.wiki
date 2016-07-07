@@ -18,9 +18,14 @@
 >* **Default:** 1000
 
 #####WOW_DECIMAL_MARK
->* **Description:** The decimal mark that should be used in floats. If `'.'` is used this also sets the [number separator](https://en.wikipedia.org/wiki/Decimal_mark#Digit_grouping) to `','`. If any other value is used, the number separator will be `'.'`.
+>* **Description:** The [decimal mark](https://en.wikipedia.org/wiki/Decimal_mark) that should be used in floats.
 >* **Possible values:** Any character, within `''`.
 >* **Default:** '.'
+
+#####WOW_THOUSANDS_SEPARATOR
+>* **Description:** The [thousands separator](https://en.wikipedia.org/wiki/Decimal_mark#Digit_grouping) that should be used in integers.
+>* **Possible values:** Any character, within `''`.
+>* **Default:** ','
 
 #####WOW_SHORTEN_HEALTH
 >* **Description:** Shorten the displayed boss health to K when above 999 and to M when above 999999. Both will be a displayed as a float with 2 decimals. So if the [decimal mark](#wow_decimal_mark) is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the health will always be displayed as an integer.
