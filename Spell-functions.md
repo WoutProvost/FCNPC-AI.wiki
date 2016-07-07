@@ -125,3 +125,20 @@ TODO
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_GetSpellPercentType
+>* **Description:** Get a spell's percentType.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the percentType of.
+>* **Return values:**  
+>  * `Valid percentType`: The function executed successfully.
+>  * `WOW_PERCENT_TYPE_INVALID`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_SetSpellPercentType
+>* **Description:** Set a spell's percentType.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to set the percentType of.
+>  * `type`: The percentType to set.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given, or a percentType < 0 was given, or a percentType == [WOW_PERCENT_TYPE_INVALID](./Percent-types) was given.
