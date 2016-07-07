@@ -13,7 +13,7 @@
 #####WOW_CAST_BAR_SHOW_EXTRA_TIME
 >* **Description:** The amount in ms to continue to show the castbar after the cast has finished. If a new spell is cast while the castbar is shown extra, the castbar will be reset and will show the new values.
 >* **Possible values:** 
->  * `any positive`: Show castbar extra.
+>  * `any positive integer`: Show castbar extra.
 >  * `any negative integer or 0`: Don't show castbar extra.
 >* **Default:** 1000
 
