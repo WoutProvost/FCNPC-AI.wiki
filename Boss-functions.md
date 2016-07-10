@@ -107,7 +107,7 @@
 >* **Description:** Get a boss's displayRange.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the displayRange of.
->  * `range`: The variable into which to store the displayRange, passed by reference.
+>  * `&Float:range`: The variable into which to store the displayRange, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -116,7 +116,7 @@
 >* **Description:** Set the range at which the boss's TextDraws should appear for a player.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the displayRange of.
->  * `range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0 and the boss's TextDraws will never show.
+>  * `Float:range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0 and the boss's TextDraws will never show.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
