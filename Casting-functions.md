@@ -1,1 +1,17 @@
-t
+WOW_StartBossCastingSpell(bossid, spellid, targetid = INVALID_PLAYER_ID, bool:checkIfValid = false);
+WOW_GetBossCastingSpell(bossid);
+WOW_SetBossCastingSpell(bossid, spellid, bool:keepCastPercent = false);
+WOW_GetBossCastingProgress(bossid);
+WOW_SetBossCastingProgress(bossid, progress);
+WOW_GetBossCastingTarget(bossid);
+WOW_SetBossCastingTarget(bossid, targetid, bool:checkIfValid = false);
+WOW_GetBossCastingExtraProgress(bossid);
+WOW_SetBossCastingExtraProgress(bossid, progress);
+WOW_StopBossCasting(bossid);
+WOW_StopBossCastingSpell(bossid, spellid);
+WOW_StopAllBossesCasting();
+WOW_StopAllBossesCastingSpell(spellid);
+bool:WOW_IsBossCasting(bossid);
+bool:WOW_IsBossCastingSpell(bossid, spellid);
+bool:WOW_IsBossCastBarExtra(bossid);
+bool:WOW_IsBossCastBarExtraForSpell(bossid, spellid);
