@@ -83,7 +83,7 @@
 >* **Description:** Get a boss's maxHealth.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the maxHealth of.
->  * `health`: The variable into which to store the maxHealth, passed by reference.
+>  * `&Float:health`: The variable into which to store the maxHealth, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -92,9 +92,9 @@
 >* **Description:** Set a boss's maximumHealth.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the maxHealth of.
->  * `health`: The maxHealth to set. If a value <= 0 was given, it will be reset to 0 and the boss will die immediately.
+>  * `Float:health`: The maxHealth to set. If a value <= 0 was given, it will be reset to 0 and the boss will die immediately.
 >    * `Note`: When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
->  * `keepHealthPercent `: Should currentHealth be adapted? Defaults to false.
+>  * `bool:keepHealthPercent `: Should currentHealth be adapted? Defaults to false.
 >     * `true`: This will update the boss's currentHealth as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
 >     * `false`: 
 >       1. `Value >= currentHealth`: This will not change the boss's currentHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth is still 200, percent is now 0.2.
