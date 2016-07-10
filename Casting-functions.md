@@ -38,8 +38,8 @@ WOW_StopAllBossesCastingSpell(spellid);
 >  * `spellid`: The ID of the spell that the boss should stop casting.
 >* **Return values:** 
 >  * `1`: If the boss was casting the given spell, he stops casting and [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) is called with `castComplete` false.
->  * `0`: An invalid bossid was given, or an invalid spellid was given.
->* **Note:** If the boss was not casting, WOW_OnBossStopCasting will not be called.
+>  * `0`: An invalid bossid was given, or an invalid spellid was given, or the given spell is not the spell that is being cast.
+>* **Note:** If the boss was not casting the given spell, WOW_OnBossStopCasting will not be called.
 
 #####WOW_IsBossCasting
 >* **Description:** Checks if a boss is casting, regardless of the spell that is being cast.
