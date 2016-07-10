@@ -95,9 +95,9 @@
 >  * `Float:health`: The maxHealth to set. If a value <= 0 was given, it will be reset to 0 and the boss will die immediately.
 >    * `Note`: When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 >  * `bool:keepHealthPercent `: Should currentHealth be adapted? Defaults to false.
->     * `true`: This will update the boss's currentHealth as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
+>     * `true`: This will update the boss's currentHealth as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
 >     * `false`: 
->       1. `Value >= currentHealth`: This will not change the boss's currentHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 1000, currentHealth is still 200, percent is now 0.2.
+>       1. `Value >= currentHealth`: This will not change the boss's currentHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth is still 200, percent is now 0.2.
 >       2. `Value < currentHealth`: This will as well lower the boss's currentHealth to be equal to the value given, because a boss can't have more currentHealth than maximumHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 150, currentHealth will change to 150, percent is now 1.0.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
