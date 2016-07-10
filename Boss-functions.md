@@ -280,7 +280,7 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_DestroyBoss
->* **Description:** Destroys a boss that was created using one of the [WOW_CreateBoss](#wow_createboss) functions.
+>* **Description:** Destroys a boss that was created using one of the [WOW_CreateBoss](#wow_createbossfull) functions.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to destroy.
 >* **Return values:**  
@@ -288,7 +288,7 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_DestroyAllBosses
->* **Description:** Destroys all bosses that were created using one of the WOW_CreateBoss functions. This function gets executed automatically when [OnFilterScript](https://wiki.sa-mp.com/wiki/OnFilterScriptExit)/[OnGameMode](https://wiki.sa-mp.com/wiki/OnGameModeExit) Exit is called.
+>* **Description:** Destroys all bosses that were created using one of the [WOW_CreateBoss](#wow_createbossfull) functions. This function gets executed automatically when [OnFilterScript](https://wiki.sa-mp.com/wiki/OnFilterScriptExit)/[OnGameMode](https://wiki.sa-mp.com/wiki/OnGameModeExit) Exit is called.
 >* **Parameters:** This function has no parameters.
 >* **Return values:** This function always returns 1.
 
@@ -296,7 +296,7 @@
 >* **Description:** Checks if a boss is created.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to check.
->* **Return values:**  
+>* **Return values: (bool)**  
 >  * `true`: The boss is created.
 >  * `false`: The boss is not created, or a bossid < 0 was given, or a bossid >= [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) was given.
 
@@ -305,13 +305,35 @@
 >* **Parameters:** 
 >  * `playerid`: The ID of the player to check if he is valid for the bossid.
 >  * `bossid`: The ID of the boss to check the player for.
->* **Return values:**  
+>* **Return values: (bool)**  
 >  * `true`: The player is connected, the boss is valid, the player is not equal to the boss's npcid, (the boss is not dead or the boss's displayIfDead is true), (the player is no npc and his interior equals the boss's interior and his world equals the boss's world and his state is not equal to PLAYER_STATE_NONE and his state is not equal to PLAYER_STATE_WASTED and his state is not equal to PLAYER_STATE_SPAWNED and his state is not equal to PLAYER_STATE_SPECTATING and he hasn't got his game paused) or (the player is an npc created with FCNPC and he is valid and he is spawned and he is not dead and his interior equals the boss's interior and his world equals the boss's world).
 >  * `false`: The player is not valid for the boss.
 
-native bool:WOW_IsPlayerInDisplayRange(playerid, bossid);
-native bool:WOW_IsPlayerInAggroRange(playerid, bossid);
-native bool:WOW_BossHasMeleeWeapons(bossid);
+#####WOW_IsPlayerInDisplayRange
+>* **Description:** Checks if a player is in the displayRange of a boss.
+>* **Parameters:** 
+>  * `playerid`: The ID of the player to check.
+>  * `bossid`: The ID of the boss to check.
+>* **Return values: (bool)**  
+>  * `true`: The player is in the displayRange.
+>  * `false`: The player is not in the displayRange, or the player is not connected or the boss is not valid.
+
+#####WOW_IsPlayerInAggroRange
+>* **Description:** Checks if a player is in the aggroRange of a boss.
+>* **Parameters:** 
+>  * `playerid`: The ID of the player to check.
+>  * `bossid`: The ID of the boss to check.
+>* **Return values: (bool)**  
+>  * `true`: The player is in the aggroRange .
+>  * `false`: The player is not in the aggroRange , or the player is not connected or the boss is not valid.
+
+#####WOW_BossHasMeleeWeapons
+>* **Description:** Checks if a boss currently has a melee weapon equipped.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to check.
+>* **Return values: (bool)**  
+>  * `true`: The boss has a melee weapon equipped.
+>  * `false`: The boss has no melee weapon equipped.
 
 #####WOW_GetBossNPCId
 >* **Description:** Get a boss's npcid/playerid.
@@ -326,12 +348,12 @@ native bool:WOW_BossHasMeleeWeapons(bossid);
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the TextDraw of.
 >  * `textdraw`: The TextDraw of the boss.
->* **Return values:**  
+>* **Return values: (Text)**  
 >  * `Text:Valid TextDraw`: The function executed successfully.
 >  * `Text:INVALID_TEXT_DRAW`: The function failed to execute. An invalid bossid was given, or a textdraw < 0 was given, or a textdraw >= [WOW_MAX_BOSS_TEXTDRAWS](./Critical-defines) was given.
 
 #####WOW_GetBossCurrentHealthPercent
->* **Description:** Get a boss's currentHealthPercent which is displayed in a TextDraw. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
+>* **Description:** Get a boss's currentHealthPercent which is displayed in TextDraw 1. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the currentHealthPercent of.
 >* **Return values:**  
@@ -346,5 +368,23 @@ native bool:WOW_BossHasMeleeWeapons(bossid);
 >  * `Valid bossid`: Player is a boss.
 >  * `WOW_INVALID_BOSS_ID`: Player is not a boss.
 
-native WOW_DamageBoss(bossid, damagerid, Float:amount);
-native WOW_HealBoss(bossid, healerid, Float:amount);
+#####WOW_DamageBoss
+>* **Description:** Damage a boss.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to damage.
+>  * `damagerid`: The ID of the player that gets credit for the damage.
+>  * `Float:amount`: The amount of damage to be afflicted.
+>* **Return values:**  
+>  * `1`: The boss died because of the damage.
+>  * `0`: The boss didn't die, or the boss is not valid, or the damagerid is not connected, or the boss is already dead, or the players's interior doesn't equal the boss's interior.
+* **Notes:** There has to be checked if the boss's interior is equal to the players's interior, because the NPC is visible and thus damagable in other interiors.
+
+#####WOW_HealBoss
+>* **Description:** Heal a boss.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to heal.
+>  * `healerid`: The ID of the player that gets credit for the healing.
+>  * `Float:amount`: The amount of healing to be afflicted.
+>* **Return values:**  
+>  * `1`: The boss healed fully because of the healing.
+>  * `0`: The boss didn't heal fully, or the boss is not valid, or the healrid is not connected, or the boss is dead.
