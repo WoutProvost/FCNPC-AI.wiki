@@ -74,7 +74,7 @@
 >  * `-1`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_SetSpellCastTime
->* **Description:** Set a spell's castTime.
+>* **Description:** Set a spell's castTime which is displayed in a TextDraw 7.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the castTime of.
 >  * `castTime`: The castTime to set. If a value < 0 was given, it will be reset to 0 and the spell will be instant.
@@ -132,10 +132,10 @@
 >  * `-1`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_SetSpellCastBarColorDark
->* **Description:** Set a spell's castBarColorDark.
+>* **Description:** Set a spell's background color which is displayed in a TextDraw 4.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the castBarColorDark of.
->  * `castBarColorDark`: The castBarColorDark to set.
+>  * `color`: The castBarColorDark to set.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
@@ -149,10 +149,10 @@
 >  * `-1`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_SetSpellCastBarColorLight
->* **Description:** Set a spell's castBarColorLight.
+>* **Description:** Set a spell's foreground color which is displayed in a TextDraw 5.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the castBarColorLight of.
->  * `castBarColorLight`: The castBarColorLight to set.
+>  * `color`: The castBarColorLight to set.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
@@ -166,17 +166,17 @@
 >  * `0`: The function executed successfully. CastBarInverted is false.
 >  * `-1`: The function failed to execute. An invalid spellid was given.
 
-//TODO
 #####WOW_SetSpellCastBarInverted
->* **Description:** Set wether the spell's cast bar TextDraw should go from full to empty, instead of the normal empty to full.
+>* **Description:** Set wether the spell's cast bar TextDraw 5 should go from full to empty, instead of the normal empty to full.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the castBarInverted of.
->  * `castBarInverted`: True to invert the TextDraw, false to do not.
->  * `invertProgressMade`: Should the boss's current castProgress be inverted as well?
-
+>  * `bool:inverted`: True to invert the TextDraw, false to do not.
+>  * `bool:invertProgressMade`: Should the boss's current [castProgress](./Casting-functions#wow_setbosscastingprogress) be inverted as well? Defaults to false.
+>     * `true`: This will update any boss that is casting this spell his castProgress as well so that the bar remains in position. For example: castTime 500, castProgress 450, not inverted &#10132; invert, castProgress will change to 50, bar remains in position.
+>     * `false`: This will not update any boss that is casting this spell his castProgress so that the bar inverts from big to small or vice versa. For example: castTime 500, castProgress 450, not inverted &#10132; invert, castProgress will stay 450, bar flips from big to small.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid spellid was given.
+>  * `0`: The function failed to execute. An invalid spellid was given, or the bar was already inverted when `inverted` was true, or the bar was already not inverted when `inverted` was false.
 
 #####WOW_GetSpellCastTimeInverted
 >* **Description:** Get a spell's castTimeInverted.
@@ -187,17 +187,17 @@
 >  * `0`: The function executed successfully. CastTimeInverted is false.
 >  * `-1`: The function failed to execute. An invalid spellid was given.
 
-//TODO
 #####WOW_SetSpellCastTimeInverted
->* **Description:** Set wether the spell's cast time TextDraw should go from castTime to 0, instead of the normal 0 to castTime.
+>* **Description:** Set wether the spell's cast bar TextDraw 7 should go from [castTime](#wow_setspellcasttime) to 0, instead of the normal 0 to castTime.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the castTimeInverted of.
->  * `castBarInverted`: True to invert the TextDraw, false to do not.
->  * `invertProgressMade`: Should the boss's current castProgress be inverted as well?
-
+>  * `bool:inverted`: True to invert the TextDraw, false to do not.
+>  * `bool:invertProgressMade`: Should the boss's current [castProgress](./Casting-functions#wow_setbosscastingprogress) be inverted as well? Defaults to false.
+>     * `true`: This will update any boss that is casting this spell his castProgress as well so that the displayed castTime remains equal. For example: castTime 500, castProgress 450, not inverted &#10132; invert, castProgress will change to 50, castTime remains equal.
+>     * `false`: This will not update any boss that is casting this spell his castProgress so that the displayed castTime inverts from big to small or vice versa. For example: castTime 500, castProgress 450, not inverted &#10132; invert, castProgress will stay 450, displayed castTime flips from big to small.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid spellid was given.
+>  * `0`: The function failed to execute. An invalid spellid was given, or the displayed castTime was already inverted when `inverted` was true, or the displayed castTime was already not inverted when `inverted` was false.
 
 #####WOW_GetSpellCanMove
 >* **Description:** Get a spell's canMove.
