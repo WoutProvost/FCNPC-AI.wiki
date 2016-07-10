@@ -18,10 +18,28 @@ WOW_GetBossCastingTarget(bossid);
 WOW_SetBossCastingTarget(bossid, targetid, bool:checkIfValid = false);
 WOW_GetBossCastingExtraProgress(bossid);
 WOW_SetBossCastingExtraProgress(bossid, progress);
-WOW_StopBossCasting(bossid);
-WOW_StopBossCastingSpell(bossid, spellid);
+
 WOW_StopAllBossesCasting();
 WOW_StopAllBossesCastingSpell(spellid);
+
+#####WOW_StopBossCasting
+>* **Description:** Stops a boss casting, regardless of the spell that is being cast.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss that should stop casting (if he is casting).
+>* **Return values:** 
+>  * `1`: If the boss was casting, he stops casting and [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) is called with `castComplete` false.
+>  * `0`: An invalid bossid was given, or an invalid spellid was given.
+>* **Note:** If the boss was not casting, WOW_OnBossStopCasting will not be called.
+
+#####WOW_StopBossCastingSpell
+>* **Description:** Stops a boss casting a particular spell.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss that should stop casting (if he is casting).
+>  * `spellid`: The ID of the spell that the boss should stop casting.
+>* **Return values:** 
+>  * `1`: If the boss was casting the given spell, he stops casting and [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) is called with `castComplete` false.
+>  * `0`: An invalid bossid was given, or an invalid spellid was given.
+>* **Note:** If the boss was not casting, WOW_OnBossStopCasting will not be called.
 
 #####WOW_IsBossCasting
 >* **Description:** Checks if a boss is casting, regardless of the spell that is being cast.
