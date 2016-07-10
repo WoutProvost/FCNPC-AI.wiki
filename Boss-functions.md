@@ -167,22 +167,22 @@
 >* **Description:** Get a boss's currentHealth.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the currentHealth of.
->  * `health`: The variable into which to store the currentHealth, passed by reference.
+>  * `&Float:health`: The variable into which to store the currentHealth, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossCurrentHealth
->* **Description:** Set a boss's currentHealth which is displayed in a TextDraw and a TextDraw health bar.
+>* **Description:** Set a boss's currentHealth which is displayed in TextDraw 2 and represented by the TextDraw 0 health bar.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the currentHealth of.
->  * `health`: The currentHealth to set. If a value == 0.0 was given, the boss will die immediately. If a value < 0.0 was given, it will be reset to the boss's maximumHealth.
+>  * `Float:health`: The currentHealth to set. If a value == 0.0 was given, the boss will die immediately. If a value < 0.0 was given, it will be reset to the boss's [maximumHealth](#wow_setbossmaxhealth).
 >    * `Note`: When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
->  * `keepHealthPercent `: Should maxHealth be adapted? Defaults to false.
->     * `true`: This will update the boss's max health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> currentHealth is set to 400, maxHealth will change to 1000, percent is still 0.4.
+>  * `bool:keepHealthPercent `: Should maxHealth be adapted? Defaults to false.
+>     * `true`: This will update the boss's max health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; currentHealth is set to 400, maxHealth will change to 1000, percent is still 0.4.
 >     * `false`: 
->       1. `Value <= maxHealth`: This will not change the boss's max health. For example: maxHealth 1500, currentHealth 600, percent is 0.4 ==> currentHealth set to 1000, maxHealth is still 1500, percent is now 0.66.
->       2. `Value > maxHealth`: This will as well lower the boss's max health to be equal to the value given, because a boss can't have more currentHealth than maximumHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> currentHealth set to 600, maxHealth will change to 600, percent is now 1.0.
+>       1. `Value <= maxHealth`: This will not change the boss's max health. For example: maxHealth 1500, currentHealth 600, percent is 0.4 &#10132; currentHealth set to 1000, maxHealth is still 1500, percent is now 0.66.
+>       2. `Value > maxHealth`: This will as well lower the boss's max health to be equal to the value given, because a boss can't have more currentHealth than maximumHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; currentHealth set to 600, maxHealth will change to 600, percent is now 1.0.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
