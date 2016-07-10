@@ -2,3 +2,4 @@
 * All boss/spell textdraws are hidden for a player if that player dies.
 * [Boss functions](./Boss-functions)
 * [Spell functions](./Spell-functions)
+* [Casting functions](./Casting-functions)
