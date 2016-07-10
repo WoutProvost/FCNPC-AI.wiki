@@ -212,7 +212,7 @@
 >* **Description:** Set wether a boss can move while he is casting the spell.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the canMove of.
->  * `canMove`: True if the boss can move while casting, false to do not.
+>  * `bool:canMove`: True if the boss can move while casting, false to do not.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
@@ -230,7 +230,7 @@
 >* **Description:** Set wether a boss can attack while he is casting the spell.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the canAttack of.
->  * `canAttack`: True if the boss can attack while casting, false to do not.
+>  * `bool:canAttack`: True if the boss can attack while casting, false to do not.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
@@ -239,7 +239,7 @@
 >* **Description:** Get a spell's info.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to get the info of.
->  * `info`: An array into which to store the info, passed by reference.
+>  * `info[]`: An array into which to store the info, passed by reference.
 >  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_SPELL_INFO](./Spell-defines#wow_max_spell_info).
 >* **Return values:**  
 >  * `Info length`: The function executed successfully.
@@ -249,13 +249,13 @@
 >* **Description:** Set a spell's info.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the info of.
->  * `info`: The info to set. Max length is [WOW_MAX_SPELL_INFO](./Spell-defines#wow_max_spell_info). Any string can be used, including a [null string](./Critical-defines) which is `""` and [WOW_INVALID_STRING](./Critical-defines).
+>  * `info[]`: The info to set. Max length is [WOW_MAX_SPELL_INFO](./Spell-defines#wow_max_spell_info). If [WOW_INVALID_STRING](./Critical-defines) is given, the system will generate a spellInfo based on the other spell settings. To give the spell no info, use a [null string](./Critical-defines) which is `""`. 
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_DestroySpell
->* **Description:** Destroys a spell that was created using one of the [WOW_CreateSpell](#wow_createspell) functions.
+>* **Description:** Destroys a spell that was created using one of the [WOW_CreateSpell](#wow_createspellfull) functions.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to destroy.
 >* **Return values:**  
@@ -263,7 +263,7 @@
 >  * `0`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_DestroyAllSpells
->* **Description:** Destroys all spells that were created using one of the WOW_CreateSpell functions. This function gets executed automatically when [OnFilterScript](https://wiki.sa-mp.com/wiki/OnFilterScriptExit)/[OnGameMode](https://wiki.sa-mp.com/wiki/OnGameModeExit) Exit is called.
+>* **Description:** Destroys all spells that were created using one of the [WOW_CreateSpell](#wow_createspellfull) functions. This function gets executed automatically when [OnFilterScript](https://wiki.sa-mp.com/wiki/OnFilterScriptExit)/[OnGameMode](https://wiki.sa-mp.com/wiki/OnGameModeExit) Exit is called.
 >* **Parameters:** This function has no parameters.
 >* **Return values:** This function always returns 1.
 
@@ -271,6 +271,17 @@
 >* **Description:** Checks if a spell is created.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to check.
->* **Return values:**  
+>* **Return values: (bool)**  
 >  * `true`: The spell is created.
 >  * `false`: The spell is not created, or a spellid < 0 was given, or a spellid >= [WOW_MAX_SPELLS](./Spell-defines#wow_max_spells) was given.
+
+#####WOW_SpellToString
+>* **Description:** Get a spell's name + info.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to get the name + info of.
+>  * `string[]`: An array into which to store the name + info, passed by reference.
+>  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_SPELL_NAME + WOW_MAX_SPELL_INFO + 15](./Spell-defines#wow_max_spell_info).
+>  * `bool:allowDefaultColors`: Should the string be colored with the system default colors. Defaults to true.
+>* **Return values:**  
+>  * `String length`: The function executed successfully.
+>  * `-1`: The function failed to execute. An invalid spellid was given.
