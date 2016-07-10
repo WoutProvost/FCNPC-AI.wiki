@@ -1,35 +1,6 @@
 * A player will aggro a boss with no target, if the player shoots him from afar.
 * A player will lose aggro from a boss if the boss streames out for that player.
 
-#####WOW_IsValidBoss
->* **Description:** Checks if a boss is created.
->* **Parameters:** 
->  * `bossid`: The ID of the boss to check.
->* **Return values:**  
->  * `true`: The boss is created.
->  * `false`: The boss is not created, or a bossid < 0 was given, or a bossid >= [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) was given.
-
-#####WOW_DestroyAllBosses
->* **Description:** Destroys all bosses that were created using one of the WOW_CreateBoss functions. This function gets executed automatically when [OnFilterScript](https://wiki.sa-mp.com/wiki/OnFilterScriptExit)/[OnGameMode](https://wiki.sa-mp.com/wiki/OnGameModeExit) Exit is called.
->* **Parameters:** This function has no parameters.
->* **Return values:** This function always returns 1.
-
-#####WOW_DestroyBoss
->* **Description:** Destroys a boss that was created using one of the [WOW_CreateBoss](#wow_createboss) functions.
->* **Parameters:** 
->  * `bossid`: The ID of the boss to destroy.
->* **Return values:**  
->  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid bossid was given.
-
-#####WOW_CreateBoss
->* **Description:** Creates a boss with all settings as their default values.
->* **Parameters:** 
->  * `name`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
->* **Return values:**  
->  * `Valid bossid`: The function executed successfully.
->  * `WOW_INVALID_BOSS_ID`: The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or FCNPC_Create failed.
-
 #####WOW_CreateBossFull
 >* **Description:** Creates a boss with customized settings.
 >* **Parameters:** 
@@ -56,6 +27,14 @@
 >  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to -1.
 >  * `meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to true.
 >* **Return values:** See [WOW_CreateBoss](#wow_createboss).
+
+#####WOW_CreateBoss
+>* **Description:** Creates a boss with all settings as their default values.
+>* **Parameters:** 
+>  * `name`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
+>* **Return values:**  
+>  * `Valid bossid`: The function executed successfully.
+>  * `WOW_INVALID_BOSS_ID`: The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or FCNPC_Create failed.
 
 #####WOW_GetBossFullName
 >* **Description:** Get a boss's fullName.
@@ -300,6 +279,40 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
+#####WOW_DestroyBoss
+>* **Description:** Destroys a boss that was created using one of the [WOW_CreateBoss](#wow_createboss) functions.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to destroy.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
+#####WOW_DestroyAllBosses
+>* **Description:** Destroys all bosses that were created using one of the WOW_CreateBoss functions. This function gets executed automatically when [OnFilterScript](https://wiki.sa-mp.com/wiki/OnFilterScriptExit)/[OnGameMode](https://wiki.sa-mp.com/wiki/OnGameModeExit) Exit is called.
+>* **Parameters:** This function has no parameters.
+>* **Return values:** This function always returns 1.
+
+#####WOW_IsValidBoss
+>* **Description:** Checks if a boss is created.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to check.
+>* **Return values:**  
+>  * `true`: The boss is created.
+>  * `false`: The boss is not created, or a bossid < 0 was given, or a bossid >= [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) was given.
+
+#####WOW_IsBossValidForPlayer
+>* **Description:** Checks if a player is valid for a boss.
+>* **Parameters:** 
+>  * `playerid`: The ID of the player to check if he is valid for the bossid.
+>  * `bossid`: The ID of the boss to check the player for.
+>* **Return values:**  
+>  * `true`: The player is connected, the boss is valid, the player is not equal to the boss's npcid, (the boss is not dead or the boss's displayIfDead is true), (the player is no npc and his interior equals the boss's interior and his world equals the boss's world and his state is not equal to PLAYER_STATE_NONE and his state is not equal to PLAYER_STATE_WASTED and his state is not equal to PLAYER_STATE_SPAWNED and his state is not equal to PLAYER_STATE_SPECTATING and he hasn't got his game paused) or (the player is an npc created with FCNPC and he is valid and he is spawned and he is not dead and his interior equals the boss's interior and his world equals the boss's world).
+>  * `false`: The player is not valid for the boss.
+
+native bool:WOW_IsPlayerInDisplayRange(playerid, bossid);
+native bool:WOW_IsPlayerInAggroRange(playerid, bossid);
+native bool:WOW_BossHasMeleeWeapons(bossid);
+
 #####WOW_GetBossNPCId
 >* **Description:** Get a boss's npcid/playerid.
 >* **Parameters:** 
@@ -333,11 +346,5 @@
 >  * `Valid bossid`: Player is a boss.
 >  * `WOW_INVALID_BOSS_ID`: Player is not a boss.
 
-#####WOW_IsBossValidForPlayer
->* **Description:** Checks if a player is valid for a boss.
->* **Parameters:** 
->  * `playerid`: The ID of the player to check if he is valid for the bossid.
->  * `bossid`: The ID of the boss to check the player for.
->* **Return values:**  
->  * `true`: The player is connected, the boss is valid, the player is not equal to the boss's npcid, (the boss is not dead or the boss's displayIfDead is true), (the player is no npc and his interior equals the boss's interior and his world equals the boss's world and his state is not equal to PLAYER_STATE_NONE and his state is not equal to PLAYER_STATE_WASTED and his state is not equal to PLAYER_STATE_SPAWNED and his state is not equal to PLAYER_STATE_SPECTATING and he hasn't got his game paused) or (the player is an npc created with FCNPC and he is valid and he is spawned and he is not dead and his interior equals the boss's interior and his world equals the boss's world).
->  * `false`: The player is not valid for the boss.
+native WOW_DamageBoss(bossid, damagerid, Float:amount);
+native WOW_HealBoss(bossid, healerid, Float:amount);
