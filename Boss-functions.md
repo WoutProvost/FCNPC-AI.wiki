@@ -98,7 +98,7 @@
 >     * `true`: This will update the boss's currentHealth as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
 >     * `false`: 
 >       1. `Value >= currentHealth`: This will not change the boss's currentHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth is still 200, percent is now 0.2.
->       2. `Value < currentHealth`: This will as well lower the boss's currentHealth to be equal to the value given, because a boss can't have more currentHealth than maximumHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 ==> maxHealth set to 150, currentHealth will change to 150, percent is now 1.0.
+>       2. `Value < currentHealth`: This will as well lower the boss's currentHealth to be equal to the value given, because a boss can't have more currentHealth than maximumHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 150, currentHealth will change to 150, percent is now 1.0.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
