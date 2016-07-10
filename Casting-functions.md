@@ -19,8 +19,18 @@ WOW_SetBossCastingTarget(bossid, targetid, bool:checkIfValid = false);
 WOW_GetBossCastingExtraProgress(bossid);
 WOW_SetBossCastingExtraProgress(bossid, progress);
 
-WOW_StopAllBossesCasting();
-WOW_StopAllBossesCastingSpell(spellid);
+#####WOW_StopAllBossesCasting
+>* **Description:** Stops all bosses from casting, regardless of the spell that they are casting.
+>* **Parameters:** This function has no parameters.
+>* **Return values:** This function always returns 1.
+
+#####WOW_StopAllBossesCastingSpell
+>* **Description:** Stops all bosses from casting a particular spell.
+>* **Parameters:**
+>  * `spellid`: The ID of the spell that should stop being cast by all bosses (if they are casting it).
+>* **Return values:**
+>  * `1`: All bosses stopped casting the given spell.
+>  * `0`: An invalid spellid was given.
 
 #####WOW_StopBossCasting
 >* **Description:** Stops a boss casting, regardless of the spell that is being cast.
