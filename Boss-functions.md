@@ -199,9 +199,9 @@
 #####WOW_SetBossTarget
 >* **Description:** Set boss's target which he will move to and attack.
 >* **Parameters:** 
->  * `bossid`: The ID of the boss to set the aggroRange of.
->  * `playerid`: The target to set. Can be INVALID_PLAYER_ID if `checkForAggroRange` is false, the streamedIn and isValid checks will be skipped.
->  * `checkForAggroRange`: Should there be checked if this new target is within the aggroRange? Defaults to false.
+>  * `bossid`: The ID of the boss to set the target of.
+>  * `playerid`: The target to set. Can be INVALID_PLAYER_ID. If `checkForAggroRange` is false, the streamedIn and isValid checks will be skipped.
+>  * `bool:checkForAggroRange`: Should there be checked if this new target is within the aggroRange? Defaults to false.
 >     * `true`: 
 >       1. `Target in range`: The old target (if there is one) will lose aggro. The target will be set to the new target and the new target will get aggro. If there was no target before, the encounter will start. If the new target is INVALID_PLAYER_ID, the encounter will stop.
 >       2. `Target not in range`: The target will not be set and the old target (if there is one) will keep aggro.
@@ -209,7 +209,7 @@
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or the player was not in aggro range when `checkForAggroRange` was true, or the player was invalid for the boss, or the player was not streamed in for the boss.
->* **Notes:** The boss will automatically try to find a new target if his old target becomes invalid or streams out for the boss. If no new target is found the encounter will stop. The boss will automatically target a player if the boss takes damage from that player an the boss has no target yet. The old target will lose aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` true is used.
+>* **Notes:** The boss will automatically try to find a new target if his old target becomes invalid or streams out for the boss. If no new target is found the [encounter will stop](./Boss-callbacks#wow_onbossencounterstop). The boss will automatically target a player if the boss takes damage from that player an the boss has no target yet. The old target will lose aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` true is used.
 
 #####WOW_GetBossMoveInfo
 >* **Description:** Get a boss's moveType, moveSpeed, moveRadius and moveSetAngle.
