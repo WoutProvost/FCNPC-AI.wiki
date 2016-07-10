@@ -27,8 +27,8 @@
 >  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to -1.
 >  * `bool:meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to true.
 >* **Return values:** 
->  * `Valid bossid`: The function executed successfully.
->  * `WOW_INVALID_BOSS_ID`: The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or FCNPC_Create failed.
+>  * `Valid bossid`: See [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses). The function executed successfully.
+>  * `WOW_INVALID_BOSS_ID`: See [WOW_INVALID_BOSS_ID](./Critical-defines). The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or [FCNPC_Create](https://github.com/Open-GTO/FCNPC#natives) failed.
 
 #####WOW_CreateBoss
 >* **Description:** Creates a boss with all settings as their default values.
