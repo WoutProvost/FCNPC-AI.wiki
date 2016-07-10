@@ -215,10 +215,10 @@
 >* **Description:** Get a boss's moveType, moveSpeed, moveRadius and moveSetAngle.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the moveInfo of.
->  * `moveType`: The variable into which to store the moveType, passed by reference.
->  * `moveSpeed`: The variable into which to store the moveSpeed, passed by reference.
->  * `moveRadius`: The variable into which to store the moveRadius, passed by reference.
->  * `moveSetAngle`: The variable into which to store the moveSetAngle, passed by reference.
+>  * `&type`: The variable into which to store the moveType, passed by reference.
+>  * `&Float:speed`: The variable into which to store the moveSpeed, passed by reference.
+>  * `&Float:radius`: The variable into which to store the moveRadius, passed by reference.
+>  * `&bool:setAngle`: The variable into which to store the moveSetAngle, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -228,9 +228,9 @@
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the moveInfo of.
 >  * `type`: The moveType to set.
->  * `speed`: The moveSpeed to set.
->  * `radius`: The moveRadius to set.
->  * `setAngle`: The moveSetAngle to set.
+>  * `Float:speed`: The moveSpeed to set.
+>  * `Float:radius`: The moveRadius to set.
+>  * `bool:setAngle`: The moveSetAngle to set.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -239,9 +239,9 @@
 >* **Description:** Get a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the rangedAttackInfo of.
->  * `distance`: The variable into which to store the rangedAttackDistance, passed by reference.
->  * `delay`: The variable into which to store the rangedAttackDelay, passed by reference.
->  * `setAngle`: The variable into which to store the rangedAttackSetAngle, passed by reference.
+>  * `&Float:distance`: The variable into which to store the rangedAttackDistance, passed by reference.
+>  * `&delay`: The variable into which to store the rangedAttackDelay, passed by reference.
+>  * `&bool:setAngle`: The variable into which to store the rangedAttackSetAngle, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -250,9 +250,9 @@
 >* **Description:** Set a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the rangedAttackInfo of.
->  * `distance`: The rangedAttackDistance to set.
+>  * `Float:distance`: The rangedAttackDistance to set.
 >  * `delay`: The rangedAttackDelay to set.
->  * `setAngle`: The rangedAttackSetAngle to set.
+>  * `bool:setAngle`: The rangedAttackSetAngle to set.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -261,9 +261,9 @@
 >* **Description:** Get a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the meleeAttackInfo of.
->  * `distance`: The variable into which to store the meleeAttackDistance, passed by reference.
->  * `delay`: The variable into which to store the meleeAttackDelay, passed by reference.
->  * `useFightStyle`: The variable into which to store the useFightStyle, passed by reference.
+>  * `&Float:distance`: The variable into which to store the meleeAttackDistance, passed by reference.
+>  * `&delay`: The variable into which to store the meleeAttackDelay, passed by reference.
+>  * `&bool:useFightStyle`: The variable into which to store the useFightStyle, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -272,9 +272,9 @@
 >* **Description:** Set a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the meleeAttackInfo of.
->  * `distance`: The meleeAttackDistance to set.
+>  * `Float:distance`: The meleeAttackDistance to set.
 >  * `delay`: The meleeAttackDelay to set.
->  * `useFightStyle `: The useFightStyle to set.
+>  * `bool:useFightStyle `: The useFightStyle to set.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
