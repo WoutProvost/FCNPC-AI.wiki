@@ -2,51 +2,30 @@
 * Cast progress is always a positive number and will always increase while casting (even if [WOW_SetSpellCastBarInverted](#wow_setspellcastbarinverted) or [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted) are set to true). The representation on the TextDraw is just adapted.
 * Instant spells don't show the cast bar for an additional time, regardless of the value of [WOW_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#wow_cast_bar_show_extra_time).
 
-#####WOW_IsValidSpell
->* **Description:** Checks if a spell is created.
+#####WOW_CreateSpellFull
+>* **Description:** Creates a spell with customized settings.
 >* **Parameters:** 
->  * `spellid`: The ID of the spell to check.
->* **Return values:**  
->  * `true`: The spell is created.
->  * `false`: The spell is not created, or a spellid < 0 was given, or a spellid >= [WOW_MAX_SPELLS](./Spell-defines#wow_max_spells) was given.
-
-#####WOW_DestroyAllSpells
->* **Description:** Destroys all spells that were created using one of the WOW_CreateSpell functions. This function gets executed automatically when [OnFilterScript](https://wiki.sa-mp.com/wiki/OnFilterScriptExit)/[OnGameMode](https://wiki.sa-mp.com/wiki/OnGameModeExit) Exit is called.
->* **Parameters:** This function has no parameters.
->* **Return values:** This function always returns 1.
-
-#####WOW_DestroySpell
->* **Description:** Destroys a spell that was created using one of the [WOW_CreateSpell](#wow_createspell) functions.
->* **Parameters:** 
->  * `spellid`: The ID of the spell to destroy.
->* **Return values:**  
->  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid spellid was given.
-
-#####WOW_CreateSpell
->* **Description:** Creates a spell with all settings as their default values.
->* **Parameters:** 
->  * `name`: See [WOW_SetSpellName](#wow_setspellname).
+>  * `name[]`: See [WOW_SetSpellName](#wow_setspellname).
+>  * `type`: See [WOW_SetSpellType](#wow_setspelltype). Defaults to [WOW_SPELL_TYPE_CUSTOM](./Spell-types).
+>  * `castTime`: See [WOW_SetSpellCastTime](#wow_setspellcasttime) with `keepCastPercent` false. Defaults to 2000.
+>  * `Float:amount`: See [WOW_SetSpellAmount](#wow_setspellamount). Defaults to 0.0.
+>  * `percentType`: See [WOW_SetSpellPercentType](#wow_setspellpercenttype). Defaults to [WOW_PERCENT_TYPE_CUSTOM](./Percent-types).
+>  * `castBarColorDark`: See [WOW_SetSpellCastBarColorDark](#wow_setspellcastbarcolordark). Defaults to [0x645005ff](http://www.colorpicker.com/645005).
+>  * `castBarColorLight`: See [WOW_SetSpellCastBarColorLight](#wow_setspellcastbarcolorlight). Defaults to [0xb4820aff](http://www.colorpicker.com/B4820A).
+>  * `bool:castBarInverted`: See [WOW_SetSpellCastBarInverted](#wow_setspellcastbarinverted) with `invertProgressMade` false. Defaults to false.
+>  * `bool:castTimeInverted`: See [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted) with `invertProgressMade` false. Defaults to false.
+>  * `bool:canMove`: See [WOW_SetSpellCanMove](#wow_setspellcanmove). Defaults to false.
+>  * `bool:canAttack`: See [WOW_SetSpellCanAttack](#wow_setspellcanattack). Defaults to false.
+>  * `info[]`: See [WOW_SetSpellInfo](#wow_setspellinfo). Defaults to [WOW_INVALID_STRING](./Critical-defines).
 >* **Return values:**  
 >  * `Valid spellid`: The function executed successfully.
 >  * `WOW_INVALID_SPELL_ID`: The function failed to execute. [WOW_MAX_SPELLS](./Spell-defines#wow_max_spells) limit was reached before.
 
-#####WOW_CreateSpellFull
->* **Description:** Creates a spell with customized settings.
+#####WOW_CreateSpell
+>* **Description:** Creates a spell with all settings as their default values.
 >* **Parameters:** 
->  * `name`: See [WOW_CreateSpell](#wow_createspell).
->  * `type`: See [WOW_SetSpellType](#wow_setspelltype). Defaults to [WOW_SPELL_TYPE_CUSTOM](./Spell-types).
->  * `castTime`: See [WOW_SetSpellCastTime](#wow_setspellcasttime) with `keepCastPercent` false. Defaults to 2000.
->  * `amount`: See [WOW_SetSpellAmount](#wow_setspellamount). Defaults to 0.0.
->  * `percentType`: See [WOW_SetSpellPercentType](#wow_setspellpercenttype). Defaults to [WOW_PERCENT_TYPE_CUSTOM](./Percent-types).
->  * `castBarColorDark`: See [WOW_SetSpellCastBarColorDark](#wow_setspellcastbarcolordark). Defaults to [0x645005ff](http://www.colorpicker.com/645005).
->  * `castBarColorLight`: See [WOW_SetSpellCastBarColorLight](#wow_setspellcastbarcolorlight). Defaults to [0xb4820aff](http://www.colorpicker.com/B4820A).
->  * `castBarInverted`: See [WOW_SetSpellCastBarInverted](#wow_setspellcastbarinverted) with `invertProgressMade` false. Defaults to false.
->  * `castTimeInverted`: See [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted) with `invertProgressMade` false. Defaults to false.
->  * `canMove`: See [WOW_SetSpellCanMove](#wow_setspellcanmove). Defaults to false.
->  * `canAttack`: See [WOW_SetSpellCanAttack](#wow_setspellcanattack). Defaults to false.
->  * `info`: See [WOW_SetSpellInfo](#wow_setspellinfo). Defaults to [WOW_INVALID_STRING](./Critical-defines).
->* **Return values:** See [WOW_CreateSpell](#wow_createspell).
+>  * `name[]`: See [WOW_CreateSpellFull](#wow_createspellfull).
+>* **Return values:** See [WOW_CreateSpellFull](#wow_createspellfull).
 
 #####WOW_GetSpellName
 >* **Description:** Get a spell's name.
@@ -273,3 +252,24 @@ TODO
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_DestroySpell
+>* **Description:** Destroys a spell that was created using one of the [WOW_CreateSpell](#wow_createspell) functions.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to destroy.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid spellid was given.
+
+#####WOW_DestroyAllSpells
+>* **Description:** Destroys all spells that were created using one of the WOW_CreateSpell functions. This function gets executed automatically when [OnFilterScript](https://wiki.sa-mp.com/wiki/OnFilterScriptExit)/[OnGameMode](https://wiki.sa-mp.com/wiki/OnGameModeExit) Exit is called.
+>* **Parameters:** This function has no parameters.
+>* **Return values:** This function always returns 1.
+
+#####WOW_IsValidSpell
+>* **Description:** Checks if a spell is created.
+>* **Parameters:** 
+>  * `spellid`: The ID of the spell to check.
+>* **Return values:**  
+>  * `true`: The spell is created.
+>  * `false`: The spell is not created, or a spellid < 0 was given, or a spellid >= [WOW_MAX_SPELLS](./Spell-defines#wow_max_spells) was given.
