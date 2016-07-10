@@ -1,4 +1,15 @@
-WOW_StartBossCastingSpell(bossid, spellid, targetid = INVALID_PLAYER_ID, bool:checkIfValid = false);
+#####WOW_StartBossCastingSpell
+>* **Description:** Start a boss casting a spell.
+>* **Parameters:** 
+//TODO
+>  * `bossid`: The ID of the boss to start the cast of.
+>  * `spellid`: The ID of the spell to start the cast of.
+>  * `targetid`: The ID of the spell to start the cast of. Can be INVALID_PLAYER_ID. Defaults to INVALID_PLAYER_ID.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is dead, or the boss is casting already, or target is invalid when `checkIfValid` is true.
+>* **Notes:** When the spell is instant, [OW_OnBossStartCasting](./Casting-callbacks#wow_onbossstartcasting) and [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) will be called immediately after each other.
+
 WOW_GetBossCastingSpell(bossid);
 WOW_SetBossCastingSpell(bossid, spellid, bool:keepCastPercent = false);
 WOW_GetBossCastingProgress(bossid);
