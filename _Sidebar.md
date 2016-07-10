@@ -7,6 +7,7 @@
 * [Functions](./Functions)
  * [Boss functions](./Boss-functions)
  * [Spell functions](./Spell-functions)
+ * [Casting functions](./Casting-functions)
 * [Callbacks](./Callbacks)
  * [Boss callbacks](./Boss-callbacks)
  * [Spell callbacks](./Spell-callbacks)
