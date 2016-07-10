@@ -372,7 +372,7 @@
 >* **Description:** Damage a boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to damage.
->  * `damagerid`: The ID of the player that gets credit for the damage.
+>  * `damagerid`: The ID of the player that gets credit for the damage. Can be INVALID_PLAYER_ID.
 >  * `Float:amount`: The amount of damage to be afflicted.
 >* **Return values:**  
 >  * `1`: The boss died because of the damage.
@@ -383,7 +383,7 @@
 >* **Description:** Heal a boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to heal.
->  * `healerid`: The ID of the player that gets credit for the healing.
+>  * `healerid`: The ID of the player that gets credit for the healing. Can be INVALID_PLAYER_ID.
 >  * `Float:amount`: The amount of healing to be afflicted.
 >* **Return values:**  
 >  * `1`: The boss healed fully because of the healing.
