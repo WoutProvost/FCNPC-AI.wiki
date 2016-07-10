@@ -4,37 +4,37 @@
 #####WOW_CreateBossFull
 >* **Description:** Creates a boss with customized settings.
 >* **Parameters:** 
->  * `name`: See [WOW_CreateBoss](#wow_createboss).
->  * `fullname`: See [WOW_SetBossFullName](#wow_setbossfullname). Defaults to [WOW_INVALID_STRING](./Critical-defines).
+>  * `name[]`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
+>  * `fullName[]`: See [WOW_SetBossFullName](#wow_setbossfullname). Defaults to [WOW_INVALID_STRING](./Critical-defines).
 >  * `iconid`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [WOW_INVALID_ICON_ID](./Critical-defines).
 >  * `iconMarker`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
 >  * `iconColor`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [0xff0000ff](http://www.colorpicker.com/FF0000).
 >  * `iconStyle`: See [WOW_SetBossMapiconInfo](#wow_setbossmapiconinfo). Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
->  * `maxHealth`: See [WOW_SetBossMaxHealth](#wow_setbossmaxhealth) with `keepHealthPercent` false. Defaults to 100000.0.
->  * `rangeDisplay`: See [WOW_SetBossDisplayRange](#wow_setbossdisplayrange). Defaults to 100.0.
->  * `rangeAggro`: See [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` false.
->  * `displayIfDead`: See [WOW_SetBossDisplayIfDead](#wow_setbossdisplayifdead). Defaults to true.
->  * `currentHealth`: See [WOW_SetBossCurrentHealth](#wow_setbosscurrenthealth) with `keepHealthPercent` false. Defaults to -1.0.
+>  * `Float:maxHealth`: See [WOW_SetBossMaxHealth](#wow_setbossmaxhealth) with `keepHealthPercent` false. Defaults to 100000.0.
+>  * `Float:rangeDisplay`: See [WOW_SetBossDisplayRange](#wow_setbossdisplayrange). Defaults to 100.0.
+>  * `Float:rangeAggro`: See [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` false. Defaults to 20.0.
+>  * `bool:displayIfDead`: See [WOW_SetBossDisplayIfDead](#wow_setbossdisplayifdead). Defaults to true.
+>  * `Float:currentHealth`: See [WOW_SetBossCurrentHealth](#wow_setbosscurrenthealth) with `keepHealthPercent` false. Defaults to -1.0.
 >  * `targetid`: See [WOW_SetBossTarget](#wow_setbosstarget) with `checkForAggroRange` false. Defaults to INVALID_PLAYER_ID.
 >  * `moveType`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to MOVE_TYPE_SPRINT.
->  * `moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.5.
->  * `moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.0.
->  * `moveSetAngle`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to true.
->  * `rangedAttackDistance`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 20.0.
+>  * `Float:moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.5.
+>  * `Float:moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.0.
+>  * `bool:moveSetAngle`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to true.
+>  * `Float:rangedAttackDistance`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 20.0.
 >  * `rangedAttackDelay`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 0.
->  * `rangedAttackSetAngle`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to true.
->  * `meleeAttackDistance`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to 1.0.
+>  * `bool:rangedAttackSetAngle`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to true.
+>  * `Float:meleeAttackDistance`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to 1.0.
 >  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to -1.
->  * `meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to true.
->* **Return values:** See [WOW_CreateBoss](#wow_createboss).
+>  * `bool:meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to true.
+>* **Return values:** 
+>  * `Valid bossid`: The function executed successfully.
+>  * `WOW_INVALID_BOSS_ID`: The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or FCNPC_Create failed.
 
 #####WOW_CreateBoss
 >* **Description:** Creates a boss with all settings as their default values.
 >* **Parameters:** 
->  * `name`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
->* **Return values:**  
->  * `Valid bossid`: The function executed successfully.
->  * `WOW_INVALID_BOSS_ID`: The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or FCNPC_Create failed.
+>  * `name[]`: See [WOW_CreateBossFull](#wow_createbossfull).
+>* **Return values:** See [WOW_CreateBossFull](#wow_createbossfull).
 
 #####WOW_GetBossFullName
 >* **Description:** Get a boss's fullName.
