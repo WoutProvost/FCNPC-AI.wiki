@@ -92,7 +92,7 @@
 >* **Description:** Set a boss's maximumHealth.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the maxHealth of.
->  * `Float:health`: The maxHealth to set. If a value <= 0 was given, it will be reset to 0 and the boss will die immediately.
+>  * `Float:health`: The maxHealth to set. If a value <= 0.0 was given, it will be reset to 0.0 and the boss will die immediately.
 >    * `Note`: When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 >  * `bool:keepHealthPercent `: Should currentHealth be adapted? Defaults to false.
 >     * `true`: This will update the boss's currentHealth as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
@@ -116,7 +116,7 @@
 >* **Description:** Set the range at which the boss's TextDraws should appear for a player.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the displayRange of.
->  * `Float:range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0 and the boss's TextDraws will never show.
+>  * `Float:range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0.0 and the boss's TextDraws will never show.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -125,7 +125,7 @@
 >* **Description:** Get a boss's aggroRange.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the aggroRange of.
->  * `range`: The variable into which to store the aggroRange, passed by reference.
+>  * `&Float:range`: The variable into which to store the aggroRange, passed by reference.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -134,9 +134,9 @@
 >* **Description:** Set the range at which a player aggros the boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the aggroRange of.
->  * `range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0 and no player will take aggro from the boss by approaching him.
+>  * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0 and no player will take aggro from the boss by approaching him.
 >    * `Note`: If aggroRange is 0.0, a target can still be set with [WOW_SetBossTarget](#wow_setbosstarget) or when the boss takes damage from a player. But the encounter will stop when his current target becomes invalid.
->  * `checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
+>  * `bool:checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
 >     * `true`: 
 >       1. `Target in range`: The target (if there is one) will keep aggro.
 >       2. `Target not in range`: The target (if there is one) will lose aggro.
