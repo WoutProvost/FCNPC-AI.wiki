@@ -158,7 +158,7 @@
 >* **Description:** Set wether the boss's TextDraws should keep being shown to players when he is dead. 
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the displayIfDead of.
->  * `displayIfDead`: True to keep displaying the TextDraws, false to do not.
+>  * `bool:displayIfDead`: True to keep displaying the TextDraws, false to do not.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
