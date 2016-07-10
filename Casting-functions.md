@@ -23,8 +23,24 @@ WOW_StopBossCastingSpell(bossid, spellid);
 WOW_StopAllBossesCasting();
 WOW_StopAllBossesCastingSpell(spellid);
 
-bool:WOW_IsBossCasting(bossid);
-bool:WOW_IsBossCastingSpell(bossid, spellid);
+#####WOW_IsBossCasting
+>* **Description:** Checks if a boss is casting, regardless of the spell that is being cast.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to check.
+>* **Return values: (bool)**  
+>  * `true`: The boss is casting.
+>  * `false`: An invalid bossid was given, or an invalid spellid was given, or the boss is not casting.
+>* **Note:** When the boss has finished casting, but the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), this function will return false! Use [WOW_IsBossCastBarExtra](#wow_isbosscastbarextra) instead.
+
+#####WOW_IsBossCastingSpell
+>* **Description:** Checks if a boss is casting a particular spell.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to check.
+>  * `spellid`: The ID of the spell to check.
+>* **Return values: (bool)**  
+>  * `true`: The boss is casting the given spell.
+>  * `false`: An invalid bossid was given, or an invalid spellid was given, or the boss is not casting, or the given spell is not the spell that is being cast.
+>* **Note:** When the boss has finished casting, but the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), this function will return false! Use [WOW_IsBossCastBarExtraForSpell](#wow_isbosscastbarextraforspell) instead.
 
 #####WOW_IsBossCastBarExtra
 >* **Description:** Checks if a boss is showing the cast bar for the [additional time](./General-defines#wow_cast_bar_show_extra_time), regardless of the spell shown.
@@ -41,6 +57,6 @@ bool:WOW_IsBossCastingSpell(bossid, spellid);
 >  * `bossid`: The ID of the boss to check.
 >  * `spellid`: The ID of the spell to check.
 >* **Return values: (bool)**  
->  * `true`: The boss is showing the cast bar for the additional time and the spell shown is the given spell .
+>  * `true`: The boss is showing the cast bar for the additional time and the spell shown is the given spell.
 >  * `false`: An invalid bossid was given, or an invalid spellid was given, or the cast bar is not showing for the additional time, or the given spell is not the spell shown.
 >* **Note:** When the boss is casting, this function will return false! Use [WOW_IsBossCastingSpell](#wow_isbosscastingspell) instead.
