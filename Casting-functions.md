@@ -3,7 +3,7 @@
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to start the cast of.
 >  * `spellid`: The ID of the spell to start the cast of.
->  * `targetid`: See [WOW_SetBossCastingTarget](#wow_setbosscastingtarget) with `checkIfValid` false. Defaults to INVALID_PLAYER_ID.
+>  * `targetid`: The ID of the player the spell should be cast on. Can be INVALID_PLAYER_ID. Defaults to INVALID_PLAYER_ID.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is dead, or the boss is casting already.
@@ -18,8 +18,18 @@
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
 >* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! This function will not work with instants, because the spell is finished immediately.
 
-#####WOW_SetBossCastingSpell(bossid, spellid, bool:keepCastPercent = false);
+#####WOW_SetBossCastingSpell
+>* **Description:** Replace a boss's spell he is casting, with another spell.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the casting spell of.
+>  * `spellid`: The ID of the spell to set.
+>  * `bool:keepCastPercent`: Should the boss's [castProgress](#wow_getbosscastingprogress) be adapted? Defaults to false.
 TODO
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is 
+dead, or the boss is not casting.
+>* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_GetBossCastingProgress
 >* **Description:** Get a boss's casting progress.
@@ -30,8 +40,13 @@ TODO
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
 >* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! This function will not work with instants, because the spell is finished immediately.
 
-#####WOW_SetBossCastingProgress(bossid, progress);
+#####WOW_SetBossCastingProgress
+>* **Description:** Change a boss's castProgress of a spell he is casting.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the castProgress of.
+>  * `progress`: The castProgress to set.
 TODO
+
 
 #####WOW_GetBossCastingTarget
 >* **Description:** Get a boss's casting target.
