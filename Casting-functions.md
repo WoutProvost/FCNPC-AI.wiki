@@ -9,14 +9,28 @@
 >  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is dead, or the boss is casting already.
 >* **Notes:** The spell will not be replaced when another spell is currently being cast. Use [WOW_StopBossCasting](#wow_stopbosscasting) first or [WOW_SetBossCastingSpell](#wow_setbosscastingspell) instead. When the spell is instant, [WOW_OnBossStartCasting](./Casting-callbacks#wow_onbossstartcasting) and [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) will be called immediately after each other.
 
-WOW_GetBossCastingSpell(bossid);
-WOW_SetBossCastingSpell(bossid, spellid, bool:keepCastPercent = false);
-WOW_GetBossCastingProgress(bossid);
-WOW_SetBossCastingProgress(bossid, progress);
-WOW_GetBossCastingTarget(bossid);
-WOW_SetBossCastingTarget(bossid, targetid, bool:checkIfValid = false);
-WOW_GetBossCastingExtraProgress(bossid);
-WOW_SetBossCastingExtraProgress(bossid, progress);
+#####WOW_GetBossCastingSpell(bossid);
+>* **Description:** Get a boss's casting spell.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the casting spell of.
+>* **Return values:**  
+>  * `Valid spellid`: The function executed successfully. A spell is being cast.
+>  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
+>* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore!
+
+#####WOW_SetBossCastingSpell(bossid, spellid, bool:keepCastPercent = false);
+
+#####WOW_GetBossCastingProgress(bossid);
+
+#####WOW_SetBossCastingProgress(bossid, progress);
+
+#####WOW_GetBossCastingTarget(bossid);
+
+#####WOW_SetBossCastingTarget(bossid, targetid, bool:checkIfValid = false);
+
+#####WOW_GetBossCastingExtraProgress(bossid);
+
+#####WOW_SetBossCastingExtraProgress(bossid, progress);
 
 #####WOW_StopAllBossesCasting
 >* **Description:** Stops all bosses from casting, regardless of the spell that they are casting.
