@@ -24,6 +24,7 @@
 >  * `bossid`: The ID of the boss to set the casting spell of.
 >  * `spellid`: The ID of the spell to set.
 >  * `bool:keepCastPercent`: Should the boss's [castProgress](#wow_getbosscastingprogress) be adapted? Defaults to false.
+
 TODO
 >* **Return values:**  
 >  * `1`: The function executed successfully.
@@ -45,8 +46,9 @@ dead, or the boss is not casting.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the castProgress of.
 >  * `progress`: The castProgress to set.
+
 TODO
-progress < 0
+progress < 0 e.a.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting.
@@ -62,8 +64,10 @@ progress < 0
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
 >* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! This function will not work with instants, because the spell is finished immediately.
 
-#####WOW_SetBossCastingTarget(bossid, targetid, bool:checkIfValid = false);
+#####WOW_SetBossCastingTarget
+
 TODO
+bossid, targetid, bool:checkIfValid = false
 
 #####WOW_GetBossCastingExtraProgress
 >* **Description:** Get a boss's casting extra progress.
@@ -74,8 +78,10 @@ TODO
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the cast bar was not being shown for the additional time.
 >* **Notes:** If the cast bar is not shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), but the boss is casting, use [WOW_GetBossCastingProgress](#wow_getbosscastingprogress) instead! This function will not work with instants, because the cast bar is not shown extra with instants.
 
-#####WOW_SetBossCastingExtraProgress(bossid, progress);
+#####WOW_SetBossCastingExtraProgress
+
 TODO
+bossid, progress
 
 #####WOW_StopAllBossesCasting
 >* **Description:** Stops all bosses from casting, regardless of the spell that they are casting.
