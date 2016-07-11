@@ -27,9 +27,9 @@
 TODO
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is 
+>  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is
 dead, or the boss is not casting.
->* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! This function will not work with instants, because the spell is finished immediately.
+>* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! Use [WOW_SetBossCastingExtraProgress](#wow_setbosscastingextraprogress) instead. This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_GetBossCastingProgress
 >* **Description:** Get a boss's casting progress.
@@ -46,7 +46,11 @@ dead, or the boss is not casting.
 >  * `bossid`: The ID of the boss to set the castProgress of.
 >  * `progress`: The castProgress to set.
 TODO
-
+progress < 0
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting.
+>* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore, use ! This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_GetBossCastingTarget
 >* **Description:** Get a boss's casting target.
