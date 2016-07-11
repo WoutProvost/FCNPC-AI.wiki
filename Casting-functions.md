@@ -6,8 +6,8 @@
 >  * `targetid`: The ID of the player the spell should be cast on. Can be INVALID_PLAYER_ID. Defaults to INVALID_PLAYER_ID.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is dead, or the boss is casting already.
->* **Notes:** The spell will not be replaced when another spell is currently being cast. Use [WOW_StopBossCasting](#wow_stopbosscasting) first or [WOW_SetBossCastingSpell](#wow_setbosscastingspell) instead. When the spell is instant, [WOW_OnBossStartCasting](./Casting-callbacks#wow_onbossstartcasting) and [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) will be called immediately after each other.
+>  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is dead, or the boss is casting already, or the player is not connected (except INVALID_PLAYER_ID).
+>* **Notes:** The spell will not be replaced when another spell is currently being cast. Use [WOW_StopBossCasting](#wow_stopbosscasting) first or [WOW_SetBossCastingSpell](#wow_setbosscastingspell) instead. The spell will be replaced when the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time). When the spell is instant, [WOW_OnBossStartCasting](./Casting-callbacks#wow_onbossstartcasting) and [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) will be called immediately after each other and the cast bar is not shown for the additional time.
 
 #####WOW_GetBossCastingSpell
 >* **Description:** Get a boss's casting spell.
