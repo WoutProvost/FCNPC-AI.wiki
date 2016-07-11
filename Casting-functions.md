@@ -1,13 +1,12 @@
 #####WOW_StartBossCastingSpell
 >* **Description:** Start a boss casting a spell.
 >* **Parameters:** 
-//TODO
 >  * `bossid`: The ID of the boss to start the cast of.
 >  * `spellid`: The ID of the spell to start the cast of.
->  * `targetid`: The ID of the spell to start the cast of. Can be INVALID_PLAYER_ID. Defaults to INVALID_PLAYER_ID.
+>  * `targetid`: See [WOW_SetBossCastingTarget](#wow_setbosscastingtarget) with `checkIfValid` false. Defaults to INVALID_PLAYER_ID.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is dead, or the boss is casting already, or target is invalid when `checkIfValid` is true.
+>  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is dead, or the boss is casting already.
 >* **Notes:** The spell will not be replaced when another spell is currently being cast. Use [WOW_StopBossCasting](#wow_stopbosscasting) first or [WOW_SetBossCastingSpell](#wow_setbosscastingspell) instead. When the spell is instant, [WOW_OnBossStartCasting](./Casting-callbacks#wow_onbossstartcasting) and [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) will be called immediately after each other.
 
 WOW_GetBossCastingSpell(bossid);
