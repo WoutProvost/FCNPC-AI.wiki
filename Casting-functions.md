@@ -19,6 +19,7 @@
 >* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_SetBossCastingSpell(bossid, spellid, bool:keepCastPercent = false);
+TODO
 
 #####WOW_GetBossCastingProgress
 >* **Description:** Get a boss's casting progress.
@@ -30,6 +31,7 @@
 >* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_SetBossCastingProgress(bossid, progress);
+TODO
 
 #####WOW_GetBossCastingTarget
 >* **Description:** Get a boss's casting target.
@@ -42,6 +44,7 @@
 >* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_SetBossCastingTarget(bossid, targetid, bool:checkIfValid = false);
+TODO
 
 #####WOW_GetBossCastingExtraProgress
 >* **Description:** Get a boss's casting extra progress.
@@ -53,6 +56,7 @@
 >* **Notes:** If the cast bar is not shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), but the boss is casting, use [WOW_GetBossCastingProgress](#wow_getbosscastingprogress) instead! This function will not work with instants, because the cast bar is not shown extra with instants.
 
 #####WOW_SetBossCastingExtraProgress(bossid, progress);
+TODO
 
 #####WOW_StopAllBossesCasting
 >* **Description:** Stops all bosses from casting, regardless of the spell that they are casting.
