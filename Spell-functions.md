@@ -174,6 +174,7 @@
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given, or the bar was already inverted when `inverted` was true, or the bar was already not inverted when `inverted` was false.
+>* **Notes:** If `invertProgressMade` is true, but the cast bar was already inverted, the progress will not be changed.
 
 #####WOW_GetSpellCastTimeInverted
 >* **Description:** Get a spell's castTimeInverted.
@@ -194,6 +195,7 @@
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid spellid was given, or the displayed castTime was already inverted when `inverted` was true, or the displayed castTime was already not inverted when `inverted` was false.
+>* **Notes:** If `invertProgressMade` is true, but the cast time was already inverted, the progress will not be changed.
 
 #####WOW_GetSpellCanMove
 >* **Description:** Get a spell's canMove.
