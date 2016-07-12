@@ -23,7 +23,7 @@ I chose not to use many timers and work with only 1 timer that handles everythin
   * Say Spell1 has a casttime of 2120 ms.
   * &#10132; The cast will take 2150 ms instead of 2120 ms.
   * &#10132; If you have 200 bosses, you wil still have only 1 timer.
-  * &#10132; A [WOW_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#wow_cast_bar_show_extra_time) or [castTime](./Spell-functions#wow_setspellcasttime) not equal to a multiple of [WOW_UPDATE_TIME](./General-defines#wow_update_time) will effectively act like they are equal to a multiple of WOW_UPDATE_TIME.
+  * &#10132; A [WOW_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#wow_cast_bar_show_extra_time) or [castTime](./Spell-functions#wow_setspellcasttime) not equal to a multiple of [WOW_UPDATE_TIME](./General-defines#wow_update_time) will effectively act like they are equal to the first greater multiple of WOW_UPDATE_TIME.
 * **Method 2:**
   * We use a timer for every boss.
   * `WOW_UPDATE_TIME` is irrelevant.
