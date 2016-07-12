@@ -1,3 +1,5 @@
+* Cast progress is always a positive number and will always increase while casting (even if [WOW_SetSpellCastBarInverted](#wow_setspellcastbarinverted) or [WOW_SetSpellCastTimeInverted](#wow_setspellcasttimeinverted) are set to true). The representation on the TextDraw is just adapted.
+
 #####WOW_CreateSpellFull
 >* **Description:** Creates a spell with customized settings.
 >* **Parameters:** 
