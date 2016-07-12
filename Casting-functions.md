@@ -44,7 +44,7 @@ dead, or the boss is not casting.
 >* **Return values:**  
 >  * `Valid progress`: The function executed successfully. A spell is being cast.
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
->* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! Use [WOW_GetBossCastingExtraProgress](#wow_getbosscastingextraprogress) instead. This function will not work with instants, because the spell is finished immediately.
+>* **Notes:** This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_SetBossCastingProgress
 >* **Description:** Change a boss's castProgress of a spell he is casting.
