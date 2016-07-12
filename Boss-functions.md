@@ -1,5 +1,5 @@
-* A player will aggro a boss with no target, if the player shoots him from afar.
-* A player will lose aggro from a boss if the boss streames out for that player.
+* A player will aggro an idle boss, if the player damages him from afar, either by using [WOW_DamageBoss](#wow_damageboss) or by physically afflicting damage to the boss.
+* A player will lose aggro from a boss if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player, or vice versa.
 
 #####WOW_CreateBossFull
 >* **Description:** Creates a boss with customized settings.
