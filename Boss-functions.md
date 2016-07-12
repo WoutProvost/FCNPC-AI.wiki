@@ -309,7 +309,7 @@
 #####WOW_IsBossValidForPlayer
 >* **Description:** Checks if a player is valid for a boss.
 >* **Parameters:** 
->  * `playerid`: The ID of the player to check if he is valid for the bossid.
+>  * `playerid`: The ID of the player to check if he is valid for the boss.
 >  * `bossid`: The ID of the boss to check the player for.
 >* **Return values: (bool)**  
 >  * `true`: The player is connected, the boss is valid, the player is not equal to the boss's npcid, (the boss is not dead or the boss's displayIfDead is true), (the player is no npc and his interior equals the boss's interior and his world equals the boss's world and his state is not equal to PLAYER_STATE_NONE and his state is not equal to PLAYER_STATE_WASTED and his state is not equal to PLAYER_STATE_SPAWNED and his state is not equal to PLAYER_STATE_SPECTATING and he hasn't got his game paused) or (the player is an npc created with FCNPC and he is valid and he is spawned and he is not dead and his interior equals the boss's interior and his world equals the boss's world).
