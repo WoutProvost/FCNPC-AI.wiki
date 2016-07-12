@@ -1,8 +1,8 @@
 * A player will aggro an idle boss, if the player damages him from afar, either by using [WOW_DamageBoss](#wow_damageboss) or by [physically afflicting damage](https://github.com/Open-GTO/FCNPC#callbacks) to the boss.
 * A player will aggro an idle boss, if he comes within the boss's [aggroRange](#wow_getbossaggrorange).
 * If you don't want a player to aggro a boss if they come too close to that boss, set that boss's [aggroRange](#wow_setbossaggrorange) to 0.0.
-* A player will lose aggro from a boss if that player becomes [invalid](#wow_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
-* If the boss loses his target, he will try to find a new [valid](#wow_isbossvalidforplayer) target within his [aggroRange](#wow_getbossaggrorange). If he doesn't find a player, the encounter stops.
+* A player will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro from a boss if that player becomes [invalid](#wow_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
+* If the boss's target becomes [invalid](#wow_isbossvalidforplayer), he will try to find a new valid target within his [aggroRange](#wow_getbossaggrorange). If he doesn't find a player, the encounter [stops](./Boss-callbacks#wow_onbossencounterstop).
 * The boss's textdraws will show for a player if the boss is [valid](#wow_isbossvalidforplayer) for that player.
 * If the player is in the [displayRange](#wow_getbossdisplayrange) of more than 1 boss, only the closest boss will show for that player.
 * If you don't want to show a boss's textdraws at all, set that boss's [displayRange](#wow_setbossdisplayrange) to 0.0.
@@ -141,11 +141,11 @@
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the aggroRange of.
 >  * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0 no player will take aggro from the boss by approaching him.
->    * `Note`: If aggroRange is 0.0, a target can still be set with [WOW_SetBossTarget](#wow_setbosstarget) or when the boss takes damage from a player. But the encounter will stop when his current target becomes invalid.
+>    * `Note`: If aggroRange is 0.0, a target can still be set with [WOW_SetBossTarget](#wow_setbosstarget) or when the boss takes damage from a player. But the encounter will [stop](Boss-callbacks#wow_onbossencounterstart) when his current target becomes invalid.
 >  * `bool:checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
 >     * `true`: 
 >       1. `Target in range`: The target (if there is one) will keep aggro.
->       2. `Target not in range`: The target (if there is one) will lose aggro.
+>       2. `Target not in range`: The target (if there is one) will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro.
 >     * `false`: The target (if there is one) will keep aggro.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
@@ -209,7 +209,7 @@
 >  * `playerid`: The target to set. Can be INVALID_PLAYER_ID.
 >  * `bool:checkForAggroRange`: Should there be checked if this new target is within the aggroRange? Defaults to false.
 >     * `true`: 
->       1. `Target in range`: The old target (if there is one) will lose aggro. The target will be set to the new target and the new target will get aggro. If there was no target before, the encounter will start. If the new target is INVALID_PLAYER_ID, the encounter will stop.
+>       1. `Target in range`: The old target (if there is one) will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro. The target will be set to the new target and the new target will [get](./Boss-callbacks#wow_onplayergetaggro) aggro. If there was no target before, the encounter will [start](Boss-callbacks#wow_onbossencounterstart). If the new target is INVALID_PLAYER_ID, the encounter will [stop](Boss-callbacks#wow_onbossencounterstop).
 >       2. `Target not in range`: The target will not be set and the old target (if there is one) will keep aggro.
 >     * `false`: See `Target in range`.
 >* **Return values:**  
