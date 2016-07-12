@@ -200,7 +200,7 @@
 >* **Description:** Set boss's target which he will move to and attack.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the target of.
->  * `playerid`: The target to set. Can be INVALID_PLAYER_ID. If `checkForAggroRange` is false, the streamedIn and isValid checks will be skipped.
+>  * `playerid`: The target to set. Can be INVALID_PLAYER_ID.
 >  * `bool:checkForAggroRange`: Should there be checked if this new target is within the aggroRange? Defaults to false.
 >     * `true`: 
 >       1. `Target in range`: The old target (if there is one) will lose aggro. The target will be set to the new target and the new target will get aggro. If there was no target before, the encounter will start. If the new target is INVALID_PLAYER_ID, the encounter will stop.
