@@ -21,7 +21,6 @@
 >* **Return values:**  
 >  * `Valid spellid`: The function executed successfully. A spell is being cast.
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
->* **Notes:** This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_SetBossCastingSpell
 >* **Description:** Replace a boss's spell he is casting, with another spell.
@@ -37,7 +36,6 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is
 dead, or the boss is not casting.
->* **Notes:** This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_GetBossCastingProgress
 >* **Description:** Get a boss's casting progress.
@@ -46,20 +44,17 @@ dead, or the boss is not casting.
 >* **Return values:**  
 >  * `Valid progress`: The function executed successfully. A spell is being cast.
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
->* **Notes:** This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_SetBossCastingProgress
 >* **Description:** Change a boss's castProgress of a spell he is casting.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the castProgress of.
->  * `progress`: The castProgress to set.
-
-TODO
-progress < 0 e.a.
+>  * `progress`: The castProgress to set. If a value < 0 was given, it will be reset to 0.
+>     * `Value < castTime`: The castProgress will be set to the given value.
+>     * `Value >= castTime`: The castProgress will be set to the castTime, because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200 &#10132; castProgress set to 550, castProgress will change to 500. [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./General-defines#wow_cast_bar_show_extra_time), except if `castTime` was 0 (instant).
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting.
->* **Notes:** This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_GetBossCastingTarget
 >* **Description:** Get a boss's casting target.
@@ -69,7 +64,6 @@ progress < 0 e.a.
 >  * `Valid target`: The function executed successfully. A spell is being cast on a player.
 >  * `INVALID_PLAYER_ID`: The function executed successfully. A spell is being cast on nobody.
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
->* **Notes:** This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_SetBossCastingTarget
 
@@ -83,7 +77,6 @@ bossid, targetid, bool:checkIfValid = false
 >* **Return values:**  
 >  * `Valid extra progress`: The function executed successfully. The cast bar is being shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time).
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the cast bar was not being shown for the additional time (this includes when the boss is still casting).
->* **Notes:**  This function will not work with instants, because the cast bar is not shown extra with instants.
 
 #####WOW_SetBossCastingExtraProgress
 
