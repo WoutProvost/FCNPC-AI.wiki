@@ -339,7 +339,7 @@
 >  * `bossid`: The ID of the boss to check.
 >* **Return values: (bool)**  
 >  * `true`: The boss has a melee weapon equipped.
->  * `false`: The boss has no melee weapon equipped.
+>  * `false`: The boss has no melee weapon equipped. Or an invalid bossid was given.
 
 #####WOW_GetBossNPCId
 >* **Description:** Get a boss's npcid/playerid.
