@@ -334,7 +334,7 @@
 >  * `false`: The player is not in the aggroRange , or the player is not connected or the boss is not valid.
 
 #####WOW_BossHasMeleeWeapons
->* **Description:** Checks if a boss currently has a melee weapon equipped.
+>* **Description:** Checks if a boss currently has a [melee weapon](https://wiki.sa-mp.com/wiki/Weapons) equipped.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to check.
 >* **Return values: (bool)**  
