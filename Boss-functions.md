@@ -1,5 +1,6 @@
 * A player will aggro an idle boss, if the player damages him from afar, either by using [WOW_DamageBoss](#wow_damageboss) or by [physically afflicting damage](https://github.com/Open-GTO/FCNPC#callbacks) to the boss.
 * A player will aggro an idle boss, if he comes within the boss's [aggroRange](#wow_getbossaggrorange).
+* If you don't want a player to aggro a boss if they come too close to that boss, set that boss's [aggroRange](#wow_setbossaggrorange) to 0.0.
 * A player will lose aggro from a boss if that player becomes [invalid](#wow_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
 * If the boss loses his target, he will try to find a new [valid](#wow_isbossvalidforplayer) target within his [aggroRange](#wow_getbossaggrorange). If he doesn't find a player, the encounter stops.
 * The boss's textdraws will show for a player if the boss is [valid](#wow_isbossvalidforplayer) for that player.
