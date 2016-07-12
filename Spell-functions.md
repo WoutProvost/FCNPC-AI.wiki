@@ -159,10 +159,9 @@
 >* **Description:** Get a spell's castBarInverted.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to get the castBarInverted of.
->* **Return values:** 
->  * `1`: The function executed successfully. CastBarInverted is true.
->  * `0`: The function executed successfully. CastBarInverted is false.
->  * `-1`: The function failed to execute. An invalid spellid was given.
+>* **Return values: (bool)** 
+>  * `true`: CastBarInverted is true.
+>  * `false`: CastBarInverted is false, or an invalid spellid was given.
 
 #####WOW_SetSpellCastBarInverted
 >* **Description:** Set wether the spell's cast bar TextDraw 5 should go from full to empty, instead of the normal empty to full.
@@ -180,10 +179,9 @@
 >* **Description:** Get a spell's castTimeInverted.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to get the castTimeInverted of.
->* **Return values:** 
->  * `1`: The function executed successfully. CastTimeInverted is true.
->  * `0`: The function executed successfully. CastTimeInverted is false.
->  * `-1`: The function failed to execute. An invalid spellid was given.
+>* **Return values: (bool)** 
+>  * `true`: CastTimeInverted is true.
+>  * `false`: CastTimeInverted is false, or an invalid spellid was given.
 
 #####WOW_SetSpellCastTimeInverted
 >* **Description:** Set wether the spell's cast bar TextDraw 7 should go from [castTime](#wow_setspellcasttime) to 0, instead of the normal 0 to castTime.
@@ -201,10 +199,9 @@
 >* **Description:** Get a spell's canMove.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to get the canMove of.
->* **Return values:** 
->  * `1`: The function executed successfully. CanMove is true.
->  * `0`: The function executed successfully. CanMove is false.
->  * `-1`: The function failed to execute. An invalid spellid was given.
+>* **Return values: (bool)** 
+>  * `true`: CanMove is true.
+>  * `false`: CanMove is false, or an invalid spellid was given.
 
 #####WOW_SetSpellCanMove
 >* **Description:** Set wether a boss can move while he is casting the spell.
@@ -219,10 +216,9 @@
 >* **Description:** Get a spell's canAttack.
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to get the canAttack of.
->* **Return values:** 
->  * `1`: The function executed successfully. CanAttack is true.
->  * `0`: The function executed successfully. CanAttack is false.
->  * `-1`: The function failed to execute. An invalid spellid was given.
+>* **Return values: (bool)** 
+>  * `true`: CanAttack is true.
+>  * `false`: CanAttack is false, or an invalid spellid was given.
 
 #####WOW_SetSpellCanAttack
 >* **Description:** Set wether a boss can attack while he is casting the spell.
