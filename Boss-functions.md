@@ -47,7 +47,7 @@
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossFullName
->* **Description:** Set a boss's fullName which is displayed in a TextDraw 3.
+>* **Description:** Set a boss's fullName which is displayed in TextDraw 3.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the fullName of.
 >  * `name[]`: The name to set. Max length is [WOW_MAX_BOSS_FULL_NAME](./Boss-defines#wow_max_boss_full_name). If [WOW_INVALID_STRING](./Critical-defines) is given, this will be set to be the same as the playerName. To give the boss no name, use a [null string](./Critical-defines) which is `""`. 
