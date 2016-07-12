@@ -1,4 +1,5 @@
-* During an encounter, many players can get and lose aggro.
+* During an encounter, [WOW_OnBossEncounterStart](#wow_onbossencounterstart) will be called at the beginning of the encounter and [WOW_OnBossEncounterStop](#wow_onbossencounterstop) will be called at the end of the encounter.
+* During an encounter, [WOW_OnPlayerGetAggro](#wow_onplayergetaggro) and [WOW_OnPlayerLoseAggro](#wow_onplayerloseaggro) can be called multiple times for different players.
 
 #####WOW_OnBossEncounterStart
 >* **Description:** This callback is called when a player gets aggro from an idle boss.
