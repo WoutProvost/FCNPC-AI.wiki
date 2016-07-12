@@ -316,7 +316,7 @@
 >  * `false`: The player is not valid for the boss.
 
 #####WOW_IsPlayerInDisplayRange
->* **Description:** Checks if a player is in the displayRange of a boss.
+>* **Description:** Checks if a player is in the [displayRange](#wow_getbossdisplayrange) of a boss.
 >* **Parameters:** 
 >  * `playerid`: The ID of the player to check.
 >  * `bossid`: The ID of the boss to check.
@@ -325,7 +325,7 @@
 >  * `false`: The player is not in the displayRange, or the player is not connected or the boss is not valid.
 
 #####WOW_IsPlayerInAggroRange
->* **Description:** Checks if a player is in the aggroRange of a boss.
+>* **Description:** Checks if a player is in the [aggroRange](#wow_getbossaggrorange) of a boss.
 >* **Parameters:** 
 >  * `playerid`: The ID of the player to check.
 >  * `bossid`: The ID of the boss to check.
