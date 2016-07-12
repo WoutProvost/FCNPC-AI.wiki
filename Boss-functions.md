@@ -120,7 +120,7 @@
 >* **Description:** Set the range at which the boss's TextDraws should appear for a player.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the displayRange of.
->  * `Float:range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0.0 and the boss's TextDraws will never show.
+>  * `Float:range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0 the boss's TextDraws will never show.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
@@ -138,7 +138,7 @@
 >* **Description:** Set the range at which a player aggros the boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the aggroRange of.
->  * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0 and no player will take aggro from the boss by approaching him.
+>  * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0 no player will take aggro from the boss by approaching him.
 >    * `Note`: If aggroRange is 0.0, a target can still be set with [WOW_SetBossTarget](#wow_setbosstarget) or when the boss takes damage from a player. But the encounter will stop when his current target becomes invalid.
 >  * `bool:checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
 >     * `true`: 
