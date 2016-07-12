@@ -84,9 +84,15 @@ dead, or the boss is not casting.
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the cast bar was not being shown for the additional time (this includes when the boss is still casting).
 
 #####WOW_SetBossCastingExtraProgress
-
-TODO
-bossid, progress
+>* **Description:** Change a boss's casting extra progress of a spell that is still showing for the [additional time](./General-defines#wow_cast_bar_show_extra_time).
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the casting extra progress of.
+>  * `progress`: The casting extra progress to set. If a value < 0 was given, it will be reset to 0.
+>     * `Value < WOW_CAST_BAR_SHOW_EXTRA_TIME`: The casting extra progress will be set to the given value.
+>     * `Value >= WOW_CAST_BAR_SHOW_EXTRA_TIME`: The casting extra progress will be set to the WOW_CAST_BAR_SHOW_EXTRA_TIME, because a boss can't have more casting extra progress than WOW_CAST_BAR_SHOW_EXTRA_TIME. For example: showExtraTime 500, showExtraProgress 200 &#10132; showExtraProgress set to 550, showExtraProgress will change to 500. The cast bar will disappear immediately.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the cast bar was not being shown for the additional time (this includes when the boss is still casting).
 
 #####WOW_StopAllBossesCasting
 >* **Description:** Stops all bosses from casting, regardless of the spell that they are casting.
