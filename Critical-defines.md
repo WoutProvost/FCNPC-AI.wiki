@@ -1,4 +1,5 @@
 Don't try to change these defines. If you do, you might break the include.
+
 	WOW_VERSION                     The current FCNPC-Boss version.
 	WOW_INVALID_STRING              " "
 	WOW_INVALID_COLOR               -1
