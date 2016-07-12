@@ -45,7 +45,7 @@
 >  * `0`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_GetSpellType
->* **Description:** Get a spell's type.
+>* **Description:** Get a spell's [type](./Spell-types).
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to get the type of.
 >* **Return values:**  
@@ -53,7 +53,7 @@
 >  * `WOW_SPELL_TYPE_INVALID`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_SetSpellType
->* **Description:** Set a spell's type.
+>* **Description:** Set a spell's [type](./Spell-types).
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the type of.
 >  * `type`: The type to set.
@@ -104,7 +104,7 @@
 >  * `0`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_GetSpellPercentType
->* **Description:** Get a spell's percentType.
+>* **Description:** Get a spell's [percentType](./Percent-types).
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to get the percentType of.
 >* **Return values:**  
@@ -112,7 +112,7 @@
 >  * `WOW_PERCENT_TYPE_INVALID`: The function failed to execute. An invalid spellid was given.
 
 #####WOW_SetSpellPercentType
->* **Description:** Set a spell's percentType.
+>* **Description:** Set a spell's [percentType](./Percent-types).
 >* **Parameters:** 
 >  * `spellid`: The ID of the spell to set the percentType of.
 >  * `type`: The percentType to set.
