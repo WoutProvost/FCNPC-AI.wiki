@@ -23,7 +23,7 @@
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
 
 #####WOW_SetBossCastingSpell
->* **Description:** Replace a boss's spell he is casting, with another spell. The casting target doesn't change.
+>* **Description:** Replace a boss's spell he is casting, with another spell. The [casting target](#wow_getbosscastingtarget) doesn't change.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the casting spell of.
 >  * `spellid`: The ID of the spell to set.
