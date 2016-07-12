@@ -1,3 +1,5 @@
+* During an encounter, many players can get and lose aggro.
+
 #####WOW_OnBossEncounterStart
 >* **Description:** This callback is called when a player gets aggro from an idle boss.
 >* **Parameters:** 
