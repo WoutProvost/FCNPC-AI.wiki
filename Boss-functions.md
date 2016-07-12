@@ -1,6 +1,6 @@
-* A player will aggro an idle boss, if the player damages him from afar, either by using [WOW_DamageBoss](#wow_damageboss) or by [physically afflicting damage](https://github.com/Open-GTO/FCNPC#callbacks) to the boss.
-* A player will aggro an idle boss, if he comes within the boss's [aggroRange](#wow_getbossaggrorange).
-* If you don't want a player to aggro a boss if they come too close to that boss, set that boss's [aggroRange](#wow_setbossaggrorange) to 0.0.
+* A player will [aggro](./Boss-callbacks#wow_onplayergetaggro) an idle boss, if the player damages him from afar, either by using [WOW_DamageBoss](#wow_damageboss) or by [physically afflicting damage](https://github.com/Open-GTO/FCNPC#callbacks) to the boss.
+* A player will [aggro](./Boss-callbacks#wow_onplayergetaggro) an idle boss, if he comes within the boss's [aggroRange](#wow_getbossaggrorange).
+* If you don't want a player to [aggro](./Boss-callbacks#wow_onplayergetaggro) a boss if they come too close to that boss, set that boss's [aggroRange](#wow_setbossaggrorange) to 0.0.
 * A player will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro from a boss if that player becomes [invalid](#wow_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
 * If the boss's target becomes [invalid](#wow_isbossvalidforplayer), he will try to find a new valid target within his [aggroRange](#wow_getbossaggrorange). If he doesn't find a player, the encounter [stops](./Boss-callbacks#wow_onbossencounterstop).
 * The boss's textdraws will show for a player if the boss is [valid](#wow_isbossvalidforplayer) for that player.
@@ -137,10 +137,10 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossAggroRange
->* **Description:** Set the range at which a player aggros the boss.
+>* **Description:** Set the range at which a player [aggros](./Boss-callbacks#wow_onplayergetaggro) the boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the aggroRange of.
->  * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0 no player will take aggro from the boss by approaching him.
+>  * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0 no player will [take](./Boss-callbacks#wow_onplayergetaggro) aggro from the boss by approaching him.
 >    * `Note`: If aggroRange is 0.0, a target can still be set with [WOW_SetBossTarget](#wow_setbosstarget) or when the boss takes damage from a player. But the encounter will [stop](Boss-callbacks#wow_onbossencounterstart) when his current target becomes invalid.
 >  * `bool:checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
 >     * `true`: 
@@ -215,7 +215,7 @@
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or the player was not in aggro range when `checkForAggroRange` was true, or the player was invalid for the boss, or the player was not streamed in for the boss.
->* **Notes:** The boss will automatically try to find a new target if his old target becomes invalid or streams out for the boss. If no new target is found the [encounter will stop](./Boss-callbacks#wow_onbossencounterstop). The boss will automatically target a player if the boss takes damage from that player an the boss has no target yet. The old target will lose aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` true is used.
+>* **Notes:** The boss will automatically try to find a new target if his old target becomes invalid or streams out for the boss. If no new target is found the [encounter will stop](./Boss-callbacks#wow_onbossencounterstop). The boss will automatically target a player if the boss takes damage from that player an the boss has no target yet. The old target will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` true is used.
 
 #####WOW_GetBossMoveInfo
 >* **Description:** Get a boss's moveType, moveSpeed, moveRadius and moveSetAngle.
