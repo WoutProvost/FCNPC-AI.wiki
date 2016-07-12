@@ -66,13 +66,13 @@ dead, or the boss is not casting.
 >  * `-1`: The function failed to execute. An invalid bossid was given, or the boss wasn't casting.
 
 #####WOW_SetBossCastingTarget
->* **Description:** Change a boss's casting target of a spell he is casting.
+>* **Description:** Change a boss's casting target of a spell he is casting. This is not the same as the [boss's target](./Boss-functions#wow_setbosstarget).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the casting target of.
 >  * `targetid`: The ID of the player to set.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting.
+>  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting, or the player is not connected (except INVALID_PLAYER_ID).
 >* **Notes:** The target doesn't have to be valid for the boss, doesn't have to be streamed in for the boss and doesn't have to be within the aggro range of the boss.
 
 #####WOW_GetBossCastingExtraProgress
