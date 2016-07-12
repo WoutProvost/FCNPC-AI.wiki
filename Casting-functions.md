@@ -59,7 +59,7 @@ progress < 0 e.a.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting.
->* **Notes:** If the cast bar is still shown for the [additional time](./General-defines#wow_cast_bar_show_extra_time), the boss isn't casting anymore! Use [WOW_SetBossCastingExtraProgress](#wow_setbosscastingextraprogress) instead. This function will not work with instants, because the spell is finished immediately.
+>* **Notes:** This function will not work with instants, because the spell is finished immediately.
 
 #####WOW_GetBossCastingTarget
 >* **Description:** Get a boss's casting target.
