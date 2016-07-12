@@ -57,7 +57,7 @@ dead, or the boss is not casting.
 >  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting.
 
 #####WOW_GetBossCastingTarget
->* **Description:** Get a boss's casting target.
+>* **Description:** Get a boss's casting target. This is not the same as the [boss's target](./Boss-functions#wow_setbosstarget).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the casting target of.
 >* **Return values:**  
