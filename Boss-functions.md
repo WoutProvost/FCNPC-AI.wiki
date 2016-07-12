@@ -68,7 +68,7 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossMapiconInfo
->* **Description:** Set a boss's iconid, iconMarker, iconColor and iconStyle which will display on the map at the bosses position. See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [WOW_INVALID_ICON_ID](./Critical-defines) is used, no mapicon will display.
+>* **Description:** Set a boss's iconid, iconMarker, iconColor and iconStyle which will display on the map at the bosses position. See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [WOW_INVALID_ICON_ID](./Critical-defines) is used, no mapicon will display and the other values will be ignored.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the mapiconInfo of.
 >  * `iconid`: The iconid to set.
