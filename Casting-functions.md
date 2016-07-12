@@ -31,7 +31,7 @@
 >     * `true`: This will update the boss's castProgress as well so that the boss keeps the same cast percentage. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 1000, castProgress will change to 400, percent is still 0.4.
 >     * `false`: 
 >       1. `CastTime spell2 > castProgress`: This will not change the boss's castProgress. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 1000, castProgress is still 200, percent is now 0.2.
->       2. `CastTime spell2 <= castProgress`: This will as well lower the boss's castProgress to be equal to the castTime of the new spell, because a boss can't have more castProgress than castTime. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 150, castProgress will change to 150, percent is now 1.0. [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./General-defines#wow_cast_bar_show_extra_time), except if the castTime of the new spell was 0 (instant).
+>       2. `CastTime spell2 <= castProgress`: This will as well lower the boss's castProgress to be equal to the castTime of the new spell, because a boss can't have more castProgress than castTime. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 150, castProgress will change to 150, percent is now 1.0. [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./General-defines#wow_cast_bar_show_extra_time) (if showExtraTime > 0), except if the castTime of the new spell was 0 (instant).
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or an invalid spellid was given, or the boss is
@@ -51,7 +51,7 @@ dead, or the boss is not casting.
 >  * `bossid`: The ID of the boss to set the castProgress of.
 >  * `progress`: The castProgress to set. If a value < 0 was given, it will be reset to 0.
 >     * `Value < castTime`: The castProgress will be set to the given value.
->     * `Value >= castTime`: The castProgress will be set to the castTime, because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200 &#10132; castProgress set to 550, castProgress will change to 500. [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./General-defines#wow_cast_bar_show_extra_time), except if `castTime` was 0 (instant).
+>     * `Value >= castTime`: The castProgress will be set to the castTime, because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200 &#10132; castProgress set to 550, castProgress will change to 500. [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./General-defines#wow_cast_bar_show_extra_time) (if showExtraTime > 0), except if `castTime` was 0 (instant).
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting.
