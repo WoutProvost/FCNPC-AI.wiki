@@ -173,7 +173,7 @@
 >     * `false`: This will not update any boss that is casting this spell his castProgress so that the bar inverts from big to small or vice versa. For example: castTime 500, castProgress 450, not inverted &#10132; invert, castProgress will stay 450, bar flips from big to small.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid spellid was given, or the bar was already inverted when `inverted` was true, or the bar was already not inverted when `inverted` was false.
+>  * `0`: The function failed to execute. An invalid spellid was given.
 >* **Notes:** If `invertProgressMade` is true, but the cast bar was already inverted, the progress will not be changed.
 
 #####WOW_GetSpellCastTimeInverted
@@ -194,7 +194,7 @@
 >     * `false`: This will not update any boss that is casting this spell his castProgress so that the displayed castTime inverts from big to small or vice versa. For example: castTime 500, castProgress 450, not inverted &#10132; invert, castProgress will stay 450, displayed castTime flips from big to small.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
->  * `0`: The function failed to execute. An invalid spellid was given, or the displayed castTime was already inverted when `inverted` was true, or the displayed castTime was already not inverted when `inverted` was false.
+>  * `0`: The function failed to execute. An invalid spellid was given.
 >* **Notes:** If `invertProgressMade` is true, but the cast time was already inverted, the progress will not be changed.
 
 #####WOW_GetSpellCanMove
