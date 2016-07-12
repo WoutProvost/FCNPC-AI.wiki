@@ -277,7 +277,7 @@
 >  * `spellid`: The ID of the spell to get the name + info of.
 >  * `string[]`: An array into which to store the name + info, passed by reference.
 >  * `len`: The length of the string that should be stored. Recommended to be [WOW_MAX_SPELL_NAME + WOW_MAX_SPELL_INFO + 15](./Spell-defines#wow_max_spell_info).
->  * `bool:allowDefaultColors`: Should the string be colored with the system default colors. Defaults to true.
+>  * `bool:allowDefaultColors`: Should the string be colored with the system default colors? Defaults to true.
 >* **Return values:**  
 >  * `String length`: The function executed successfully.
 >  * `-1`: The function failed to execute. An invalid spellid was given.
