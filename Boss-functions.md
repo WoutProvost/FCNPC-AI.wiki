@@ -1,5 +1,8 @@
 * A player will aggro an idle boss, if the player damages him from afar, either by using [WOW_DamageBoss](#wow_damageboss) or by [physically afflicting damage](https://github.com/Open-GTO/FCNPC#callbacks) to the boss.
 * A player will lose aggro from a boss if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player, or vice versa.
+* The boss's textdraws will show for a player if the boss is [valid](#wow_isbossvalidforplayer) for that player.
+* If the player is in the [displayRange](#wow_getbossdisplayrange) of more than 1 boss, only the closest boss will show for that player.
+* If you don't want to show a boss's textdraws at all, set that boss's [displayRange](#wow_setbossdisplayrange) to 0.0.
 
 #####WOW_CreateBossFull
 >* **Description:** Creates a boss with customized settings.
