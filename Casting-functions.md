@@ -51,7 +51,7 @@ dead, or the boss is not casting.
 >  * `bossid`: The ID of the boss to set the castProgress of.
 >  * `progress`: The castProgress to set. If a value < 0 was given, it will be reset to 0.
 >     * `Value < castTime`: The castProgress will be set to the given value.
->     * `Value >= castTime`: The castProgress will be set to the castTime, because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200 &#10132; castProgress set to 550, castProgress will change to 500. [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./General-defines#wow_cast_bar_show_extra_time) (if showExtraTime > 0), except if `castTime` was 0 (instant).
+>     * `Value >= castTime`: The castProgress will be set to the [castTime](./Spell-functions#wow_setspellcasttime), because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200 &#10132; castProgress set to 550, castProgress will change to 500. [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./General-defines#wow_cast_bar_show_extra_time) (if showExtraTime > 0), except if `castTime` was 0 (instant).
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the boss is not casting.
