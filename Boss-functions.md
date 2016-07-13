@@ -284,6 +284,7 @@
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
+>* **Notes:** If the boss should attack with the equipped melee weapon instead of with his fists, set `useFightStyle` to false. If the boss should attack with his fists, regardless if he has a melee weapon equipped, set `useFightStyle` to true.
 
 #####WOW_DestroyBoss
 >* **Description:** Destroys a boss that was created using one of the [WOW_CreateBoss](#wow_createbossfull) functions.
