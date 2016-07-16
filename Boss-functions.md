@@ -162,13 +162,14 @@
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossDisplayIfDead
->* **Description:** Set wether the boss's TextDraws should keep being shown to players when the boss is dead. 
+>* **Description:** Set wether the boss's TextDraws should keep being shown to players when the boss is dead.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the displayIfDead of.
 >  * `bool:displayIfDead`: True to keep displaying the TextDraws, false to do not.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
+>* **Notes:** Setting this option to true has no effect if the boss's [displayRange](#wow_getbossdisplayrange) is 0.
 
 #####WOW_GetBossCurrentHealth
 >* **Description:** Get a boss's currentHealth.
