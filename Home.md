@@ -1,5 +1,5 @@
 * Everything in the include is prefixed with `WOW_`.
-* Currently only the callbacks get called server-wide. You can't for example create a boss in your gamemode and execute the functions of this include on it, in a filterscript.
+* Currently only the callbacks get called server-wide. You can't for example create a boss in your gamemode and execute the functions of this include on it, in a filterscript. Say you have 2 filterscripts loaded that use this include with each 1 boss. Both bosses will react to actions that happen to one of them, because they are both bossid 0. This will be fixed when this project gets rewritten as a plugin. For the time being you will have to create both bosses in the same script to circumvent this problem.
 * [Defines](./Defines)
 * [Functions](./Functions)
 * [Callbacks](./Callbacks)
