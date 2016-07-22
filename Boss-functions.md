@@ -24,7 +24,7 @@
 >  * `Float:currentHealth`: See [WOW_SetBossCurrentHealth](#wow_setbosscurrenthealth) with `keepHealthPercent` false. Defaults to -1.0.
 >  * `targetid`: See [WOW_SetBossTarget](#wow_setbosstarget) with `checkForAggroRange` false. Defaults to INVALID_PLAYER_ID.
 >  * `moveType`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
->  * `Float:moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.5.
+>  * `Float:moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to -1.0.
 >  * `Float:moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.0.
 >  * `bool:moveSetAngle`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to true.
 >  * `Float:rangedAttackDistance`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 20.0.
