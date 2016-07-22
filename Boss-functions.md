@@ -79,9 +79,9 @@
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the mapiconInfo of.
 >  * `iconid`: The iconid to set.
->  * `iconMarker`: The iconMarker to set.
->  * `iconColor`: The iconColor to set.
->  * `iconStyle`: The iconStyle to set.
+>  * `iconMarker`: The iconMarker to set. Defaults to 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
+>  * `iconColor`: The iconColor to set. Defaults to [0xff0000ff](http://www.colorpicker.com/FF0000).
+>  * `iconStyle`: The iconStyle to set. Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
