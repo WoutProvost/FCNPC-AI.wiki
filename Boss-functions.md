@@ -257,9 +257,9 @@
 >* **Description:** Set a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the rangedAttackInfo of.
->  * `Float:distance`: The rangedAttackDistance to set.
->  * `delay`: The rangedAttackDelay to set.
->  * `bool:setAngle`: The rangedAttackSetAngle to set.
+>  * `Float:distance`: The rangedAttackDistance to set. Defaults to 20.0.
+>  * `delay`: The rangedAttackDelay to set. Defaults to 0.
+>  * `bool:setAngle`: The rangedAttackSetAngle to set. Defaults to true.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
