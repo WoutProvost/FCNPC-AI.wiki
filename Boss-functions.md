@@ -279,9 +279,9 @@
 >* **Description:** Set a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the meleeAttackInfo of.
->  * `Float:distance`: The meleeAttackDistance to set.
->  * `delay`: The meleeAttackDelay to set.
->  * `bool:useFightStyle `: The useFightStyle to set.
+>  * `Float:distance`: The meleeAttackDistance to set. Defaults to 1.0.
+>  * `delay`: The meleeAttackDelay to set. Defaults to -1.
+>  * `bool:useFightStyle `: The useFightStyle to set. Defaults to true.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
