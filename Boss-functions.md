@@ -78,7 +78,7 @@
 >* **Description:** Set a boss's iconid, iconMarker, iconColor and iconStyle which will display on the map at the bosses position. See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [WOW_INVALID_ICON_ID](./Critical-defines) is used, no mapicon will display and the other values will be ignored.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the mapiconInfo of.
->  * `iconid`: The iconid to set.
+>  * `iconid`: The iconid to set. Defaults to [WOW_INVALID_ICON_ID](./Critical-defines).
 >  * `iconMarker`: The iconMarker to set. Defaults to 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
 >  * `iconColor`: The iconColor to set. Defaults to [0xff0000ff](http://www.colorpicker.com/FF0000).
 >  * `iconStyle`: The iconStyle to set. Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
