@@ -234,10 +234,10 @@
 >* **Description:** Set a boss's moveType, moveSpeed, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the moveInfo of.
->  * `type`: The moveType to set.
->  * `Float:speed`: The moveSpeed to set.
->  * `Float:radius`: The moveRadius to set.
->  * `bool:setAngle`: The moveSetAngle to set.
+>  * `type`: The moveType to set. Defaults to [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
+>  * `Float:speed`: The moveSpeed to set. Defaults to -1.0.
+>  * `Float:radius`: The moveRadius to set. Defaults to 0.0.
+>  * `bool:setAngle`: The moveSetAngle to set. Defaults to true.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
