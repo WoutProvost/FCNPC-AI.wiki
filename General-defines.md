@@ -9,6 +9,7 @@
 >* **Description:** The MapAndreas mode to use if [WOW_USE_MAP_ANDREAS](#wow_use_map_andreas) is true.
 >* **Possible values:** See the [MapAndreas thread](http://forum.sa-mp.com/showthread.php?t=275492).
 >* **Default:** MAP_ANDREAS_MODE_FULL
+>* **Notes:** If MapAndreas was already initialized in another script, this include will not initialize it again, regardless if the value of WOW_MAP_ANDREAS_MODE is different from the already present mode.
 
 #####WOW_UPDATE_TIME
 >* **Description:** The amount in ms everything gets updated (show or hide textdraws, show or hide mapicon, increase boss cast progress, increase boss show castbar extra progress, set or unset boss target, boss attack or stop attacking target, boss move or stop moving to target).
