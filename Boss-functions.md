@@ -28,7 +28,7 @@
 >  * `Float:moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.0.
 >  * `bool:moveSetAngle`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to true.
 >  * `Float:rangedAttackDistance`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 20.0.
->  * `rangedAttackDelay`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 0.
+>  * `rangedAttackDelay`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to -1.
 >  * `bool:rangedAttackSetAngle`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to true.
 >  * `Float:meleeAttackDistance`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to 1.0.
 >  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to -1.
@@ -258,7 +258,7 @@
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the rangedAttackInfo of.
 >  * `Float:distance`: The rangedAttackDistance to set. Defaults to 20.0.
->  * `delay`: The rangedAttackDelay to set. Defaults to 0.
+>  * `delay`: The rangedAttackDelay to set. Defaults to -1.
 >  * `bool:setAngle`: The rangedAttackSetAngle to set. Defaults to true.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
