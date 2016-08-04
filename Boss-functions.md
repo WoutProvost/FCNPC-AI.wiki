@@ -24,7 +24,7 @@
 >  * `Float:currentHealth`: See [WOW_SetBossCurrentHealth](#wow_setbosscurrenthealth) with `keepHealthPercent` false. Defaults to -1.0.
 >  * `targetid`: See [WOW_SetBossTarget](#wow_setbosstarget) with `checkForAggroRange` false. Defaults to INVALID_PLAYER_ID.
 >  * `moveType`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
->  * `Float:moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to -1.0.
+>  * `Float:moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to MOVE_SPEED_AUTO.
 >  * `Float:moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.0.
 >  * `bool:moveSetAngle`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to true.
 >  * `Float:rangedAttackDistance`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 20.0.
@@ -235,7 +235,7 @@
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the moveInfo of.
 >  * `type`: The moveType to set. Defaults to [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
->  * `Float:speed`: The moveSpeed to set. Defaults to -1.0.
+>  * `Float:speed`: The moveSpeed to set. Defaults to MOVE_SPEED_AUTO.
 >  * `Float:radius`: The moveRadius to set. Defaults to 0.0.
 >  * `bool:setAngle`: The moveSetAngle to set. Defaults to true.
 >* **Return values:**  
