@@ -6,7 +6,7 @@
 >  * `true`: Use MapAndreas. Make sure you have the [plugin](http://forum.sa-mp.com/showthread.php?t=275492) installed. `#include <MapAndreas>` is done automatically in the script.
 >  * `false`: Don't use MapAndreas.
 >* **Default:** false
->* **Notes:** This is a global value to include the MapAndreas plugin. It does not define the use of MapAndreas on an individual boss level. If any Boss should use MapAndreas, set this to true. The use of MapAndreas can be set on an individual level with [WOW_SetBossMoveInfo](./Boss-functions#wow_setbossmoveinfo).
+>* **Notes:** This is a global value to include the MapAndreas plugin. It does not define the use of MapAndreas on an individual boss level. If any Boss should use MapAndreas, set this to true and set the boss's `moveUseMapAndreas` setting to true with [WOW_SetBossMoveInfo](./Boss-functions#wow_setbossmoveinfo).
 
 #####WOW_MAP_ANDREAS_MODE
 >* **Description:** The MapAndreas mode to use if [WOW_USE_MAP_ANDREAS](#wow_use_map_andreas) is true.
