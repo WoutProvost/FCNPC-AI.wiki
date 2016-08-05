@@ -1,3 +1,5 @@
+[Home](Home) ▸ [Defines](Defines) ▸ **Critical defines**
+
 Don't try to change these defines. If you do, you might break the include.
 
 	WOW_VERSION                     The current FCNPC-Boss version.
