@@ -1,3 +1,5 @@
+[Home](Home) ▸ [Functions](Functions) ▸ **Boss functions**
+
 * A player will [aggro](./Boss-callbacks#wow_onplayergetaggro) an idle boss, if the player damages him from afar, either by using [WOW_DamageBoss](#wow_damageboss) or by [physically afflicting damage](https://github.com/Open-GTO/FCNPC#callbacks) to the boss.
 * A player will [aggro](./Boss-callbacks#wow_onplayergetaggro) an idle boss, if he comes within the boss's [aggroRange](#wow_getbossaggrorange).
 * If you don't want a player to [aggro](./Boss-callbacks#wow_onplayergetaggro) a boss if they come too close to that boss, set that boss's [aggroRange](#wow_setbossaggrorange) to 0.0.
