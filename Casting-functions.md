@@ -1,3 +1,5 @@
+[Home](Home) ▸ [Functions](Functions) ▸ **Casting functions**
+
 * The castbar is shown a bit longer after the cast has finished. This can be changed by defining [WOW_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#wow_cast_bar_show_extra_time) as 0.
 * Instant spells don't show the cast bar for an additional time, regardless of the value of [WOW_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#wow_cast_bar_show_extra_time).
 * Instant spells don't increase the cast progress, because [WOW_OnBossStopCasting](./Casting-callbacks#wow_onbossstopcasting) will be called immediately after [WOW_OnBossStartCasting](./Casting-callbacks#wow_onbossstartcasting).
