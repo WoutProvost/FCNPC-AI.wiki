@@ -1,3 +1,5 @@
+[Home](Home) ▸ [Types](Types) ▸ **Spell types**
+
 	WOW_SPELL_TYPE_DAM
 	WOW_SPELL_TYPE_HEAL
 	WOW_SPELL_TYPE_CROWD_CONTROL
