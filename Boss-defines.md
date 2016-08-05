@@ -1,3 +1,5 @@
+[Home](Home) ▸ [Defines](Defines) ▸ **Boss defines**
+
 #####WOW_MAX_BOSSES
 >* **Description:** The maximum amount of bosses your server will use.
 >* **Possible values:** Any valid [array](https://wiki.sa-mp.com/wiki/Scripting_Basics#Arrays) size.
