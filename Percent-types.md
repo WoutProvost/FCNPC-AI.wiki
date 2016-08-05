@@ -1,3 +1,5 @@
+[Home](Home) ▸ [Types](Types) ▸ **Percent types**
+
 	WOW_PERCENT_TYPE_NOT
 	WOW_PERCENT_TYPE_TARG_MAX_HP_AP
 	WOW_PERCENT_TYPE_CAST_MAX_HP_AP
