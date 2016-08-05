@@ -27,6 +27,7 @@
 >  * `targetid`: See [WOW_SetBossTarget](#wow_setbosstarget) with `checkForAggroRange` false. Defaults to INVALID_PLAYER_ID.
 >  * `moveType`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
 >  * `Float:moveSpeed`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to [MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
+>  * `bool:moveUseMapAndreas`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to false.
 >  * `Float:moveRadius`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to 0.0.
 >  * `bool:moveSetAngle`: See [WOW_SetBossMoveInfo](#wow_setbossmoveinfo). Defaults to true.
 >  * `Float:rangedAttackDistance`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to 20.0.
@@ -221,11 +222,12 @@
 >  * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or the player was not in aggro range when `checkForAggroRange` was true, or the player was invalid for the boss, or the player was not streamed in for the boss.
 
 #####WOW_GetBossMoveInfo
->* **Description:** Get a boss's moveType, moveSpeed, moveRadius and moveSetAngle.
+>* **Description:** Get a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the moveInfo of.
 >  * `&type`: The variable into which to store the moveType, passed by reference.
 >  * `&Float:speed`: The variable into which to store the moveSpeed, passed by reference.
+>  * `&bool:useMapAndreas`: The variable into which to store the moveUseMapAndreas, passed by reference.
 >  * `&Float:radius`: The variable into which to store the moveRadius, passed by reference.
 >  * `&bool:setAngle`: The variable into which to store the moveSetAngle, passed by reference.
 >* **Return values:**  
@@ -233,16 +235,18 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_SetBossMoveInfo
->* **Description:** Set a boss's moveType, moveSpeed, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
+>* **Description:** Set a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the moveInfo of.
 >  * `type`: The moveType to set. Defaults to [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
 >  * `Float:speed`: The moveSpeed to set. Defaults to [MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
+>  * `bool:useMapAndreas`: The moveUseMapAndreas to set. Defaults to false.
 >  * `Float:radius`: The moveRadius to set. Defaults to 0.0.
 >  * `bool:setAngle`: The moveSetAngle to set. Defaults to true.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
+>* **Notes:** If `useMapAndreas` is true, [WOW_USE_MAP_ANDREAS](./General-defines#wow_use_map_andreas) must not be false to take effect.
 
 #####WOW_GetBossRangedAttackInfo
 >* **Description:** Get a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle.
