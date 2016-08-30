@@ -35,7 +35,7 @@
 >  * `bool:rangedAttackSetAngle`: See [WOW_SetBossRangedAttackInfo](#wow_setbossrangedattackinfo). Defaults to true.
 >  * `Float:meleeAttackDistance`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to 1.0.
 >  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to -1.
->  * `bool:meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to true.
+>  * `bool:meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to false.
 >* **Return values:** 
 >  * `Valid bossid`: The function executed successfully.
 >  * `WOW_INVALID_BOSS_ID`: The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or [FCNPC_Create](https://github.com/Open-GTO/FCNPC#natives) failed.
@@ -287,7 +287,7 @@
 >  * `bossid`: The ID of the boss to set the meleeAttackInfo of.
 >  * `Float:distance`: The meleeAttackDistance to set. Defaults to 1.0.
 >  * `delay`: The meleeAttackDelay to set. Defaults to -1.
->  * `bool:useFightStyle `: The useFightStyle to set. Defaults to true.
+>  * `bool:useFightStyle `: The useFightStyle to set. Defaults to false.
 >* **Return values:**  
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
