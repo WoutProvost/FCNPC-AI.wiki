@@ -36,6 +36,7 @@
 >  * `Float:meleeAttackDistance`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to 1.0.
 >  * `meleeAttackDelay`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to -1.
 >  * `bool:meleeAttackUseFightStyle`: See [WOW_SetBossMeleeAttackInfo](#wow_setbossmeleeattackinfo). Defaults to false.
+>  * `bool:allowNPCTargets`: See [WOW_SetBossAllowNPCTargets](#wow_setbossmeleeattackinfo) with `checkForTarget` false. Defaults to false.
 >* **Return values:** 
 >  * `Valid bossid`: The function executed successfully.
 >  * `WOW_INVALID_BOSS_ID`: The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or [FCNPC_Create](https://github.com/Open-GTO/FCNPC#natives) failed.
