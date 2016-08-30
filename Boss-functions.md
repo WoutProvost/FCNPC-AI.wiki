@@ -294,6 +294,29 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 >* **Notes:** If the boss should attack with the equipped melee weapon instead of with his fists, set `useFightStyle` to false. If the boss should attack with his fists, regardless if he has a melee weapon equipped, set `useFightStyle` to true.
 
+#####WOW_GetBossAllowNPCTargets
+>* **Description:** Get a boss's allowNPCTargets.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to get the allowNPCTargets of.
+>* **Return values:** 
+>  * `1`: The function executed successfully. AllowNPCTargets is true.
+>  * `0`: The function executed successfully. AllowNPCTargets is false.
+>  * `-1`: The function failed to execute. An invalid bossid was given.
+
+#####WOW_SetBossAllowNPCTargets
+>* **Description:** Set wether the boss can target NPC's.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to set the allowNPCTargets of.
+>  * `bool:allowNPCTargets`: True to allow NPC targets, false to do not.
+>  * `bool:checkForTarget`: Should there be checked if the boss's target is an NPC? Defaults to false.
+>     * `true`: 
+>       1. `Target is not an NPC`: The target (if there is one) will keep aggro.
+>       2. `Target is an NPC`: The target (if there is one) will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro.
+>     * `false`: The target (if there is one) will keep aggro.
+>* **Return values:**  
+>  * `1`: The function executed successfully.
+>  * `0`: The function failed to execute. An invalid bossid was given.
+
 #####WOW_DestroyBoss
 >* **Description:** Destroys a boss that was created using one of the [WOW_CreateBoss](#wow_createbossfull) functions.
 >* **Parameters:** 
