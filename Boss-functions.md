@@ -4,7 +4,7 @@
 * A player will [aggro](./Boss-callbacks#wow_onplayergetaggro) an idle boss, if he comes within the boss's [aggroRange](#wow_getbossaggrorange).
 * If you don't want a player to [aggro](./Boss-callbacks#wow_onplayergetaggro) a boss if they come too close to that boss, set that boss's [aggroRange](#wow_setbossaggrorange) to 0.0.
 * A player will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro from a boss if that player becomes [invalid](#wow_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
-* A player will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` true is used.
+* A player will [lose](./Boss-callbacks#wow_onplayerloseaggro) aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [WOW_SetBossAggroRange](#wow_setbossaggrorange) with `checkForTarget` true is used, or if the target is an NPC when [WOW_SetBossAllowNPCTargets](#wow_setbossallownpctargets) with `checkForTarget` true is used.
 * If the boss's target becomes [invalid](#wow_isbossvalidforplayer), he will try to find a new valid target within his [aggroRange](#wow_getbossaggrorange). If there are multiple players in his aggro range, the closest player will be chosen. If he doesn't find a player, the encounter [stops](./Boss-callbacks#wow_onbossencounterstop).
 * The boss's textdraws will show for a player if the boss is [valid](#wow_isbossvalidforplayer) for that player.
 * If the player is in the [displayRange](#wow_getbossdisplayrange) of more than 1 boss, only the closest boss will show for that player.
