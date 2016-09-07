@@ -382,7 +382,9 @@
 >  * `INVALID_PLAYER_ID`: The function failed to execute. An invalid bossid was given.
 
 #####WOW_GetBossPlayerID
-See [WOW_GetBossNPCID](#wow_getbossnpcid).
+>* **Description:** See [WOW_GetBossNPCID](#wow_getbossnpcid).
+>* **Parameters:** See [WOW_GetBossNPCID](#wow_getbossnpcid).
+>* **Return values:** See [WOW_GetBossNPCID](#wow_getbossnpcid).
 
 #####WOW_GetBossTextDraw
 >* **Description:** Get one of a boss's TextDraw IDs.
