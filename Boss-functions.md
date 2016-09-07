@@ -373,13 +373,16 @@
 >  * `true`: The boss has a melee weapon equipped.
 >  * `false`: The boss has no melee weapon equipped. Or an invalid bossid was given.
 
-#####WOW_GetBossNPCId
+#####WOW_GetBossNPCID
 >* **Description:** Get a boss's npcid/playerid.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the npcid of.
 >* **Return values:**  
 >  * `Valid playerid`: The function executed successfully.
 >  * `INVALID_PLAYER_ID`: The function failed to execute. An invalid bossid was given.
+
+#####WOW_GetBossPlayerID
+See [WOW_GetBossNPCID](#wow_getbossnpcid).
 
 #####WOW_GetBossTextDraw
 >* **Description:** Get one of a boss's TextDraw IDs.
