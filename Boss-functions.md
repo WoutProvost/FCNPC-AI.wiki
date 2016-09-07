@@ -431,3 +431,19 @@
 >* **Return values:**  
 >  * `1`: The boss healed fully because of the healing.
 >  * `0`: The boss didn't heal fully, or the boss is not valid, or the healrid is not connected, or the boss is dead.
+
+#####WOW_IsEncounterStarted
+>* **Description:** Checks if a boss encounter is [started](./Boss-callbacks#wow_onbossencounterstart).
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to check the encounter state of.
+>* **Return values: (bool)**  
+>  * `true`: The boss's encounter has started.
+>  * `false`: The boss's encounter has not been started. Or an invalid bossid was given.
+
+#####WOW_StopEncounter
+>* **Description:** Stop an encounter of a boss.
+>* **Parameters:** 
+>  * `bossid`: The ID of the boss to stop the encounter of.
+>* **Return values:**  
+>  * `1`: The function executed successfully, regardless if the boss's encounter was started.
+>  * `0`: An invalid bossid was given.
