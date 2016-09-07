@@ -445,5 +445,5 @@
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to stop the encounter of.
 >* **Return values:**  
->  * `1`: The function executed successfully, regardless if the boss's encounter was started.
+>  * `1`: The function executed successfully, regardless if the boss's encounter was started or not.
 >  * `0`: An invalid bossid was given.
