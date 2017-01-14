@@ -403,7 +403,7 @@
 >  * `Valid percent`: The function executed successfully.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossIdFromPlayerid
+#####WOW_GetBossIDFromPlayerID
 >* **Description:** Get a player's bossid.
 >* **Parameters:** 
 >  * `playerid`: The ID of the player to get the bossid of.
