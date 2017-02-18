@@ -403,13 +403,18 @@
 >  * `Valid percent`: The function executed successfully.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossIDFromPlayerID
->* **Description:** Get a player's bossid.
+#####WOW_GetBossIDFromNPCID
+>* **Description:** Get an npc's bossid.
 >* **Parameters:** 
->  * `playerid`: The ID of the player to get the bossid of.
+>  * `playerid`: The ID of the npc to get the bossid of.
 >* **Return values:**  
->  * `Valid bossid`: Player is a boss.
->  * `WOW_INVALID_BOSS_ID`: Player is not a boss.
+>  * `Valid bossid`: NPC is a boss.
+>  * `WOW_INVALID_BOSS_ID`: NPC is not a boss.
+
+#####WOW_GetBossIDFromPlayerID
+>* **Description:** See [WOW_GetBossIDFromNPCID](#wow_getbossidfromnpcid).
+>* **Parameters:** See [WOW_GetBossIDFromNPCID](#wow_getbossidfromnpcid).
+>* **Return values:** See [WOW_GetBossIDFromNPCID](#wow_getbossidfromnpcid).
 
 #####WOW_DamageBoss
 >* **Description:** Damage a boss.
