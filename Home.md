@@ -5,17 +5,17 @@
 * [Callbacks](./Callbacks)
 * [Types](./Types)
 
-##Requirements
+## Requirements
 * The latest working version of [FCNPC](http://forum.sa-mp.com/showthread.php?t=428066).
 * A [samp version](https://www.sa-mp.com/download.php) which is compatible with the latest FCNPC version.
 * If [WOW_USE_MAP_ANDREAS](./General-defines#wow_use_map_andreas) is defined true, [MapAndreas v1.2.1](http://forum.sa-mp.com/showthread.php?t=275492).
 
-##Installation
+## Installation
 * Put the `WOW.inc` [file](../tree/master/include/WOW.inc) in the `pawno/include` folder.
 * Put `#include <WOW>` in the filterscript/gamemode you want to use the include in.
 * Any [redefinitions](./Defines) should be put [before](../tree/master/example/WOWExample.pwn#L20) `#include <WOW>`.
 
-##Notes
+## Notes
 I chose not to use many timers and work with only 1 timer that handles everything. This however has the disadvantage of slight inaccuracy.
 * **Method 1:**
   * We use only 1 global timer.
