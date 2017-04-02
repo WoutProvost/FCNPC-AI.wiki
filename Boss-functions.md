@@ -10,7 +10,7 @@
 * If the player is in the [displayRange](#wow_getbossdisplayrange) of more than 1 boss, only the closest boss will show for that player.
 * If you don't want to show a boss's textdraws at all, set that boss's [displayRange](#wow_setbossdisplayrange) to 0.0.
 
-#####WOW_CreateBossFull
+##### WOW_CreateBossFull
 >* **Description:** Creates a boss with customized settings.
 >* **Parameters:** 
 >  * `name[]`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
@@ -41,13 +41,13 @@
 >  * `Valid bossid`: The function executed successfully.
 >  * `WOW_INVALID_BOSS_ID`: The function failed to execute. [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) limit was reached before, or [FCNPC_Create](https://github.com/Open-GTO/FCNPC#natives) failed.
 
-#####WOW_CreateBoss
+##### WOW_CreateBoss
 >* **Description:** Creates a boss with all settings as their default values.
 >* **Parameters:** 
 >  * `name[]`: See [WOW_CreateBossFull](#wow_createbossfull).
 >* **Return values:** See [WOW_CreateBossFull](#wow_createbossfull).
 
-#####WOW_GetBossFullName
+##### WOW_GetBossFullName
 >* **Description:** Get a boss's fullName.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the fullName of.
@@ -57,7 +57,7 @@
 >  * `FullName length`: The function executed successfully.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossFullName
+##### WOW_SetBossFullName
 >* **Description:** Set a boss's fullName which is displayed in TextDraw 3.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the fullName of.
@@ -66,7 +66,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossMapiconInfo
+##### WOW_GetBossMapiconInfo
 >* **Description:** Get a boss's iconid, iconMarker, iconColor and iconStyle.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the mapiconInfo of.
@@ -78,7 +78,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossMapiconInfo
+##### WOW_SetBossMapiconInfo
 >* **Description:** Set a boss's iconid, iconMarker, iconColor and iconStyle which will display on the map at the bosses position. See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [WOW_INVALID_ICON_ID](./Critical-defines) is used, no mapicon will display and the other values will be ignored.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the mapiconInfo of.
@@ -90,7 +90,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossMaxHealth
+##### WOW_GetBossMaxHealth
 >* **Description:** Get a boss's maxHealth.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the maxHealth of.
@@ -99,7 +99,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossMaxHealth
+##### WOW_SetBossMaxHealth
 >* **Description:** Set a boss's maxHealth.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the maxHealth of.
@@ -114,7 +114,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossDisplayRange
+##### WOW_GetBossDisplayRange
 >* **Description:** Get a boss's displayRange.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the displayRange of.
@@ -123,7 +123,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossDisplayRange
+##### WOW_SetBossDisplayRange
 >* **Description:** Set the range at which the boss's TextDraws should appear for a player.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the displayRange of.
@@ -132,7 +132,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossAggroRange
+##### WOW_GetBossAggroRange
 >* **Description:** Get a boss's aggroRange.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the aggroRange of.
@@ -141,7 +141,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossAggroRange
+##### WOW_SetBossAggroRange
 >* **Description:** Set the range at which a player [aggros](./Boss-callbacks#wow_onplayergetaggro) the boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the aggroRange of.
@@ -156,7 +156,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossDisplayIfDead
+##### WOW_GetBossDisplayIfDead
 >* **Description:** Get a boss's displayIfDead.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the displayIfDead of.
@@ -165,7 +165,7 @@
 >  * `0`: The function executed successfully. DisplayIfDead is false.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossDisplayIfDead
+##### WOW_SetBossDisplayIfDead
 >* **Description:** Set wether the boss's TextDraws should keep being shown to players when the boss is dead.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the displayIfDead of.
@@ -175,7 +175,7 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 >* **Notes:** Setting this option to true has no effect if the boss's [displayRange](#wow_getbossdisplayrange) is 0.
 
-#####WOW_GetBossCurrentHealth
+##### WOW_GetBossCurrentHealth
 >* **Description:** Get a boss's currentHealth.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the currentHealth of.
@@ -184,7 +184,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossCurrentHealth
+##### WOW_SetBossCurrentHealth
 >* **Description:** Set a boss's currentHealth which is displayed in TextDraw 2 and represented by the TextDraw 0 health bar.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the currentHealth of.
@@ -199,7 +199,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossTarget
+##### WOW_GetBossTarget
 >* **Description:** Get a boss's target.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the target of.
@@ -208,7 +208,7 @@
 >  * `INVALID_PLAYER_ID`: The function executed successfully. The boss has no target.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossTarget
+##### WOW_SetBossTarget
 >* **Description:** Set boss's target which he will move to and attack.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the target of.
@@ -222,7 +222,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or the player was not in aggro range when `checkForAggroRange` was true, or the player was invalid for the boss, or the player was not streamed in for the boss.
 
-#####WOW_GetBossMoveInfo
+##### WOW_GetBossMoveInfo
 >* **Description:** Get a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the moveInfo of.
@@ -235,7 +235,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossMoveInfo
+##### WOW_SetBossMoveInfo
 >* **Description:** Set a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the moveInfo of.
@@ -249,7 +249,7 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 >* **Notes:** If `useMapAndreas` is true, [WOW_USE_MAP_ANDREAS](./General-defines#wow_use_map_andreas) must not be false to take effect.
 
-#####WOW_GetBossRangedAttackInfo
+##### WOW_GetBossRangedAttackInfo
 >* **Description:** Get a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the rangedAttackInfo of.
@@ -260,7 +260,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossRangedAttackInfo
+##### WOW_SetBossRangedAttackInfo
 >* **Description:** Set a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the rangedAttackInfo of.
@@ -271,7 +271,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossMeleeAttackInfo
+##### WOW_GetBossMeleeAttackInfo
 >* **Description:** Get a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the meleeAttackInfo of.
@@ -282,7 +282,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossMeleeAttackInfo
+##### WOW_SetBossMeleeAttackInfo
 >* **Description:** Set a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the meleeAttackInfo of.
@@ -294,7 +294,7 @@
 >  * `0`: The function failed to execute. An invalid bossid was given.
 >* **Notes:** If the boss should attack with the equipped melee weapon instead of with his fists, set `useFightStyle` to false. If the boss should attack with his fists, regardless if he has a melee weapon equipped, set `useFightStyle` to true.
 
-#####WOW_GetBossAllowNPCTargets
+##### WOW_GetBossAllowNPCTargets
 >* **Description:** Get a boss's allowNPCTargets.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the allowNPCTargets of.
@@ -303,7 +303,7 @@
 >  * `0`: The function executed successfully. AllowNPCTargets is false.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_SetBossAllowNPCTargets
+##### WOW_SetBossAllowNPCTargets
 >* **Description:** Set wether the boss can target NPC's.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to set the allowNPCTargets of.
@@ -317,7 +317,7 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_DestroyBoss
+##### WOW_DestroyBoss
 >* **Description:** Destroys a boss that was created using one of the [WOW_CreateBoss](#wow_createbossfull) functions.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to destroy.
@@ -325,12 +325,12 @@
 >  * `1`: The function executed successfully.
 >  * `0`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_DestroyAllBosses
+##### WOW_DestroyAllBosses
 >* **Description:** Destroys all bosses that were created using one of the [WOW_CreateBoss](#wow_createbossfull) functions. This function gets executed automatically when [OnFilterScriptExit](https://wiki.sa-mp.com/wiki/OnFilterScriptExit) is called, if the include is included in a filterscript, or when [OnGameModeExit](https://wiki.sa-mp.com/wiki/OnGameModeExit) is called, if the include is included in a gamemode.
 >* **Parameters:** This function has no parameters.
 >* **Return values:** This function always returns 1.
 
-#####WOW_IsValidBoss
+##### WOW_IsValidBoss
 >* **Description:** Checks if a boss is created.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to check.
@@ -338,7 +338,7 @@
 >  * `true`: The boss is created.
 >  * `false`: The boss is not created, or a bossid < 0 was given, or a bossid >= [WOW_MAX_BOSSES](./Boss-defines#wow_max_bosses) was given.
 
-#####WOW_IsBossValidForPlayer
+##### WOW_IsBossValidForPlayer
 >* **Description:** Checks if a player is valid for a boss.
 >* **Parameters:** 
 >  * `playerid`: The ID of the player to check if he is valid for the boss.
@@ -347,7 +347,7 @@
 >  * `true`: The player is connected, the boss is valid, the player is not equal to the boss's npcid, (the boss is not dead or the boss's displayIfDead is true), (the player is no npc and his interior equals the boss's interior and his world equals the boss's world and his state is not equal to PLAYER_STATE_NONE and his state is not equal to PLAYER_STATE_WASTED and his state is not equal to PLAYER_STATE_SPAWNED and his state is not equal to PLAYER_STATE_SPECTATING and he hasn't got his game paused) or (the player is an npc created with FCNPC and he is valid and he is spawned and he is not dead and his interior equals the boss's interior and his world equals the boss's world).
 >  * `false`: The player is not valid for the boss.
 
-#####WOW_IsPlayerInDisplayRange
+##### WOW_IsPlayerInDisplayRange
 >* **Description:** Checks if a player is in the [displayRange](#wow_getbossdisplayrange) of a boss.
 >* **Parameters:** 
 >  * `playerid`: The ID of the player to check.
@@ -356,7 +356,7 @@
 >  * `true`: The player is in the displayRange.
 >  * `false`: The player is not in the displayRange, or the player is not connected or the boss is not valid.
 
-#####WOW_IsPlayerInAggroRange
+##### WOW_IsPlayerInAggroRange
 >* **Description:** Checks if a player is in the [aggroRange](#wow_getbossaggrorange) of a boss.
 >* **Parameters:** 
 >  * `playerid`: The ID of the player to check.
@@ -365,7 +365,7 @@
 >  * `true`: The player is in the aggroRange .
 >  * `false`: The player is not in the aggroRange , or the player is not connected or the boss is not valid.
 
-#####WOW_BossHasMeleeWeapons
+##### WOW_BossHasMeleeWeapons
 >* **Description:** Checks if a boss currently has a [melee weapon](https://wiki.sa-mp.com/wiki/Weapons) equipped.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to check.
@@ -373,7 +373,7 @@
 >  * `true`: The boss has a melee weapon equipped.
 >  * `false`: The boss has no melee weapon equipped. Or an invalid bossid was given.
 
-#####WOW_GetBossNPCID
+##### WOW_GetBossNPCID
 >* **Description:** Get a boss's npcid/playerid.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the npcid of.
@@ -381,12 +381,12 @@
 >  * `Valid playerid`: The function executed successfully.
 >  * `INVALID_PLAYER_ID`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossPlayerID
+##### WOW_GetBossPlayerID
 >* **Description:** See [WOW_GetBossNPCID](#wow_getbossnpcid).
 >* **Parameters:** See [WOW_GetBossNPCID](#wow_getbossnpcid).
 >* **Return values:** See [WOW_GetBossNPCID](#wow_getbossnpcid).
 
-#####WOW_GetBossTextDraw
+##### WOW_GetBossTextDraw
 >* **Description:** Get one of a boss's TextDraw IDs.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the TextDraw of.
@@ -395,7 +395,7 @@
 >  * `Text:Valid TextDraw`: The function executed successfully.
 >  * `Text:INVALID_TEXT_DRAW`: The function failed to execute. An invalid bossid was given, or a textdraw < 0 was given, or a textdraw >= [WOW_MAX_BOSS_TEXTDRAWS](./Critical-defines) was given.
 
-#####WOW_GetBossCurrentHealthPercent
+##### WOW_GetBossCurrentHealthPercent
 >* **Description:** Get a boss's currentHealthPercent which is displayed in TextDraw 1. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to get the currentHealthPercent of.
@@ -403,7 +403,7 @@
 >  * `Valid percent`: The function executed successfully.
 >  * `-1`: The function failed to execute. An invalid bossid was given.
 
-#####WOW_GetBossIDFromNPCID
+##### WOW_GetBossIDFromNPCID
 >* **Description:** Get an npc's bossid.
 >* **Parameters:** 
 >  * `playerid`: The ID of the npc to get the bossid of.
@@ -411,12 +411,12 @@
 >  * `Valid bossid`: NPC is a boss.
 >  * `WOW_INVALID_BOSS_ID`: NPC is not a boss.
 
-#####WOW_GetBossIDFromPlayerID
+##### WOW_GetBossIDFromPlayerID
 >* **Description:** See [WOW_GetBossIDFromNPCID](#wow_getbossidfromnpcid).
 >* **Parameters:** See [WOW_GetBossIDFromNPCID](#wow_getbossidfromnpcid).
 >* **Return values:** See [WOW_GetBossIDFromNPCID](#wow_getbossidfromnpcid).
 
-#####WOW_DamageBoss
+##### WOW_DamageBoss
 >* **Description:** Damage a boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to damage.
@@ -427,7 +427,7 @@
 >  * `0`: The boss didn't die, or the boss is not valid, or the damagerid is not connected, or the boss is already dead, or the players's interior doesn't equal the boss's interior.
 * **Notes:** Internally, there will be checked if the boss's interior is equal to the players's interior, because the NPC is visible and thus damagable in other interiors.
 
-#####WOW_HealBoss
+##### WOW_HealBoss
 >* **Description:** Heal a boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to heal.
@@ -437,7 +437,7 @@
 >  * `1`: The boss healed fully because of the healing.
 >  * `0`: The boss didn't heal fully, or the boss is not valid, or the healrid is not connected, or the boss is dead.
 
-#####WOW_IsEncounterStarted
+##### WOW_IsEncounterStarted
 >* **Description:** Checks if a boss encounter is [started](./Boss-callbacks#wow_onbossencounterstart).
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to check the encounter state of.
@@ -445,7 +445,7 @@
 >  * `true`: The boss's encounter has started.
 >  * `false`: The boss's encounter has not been started. Or an invalid bossid was given.
 
-#####WOW_StopEncounter
+##### WOW_StopEncounter
 >* **Description:** Stop an encounter of a boss.
 >* **Parameters:** 
 >  * `bossid`: The ID of the boss to stop the encounter of.
