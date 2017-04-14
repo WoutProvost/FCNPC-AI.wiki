@@ -1,4 +1,4 @@
-[Home](Home) ? [Defines](Defines) ? **Boss defines**
+[Home](Home) ▸ [Defines](Defines) ▸ **Boss defines**
 
 ##### FAI_MAX_BOSSES
 > * **Description:** The maximum amount of bosses your server will use.
