@@ -13,7 +13,7 @@
 ## Installation
 * Put the `FAI.inc` [file](../tree/master/include/FAI.inc) in the `pawno/include` folder.
 * Put `#include <FAI>` in the filterscript/gamemode you want to use the include in.
-* Any [redefinitions](./Defines) should be put [before](../tree/master/example/mmo.pwn#L20) `#include <FAI>`.
+* Any [redefinitions](./Defines) should be put [before](../tree/master/examples/mmo.pwn#L14) `#include <FAI>`.
 
 ## Notes
 I chose not to use many timers and work with only 1 timer that handles everything. This however has the disadvantage of slight inaccuracy.
