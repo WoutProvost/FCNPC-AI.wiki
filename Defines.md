@@ -1,6 +1,6 @@
 [Home](Home) ▸ **Defines**
 
-If a define should be changed from its default value, [redefine](https://wiki.sa-mp.com/wiki/Keywords:Directives#.23define) it before `#include <WOW>`.
+If a define should be changed from its default value, [redefine](https://wiki.sa-mp.com/wiki/Keywords:Directives#.23define) it before `#include <FAI>`.
 
 * [Critical defines](./Critical-defines)
 * [General defines](./General-defines)
