@@ -1,6 +1,6 @@
 [Home](Home) ▸ [Callbacks](Callbacks) ▸ **Casting callbacks**
 
-##### FAI_OnBossStartCasting
+##### <a name="fai_onbossstartcasting">FAI_OnBossStartCasting`(bossid, spellid, targetid)`</a>
 > * **Description:** This callback is called when a boss starts casting a spell.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss that is starting to cast.
@@ -10,7 +10,7 @@
 > * **Notes:**
 >   * This callback is only called when [FAI_StartBossCastingSpell](./Casting-functions#fai_startbosscastingspell) is successfully executed. It is not called when it was not successfully executed.
 
-##### FAI_OnBossStopCasting
+##### <a name="fai_onbossstopcasting">FAI_OnBossStopCasting`(bossid, spellid, targetid, bool:castComplete)`</a>
 > * **Description:** This callback is called when a boss stops casting a spell. If [FAI_OnBossEncounterStop](./Boss-callbacks#fai_onbossencounterstop) is called, this callback is called as well.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss that is stopping to cast.
