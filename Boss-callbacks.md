@@ -3,7 +3,7 @@
 * During an encounter, [FAI_OnBossEncounterStart](#fai_onbossencounterstart) will be called at the beginning of the encounter and [FAI_OnBossEncounterStop](#fai_onbossencounterstop) will be called at the end of the encounter.
 * During an encounter, [FAI_OnPlayerGetAggro](#fai_onplayergetaggro) and [FAI_OnPlayerLoseAggro](#fai_onplayerloseaggro) can be called multiple times for different players.
 
-##### FAI_OnBossEncounterStart
+##### <a name="fai_onbossencounterstart">FAI_OnBossEncounterStart`(bossid, bool:reasonShot, firstTarget)`</a>
 > * **Description:** This callback is called when a player gets aggro from an idle boss.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss for which the encounter started.
@@ -11,7 +11,7 @@
 >   * `firstTarget`: The ID of the player that took aggro from the idle boss.
 > * **Return values:** This callback does not handle returns.
 
-##### FAI_OnBossEncounterStop
+##### <a name="fai_onbossencounterstop">FAI_OnBossEncounterStop`(bossid, bool:reasonDeath, lastTarget)`</a>
 > * **Description:** This callback is called when no valid players are available for the boss after the encounter started.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss for which the encounter started.
@@ -19,14 +19,14 @@
 >   * `lastTarget`: The ID of the last player that had aggro from the boss.
 > * **Return values:** This callback does not handle returns.
 
-##### FAI_OnPlayerGetAggro
+##### <a name="fai_onplayergetaggro">FAI_OnPlayerGetAggro`(playerid, bossid)`</a>
 > * **Description:** This callback is called when a player gets aggro from a boss.
 > * **Parameters:**
 >   * `playerid`: The ID of the player that got aggro from the boss.
 >   * `bossid`: The ID of the boss that the player aggroed.
 > * **Return values:** This callback does not handle returns.
 
-##### FAI_OnPlayerLoseAggro
+##### <a name="fai_onplayerloseaggro">FAI_OnPlayerLoseAggro`(playerid, bossid)`</a>
 > * **Description:** This callback is called when a player loses aggro from a boss.
 > * **Parameters:**
 >   * `playerid`: The ID of the player that lost aggro from the boss.
