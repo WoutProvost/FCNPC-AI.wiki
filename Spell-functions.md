@@ -6,10 +6,8 @@
 > * **Description:** Creates a spell with customized settings.
 > * **Parameters:**
 >   * `name[]`: See [FAI_SetSpellName](#fai_setspellname).
->   * `type`: See [FAI_SetSpellType](#fai_setspelltype). Defaults to [FAI_SPELL_TYPE_CUSTOM](./Spell-types).
 >   * `castTime`: See [FAI_SetSpellCastTime](#fai_setspellcasttime) with `keepCastPercent` false. Defaults to 2000.
 >   * `Float:amount`: See [FAI_SetSpellAmount](#fai_setspellamount). Defaults to 0.0.
->   * `percentType`: See [FAI_SetSpellPercentType](#fai_setspellpercenttype). Defaults to [FAI_PERCENT_TYPE_CUSTOM](./Percent-types).
 >   * `castBarColorDark`: See [FAI_SetSpellCastBarColorDark](#fai_setspellcastbarcolordark). Defaults to [0x645005ff](http://www.colorpicker.com/645005).
 >   * `castBarColorLight`: See [FAI_SetSpellCastBarColorLight](#fai_setspellcastbarcolorlight). Defaults to [0xb4820aff](http://www.colorpicker.com/B4820A).
 >   * `bool:castBarInverted`: See [FAI_SetSpellCastBarInverted](#fai_setspellcastbarinverted) with `invertProgressMade` false. Defaults to false.
