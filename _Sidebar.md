@@ -11,6 +11,3 @@
 * [Callbacks](./Callbacks)
   * [Boss callbacks](./Boss-callbacks)
   * [Casting callbacks](./Casting-callbacks)
-* [Types](./Types)
-  * [Spell types](./Spell-types)
-  * [Percent types](./Percent-types)
