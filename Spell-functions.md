@@ -44,24 +44,6 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
 
-##### FAI_GetSpellType
-> * **Description:** Get a spell's [type](./Spell-types).
-> * **Parameters:**
->   * `spellid`: The ID of the spell to get the type of.
-> * **Return values:**
->   * `Valid spell type`: The function executed successfully.
->   * `FAI_SPELL_TYPE_INVALID`: The function failed to execute. An invalid spellid was given.
-
-##### FAI_SetSpellType
-> * **Description:** Set a spell's [type](./Spell-types).
-> * **Parameters:**
->   * `spellid`: The ID of the spell to set the type of.
->   * `type`: The type to set.
-> * **Return values:**
->   * `1`: The function executed successfully.
->   * `0`: The function failed to execute. An invalid spellid was given, or a type < 0 was given, or a type == [FAI_SPELL_TYPE_INVALID](./Critical-defines) was given.
-> * **Notes:** You can use any positive integer as a type to use your own custom types, as long as they are different from the [default types](./Spell-types). If you don't know what type to use, use FAI_SPELL_TYPE_CUSTOM.
-
 ##### FAI_GetSpellCastTime
 > * **Description:** Get a spell's castTime.
 > * **Parameters:**
@@ -102,24 +84,6 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
-
-##### FAI_GetSpellPercentType
-> * **Description:** Get a spell's [percentType](./Percent-types).
-> * **Parameters:**
->   * `spellid`: The ID of the spell to get the percentType of.
-> * **Return values:**
->   * `Valid percentType`: The function executed successfully.
->   * `FAI_PERCENT_TYPE_INVALID`: The function failed to execute. An invalid spellid was given.
-
-##### FAI_SetSpellPercentType
-> * **Description:** Set a spell's [percentType](./Percent-types).
-> * **Parameters:**
->   * `spellid`: The ID of the spell to set the percentType of.
->   * `type`: The percentType to set.
-> * **Return values:**
->   * `1`: The function executed successfully.
->   * `0`: The function failed to execute. An invalid spellid was given, or a percentType < 0 was given, or a percentType == [FAI_PERCENT_TYPE_INVALID](./Critical-defines) was given.
-> * **Notes:** You can use any positive integer as a type to use your own custom types, as long as they are different from the [default types](./Percent-types). If you don't know what type to use, use FAI_PERCENT_TYPE_CUSTOM.
 
 ##### FAI_GetSpellCastBarColorDark
 > * **Description:** Get a spell's castBarColorDark.
