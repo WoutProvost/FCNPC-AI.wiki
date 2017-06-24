@@ -3,7 +3,6 @@
 * [Defines](./Defines)
 * [Functions](./Functions)
 * [Callbacks](./Callbacks)
-* [Types](./Types)
 
 ## Requirements
 * The latest working version of [FCNPC](http://forum.sa-mp.com/showthread.php?t=428066).
