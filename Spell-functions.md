@@ -2,28 +2,24 @@
 
 * Cast progress is always a positive number and will always increase while casting (even if [FAI_SetSpellCastBarInverted](#fai_setspellcastbarinverted) or [FAI_SetSpellCastTimeInverted](#fai_setspellcasttimeinverted) are set to true). The representation on the TextDraw is just adapted.
 
-##### FAI_CreateSpellFull
-> * **Description:** Creates a spell with customized settings.
+##### FAI_CreateSpell
+> * **Description:** Creates a spell.
 > * **Parameters:**
 >   * `name[]`: See [FAI_SetSpellName](#fai_setspellname).
->   * `castTime`: See [FAI_SetSpellCastTime](#fai_setspellcasttime) with `keepCastPercent` false. Defaults to 2000.
->   * `Float:amount`: See [FAI_SetSpellAmount](#fai_setspellamount). Defaults to 0.0.
->   * `castBarColorDark`: See [FAI_SetSpellCastBarColorDark](#fai_setspellcastbarcolordark). Defaults to [0x645005ff](http://www.colorpicker.com/645005).
->   * `castBarColorLight`: See [FAI_SetSpellCastBarColorLight](#fai_setspellcastbarcolorlight). Defaults to [0xb4820aff](http://www.colorpicker.com/B4820A).
->   * `bool:castBarInverted`: See [FAI_SetSpellCastBarInverted](#fai_setspellcastbarinverted) with `invertProgressMade` false. Defaults to false.
->   * `bool:castTimeInverted`: See [FAI_SetSpellCastTimeInverted](#fai_setspellcasttimeinverted) with `invertProgressMade` false. Defaults to false.
->   * `bool:canMove`: See [FAI_SetSpellCanMove](#fai_setspellcanmove). Defaults to false.
->   * `bool:canAttack`: See [FAI_SetSpellCanAttack](#fai_setspellcanattack). Defaults to false.
->   * `info[]`: See [FAI_SetSpellInfo](#fai_setspellinfo). Defaults to [FAI_INVALID_STRING](./Critical-defines).
 > * **Return values:**
 >   * `Valid spellid`: The function executed successfully.
 >   * `FAI_INVALID_SPELL_ID`: The function failed to execute. [FAI_MAX_SPELLS](./Spell-defines#fai_max_spells) limit was reached before.
-
-##### FAI_CreateSpell
-> * **Description:** Creates a spell with all settings as their default values.
-> * **Parameters:**
->   * `name[]`: See [FAI_CreateSpellFull](#fai_createspellfull).
-> * **Return values:** See [FAI_CreateSpellFull](#fai_createspellfull).
+> * **Notes:**
+>   * The other settings have the following default values:
+>     * `castTime`: 2000.
+>     * `Float:amount`: 0.0.
+>     * `castBarColorDark`: [0x645005ff](http://www.colorpicker.com/645005).
+>     * `castBarColorLight`: [0xb4820aff](http://www.colorpicker.com/B4820A).
+>     * `bool:castBarInverted`: false.
+>     * `bool:castTimeInverted`: false.
+>     * `bool:canMove`: false.
+>     * `bool:canAttack`: false.
+>     * `info[]`: [FAI_INVALID_STRING](./Critical-defines).
 
 ##### FAI_GetSpellName
 > * **Description:** Get a spell's name.
