@@ -24,13 +24,13 @@
 >     * `iconMarker`: 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid. See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
 >     * `iconColor`: [0xff0000ff](http://www.colorpicker.com/FF0000). See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
 >     * `iconStyle`: [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle). See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
->     * `Float:maxHealth`: 100000.0. See [FAI_SetBossMaxHealth](#fai_setbossmaxhealth) with `keepHealthPercent` false.
->     * `Float:rangeDisplay`: 100.0. See [FAI_SetBossDisplayRange](#fai_setbossdisplayrange).
+>     * `Float:maxHealth`: 100.0. See [FAI_SetBossMaxHealth](#fai_setbossmaxhealth) with `keepHealthPercent` false.
+>     * `Float:rangeDisplay`: 0.0. See [FAI_SetBossDisplayRange](#fai_setbossdisplayrange).
 >     * `Float:rangeAggro`: 20.0. See [FAI_SetBossAggroRange](#fai_setbossaggrorange) with `checkForTarget` false.
 >     * `bool:displayIfDead`: true. See [FAI_SetBossDisplayIfDead](#fai_setbossdisplayifdead).
 >     * `Float:currentHealth`: -1.0. See [FAI_SetBossCurrentHealth](#fai_setbosscurrenthealth) with `keepHealthPercent` false.
 >     * `targetid`: INVALID_PLAYER_ID. See [FAI_SetBossTarget](#fai_setbosstarget) with `checkForAggroRange` false.
->     * `moveType`: [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
+>     * `moveType`: [MOVE_TYPE_AUTO](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >     * `Float:moveSpeed`: [MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >     * `bool:moveUseMapAndreas`: false. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >     * `Float:moveRadius`: 0.0. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
@@ -41,7 +41,7 @@
 >     * `Float:meleeAttackDistance`: 1.0. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >     * `meleeAttackDelay`: -1. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >     * `bool:meleeAttackUseFightStyle`: false. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
->     * `bool:allowNPCTargets`: false. See [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` false.
+>     * `bool:allowNPCTargets`: true. See [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` false.
 
 ##### FAI_GetBossFullName
 > * **Description:** Get a boss's fullName.
