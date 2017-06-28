@@ -10,42 +10,38 @@
 * If the player is in the [displayRange](#fai_getbossdisplayrange) of more than 1 boss, only the closest boss will show for that player.
 * If you don't want to show a boss's textdraws at all, set that boss's [displayRange](#fai_setbossdisplayrange) to 0.0.
 
-##### FAI_CreateBossFull
-> * **Description:** Creates a boss with customized settings.
+##### FAI_CreateBoss
+> * **Description:** Creates a boss.
 > * **Parameters:**
 >   * `name[]`: The playername the boss should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
->   * `fullName[]`: See [FAI_SetBossFullName](#fai_setbossfullname). Defaults to [FAI_INVALID_STRING](./Critical-defines).
->   * `iconid`: See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo). Defaults to [FAI_INVALID_ICON_ID](./Critical-defines).
->   * `iconMarker`: See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo). Defaults to 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
->   * `iconColor`: See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo). Defaults to [0xff0000ff](http://www.colorpicker.com/FF0000).
->   * `iconStyle`: See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo). Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
->   * `Float:maxHealth`: See [FAI_SetBossMaxHealth](#fai_setbossmaxhealth) with `keepHealthPercent` false. Defaults to 100000.0.
->   * `Float:rangeDisplay`: See [FAI_SetBossDisplayRange](#fai_setbossdisplayrange). Defaults to 100.0.
->   * `Float:rangeAggro`: See [FAI_SetBossAggroRange](#fai_setbossaggrorange) with `checkForTarget` false. Defaults to 20.0.
->   * `bool:displayIfDead`: See [FAI_SetBossDisplayIfDead](#fai_setbossdisplayifdead). Defaults to true.
->   * `Float:currentHealth`: See [FAI_SetBossCurrentHealth](#fai_setbosscurrenthealth) with `keepHealthPercent` false. Defaults to -1.0.
->   * `targetid`: See [FAI_SetBossTarget](#fai_setbosstarget) with `checkForAggroRange` false. Defaults to INVALID_PLAYER_ID.
->   * `moveType`: See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo). Defaults to [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
->   * `Float:moveSpeed`: See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo). Defaults to [MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
->   * `bool:moveUseMapAndreas`: See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo). Defaults to false.
->   * `Float:moveRadius`: See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo). Defaults to 0.0.
->   * `bool:moveSetAngle`: See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo). Defaults to true.
->   * `Float:rangedAttackDistance`: See [FAI_SetBossRangedAttackInfo](#fai_setbossrangedattackinfo). Defaults to 20.0.
->   * `rangedAttackDelay`: See [FAI_SetBossRangedAttackInfo](#fai_setbossrangedattackinfo). Defaults to -1.
->   * `bool:rangedAttackSetAngle`: See [FAI_SetBossRangedAttackInfo](#fai_setbossrangedattackinfo). Defaults to true.
->   * `Float:meleeAttackDistance`: See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo). Defaults to 1.0.
->   * `meleeAttackDelay`: See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo). Defaults to -1.
->   * `bool:meleeAttackUseFightStyle`: See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo). Defaults to false.
->   * `bool:allowNPCTargets`: See [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` false. Defaults to false.
 > * **Return values:**
 >   * `Valid bossid`: The function executed successfully.
 >   * `FAI_INVALID_BOSS_ID`: The function failed to execute. [FAI_MAX_BOSSES](./Boss-defines#fai_max_bosses) limit was reached before, or [FCNPC_Create](https://github.com/Open-GTO/FCNPC#natives) failed.
-
-##### FAI_CreateBoss
-> * **Description:** Creates a boss with all settings as their default values.
-> * **Parameters:**
->   * `name[]`: See [FAI_CreateBossFull](#fai_createbossfull).
-> * **Return values:** See [FAI_CreateBossFull](#fai_createbossfull).
+> * **Notes:**
+>   * The other settings have the following default values: 
+>     * `fullName[]`: [FAI_INVALID_STRING](./Critical-defines).
+>     * `iconid`: [FAI_INVALID_ICON_ID](./Critical-defines).
+>     * `iconMarker`: 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
+>     * `iconColor`: [0xff0000ff](http://www.colorpicker.com/FF0000).
+>     * `iconStyle`: [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
+>     * `Float:maxHealth`: 100000.0.
+>     * `Float:rangeDisplay`: 100.0.
+>     * `Float:rangeAggro`: 20.0.
+>     * `bool:displayIfDead`: true.
+>     * `Float:currentHealth`: -1.0.
+>     * `targetid`: INVALID_PLAYER_ID.
+>     * `moveType`: [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
+>     * `Float:moveSpeed`: [MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
+>     * `bool:moveUseMapAndreas`: false.
+>     * `Float:moveRadius`: 0.0.
+>     * `bool:moveSetAngle`: true.
+>     * `Float:rangedAttackDistance`: 20.0.
+>     * `rangedAttackDelay`: -1.
+>     * `bool:rangedAttackSetAngle`: true.
+>     * `Float:meleeAttackDistance`: 1.0.
+>     * `meleeAttackDelay`: -1.
+>     * `bool:meleeAttackUseFightStyle`: false.
+>     * `bool:allowNPCTargets`: false.
 
 ##### FAI_GetBossFullName
 > * **Description:** Get a boss's fullName.
