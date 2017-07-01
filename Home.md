@@ -1,4 +1,4 @@
-Everything in the include is prefixed with `FAI_`.
+Everything in the include is prefixed with `FAI_`.<br/>
 Questions can be asked in the [forum thread](http://forum.sa-mp.com/showthread.php?p=3733074).
 * [Defines](./Defines)
 * [Functions](./Functions)
