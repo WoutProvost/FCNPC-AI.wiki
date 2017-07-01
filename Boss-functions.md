@@ -420,7 +420,7 @@
 > * **Return values:**
 >   * `1`: The boss died because of the damage.
 >   * `0`: The boss didn't die, or the boss is not valid, or the damagerid is not connected, or the boss is already dead, or the players's interior doesn't equal the boss's interior.
->   * **Notes:** Internally, there will be checked if the boss's interior is equal to the players's interior, because the NPC is visible and thus damagable in other interiors.
+> * **Notes:** Internally, there will be checked if the boss's interior is equal to the players's interior, because the NPC is visible and thus damagable in other interiors.
 
 ##### FAI_HealBoss
 > * **Description:** Heal a boss.
