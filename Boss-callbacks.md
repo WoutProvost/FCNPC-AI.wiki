@@ -1,8 +1,5 @@
 [Home](Home) ▸ [Callbacks](Callbacks) ▸ **Boss callbacks**
 
-* During an encounter, [FAI_OnBossEncounterStart](#fai_onbossencounterstart) will be called at the beginning of the encounter and [FAI_OnBossEncounterStop](#fai_onbossencounterstop) will be called at the end of the encounter.
-* During an encounter, [FAI_OnPlayerGetAggro](#fai_onplayergetaggro) and [FAI_OnPlayerLoseAggro](#fai_onplayerloseaggro) can be called multiple times for different players.
-
 ##### <a name="fai_onbossencounterstart">FAI_OnBossEncounterStart`(bossid, bool:reasonShot, firstTarget)`</a>
 > * **Description:** This callback is called when a player gets aggro from an idle boss.
 > * **Parameters:**
