@@ -1,17 +1,21 @@
 Everything in the include is prefixed with `FAI_`.
+Questions can be asked in the [forum thread](http://forum.sa-mp.com/showthread.php?p=3733074).
 * [Defines](./Defines)
 * [Functions](./Functions)
 * [Callbacks](./Callbacks)
 
 ## Requirements
-* The latest working version of [FCNPC](http://forum.sa-mp.com/showthread.php?t=428066).
 * A [samp version](https://www.sa-mp.com/download.php) which is compatible with the latest FCNPC version.
-* If [FAI_USE_MAP_ANDREAS](./General-defines#fai_use_map_andreas) is defined true, [MapAndreas v1.2.1](http://forum.sa-mp.com/showthread.php?t=275492).
+* The latest working version of [FCNPC](http://forum.sa-mp.com/showthread.php?t=428066).
+* Optionally, [MapAndreas v1.2.1](http://forum.sa-mp.com/showthread.php?t=275492) if [FAI_USE_MAP_ANDREAS](./General-defines#fai_use_map_andreas) is defined true.
+
+## Download
+The latest version can be found on the [releases page](/ziggi/FCNPC/releases).
 
 ## Installation
-* Put the `FAI.inc` [file](../tree/master/include/FAI.inc) in the `pawno/include` folder.
+* Put the `FAI.inc` file in the `pawno/include` folder.
 * Put `#include <FAI>` in the filterscript/gamemode you want to use the include in.
-* Any [redefinitions](./Defines) should be put [before](../tree/master/examples/mmo.pwn#L14) `#include <FAI>`.
+* Any [redefinitions](./Defines) should be put before `#include <FAI>`.
 
 ## Notes
 I chose not to use many timers and work with only 1 timer that handles everything. This however has the disadvantage of slight inaccuracy.
