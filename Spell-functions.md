@@ -9,17 +9,16 @@
 > * **Return values:**
 >   * `Valid spellid`: The function executed successfully.
 >   * `FAI_INVALID_SPELL_ID`: The function failed to execute. [FAI_MAX_SPELLS](./Spell-defines#fai_max_spells) limit was reached before.
-> * **Notes:**
->   * The other settings have the following default values:
->     * `castTime`: 2000. See [FAI_SetSpellCastTime](#fai_setspellcasttime) with `keepCastPercent` false.
->     * `Float:amount`: 0.0. See [FAI_SetSpellAmount](#fai_setspellamount).
->     * `castBarColorDark`: [0x645005ff](http://www.colorpicker.com/645005). See [FAI_SetSpellCastBarColorDark](#fai_setspellcastbarcolordark).
->     * `castBarColorLight`: [0xb4820aff](http://www.colorpicker.com/B4820A). See [FAI_SetSpellCastBarColorLight](#fai_setspellcastbarcolorlight).
->     * `bool:castBarInverted`: false. See [FAI_SetSpellCastBarInverted](#fai_setspellcastbarinverted) with `invertProgressMade` false.
->     * `bool:castTimeInverted`: false. See [FAI_SetSpellCastTimeInverted](#fai_setspellcasttimeinverted) with `invertProgressMade` false.
->     * `bool:canMove`: false. See [FAI_SetSpellCanMove](#fai_setspellcanmove).
->     * `bool:canAttack`: false. See [FAI_SetSpellCanAttack](#fai_setspellcanattack).
->     * `info[]`: [FAI_INVALID_STRING](./Critical-defines). See [FAI_SetSpellInfo](#fai_setspellinfo).
+> * **Notes:** The other settings have the following default values:
+>   * `castTime`: 2000. See [FAI_SetSpellCastTime](#fai_setspellcasttime) with `keepCastPercent` false.
+>   * `Float:amount`: 0.0. See [FAI_SetSpellAmount](#fai_setspellamount).
+>   * `castBarColorDark`: [0x645005ff](http://www.colorpicker.com/645005). See [FAI_SetSpellCastBarColorDark](#fai_setspellcastbarcolordark).
+>   * `castBarColorLight`: [0xb4820aff](http://www.colorpicker.com/B4820A). See [FAI_SetSpellCastBarColorLight](#fai_setspellcastbarcolorlight).
+>   * `bool:castBarInverted`: false. See [FAI_SetSpellCastBarInverted](#fai_setspellcastbarinverted) with `invertProgressMade` false.
+>   * `bool:castTimeInverted`: false. See [FAI_SetSpellCastTimeInverted](#fai_setspellcasttimeinverted) with `invertProgressMade` false.
+>   * `bool:canMove`: false. See [FAI_SetSpellCanMove](#fai_setspellcanmove).
+>   * `bool:canAttack`: false. See [FAI_SetSpellCanAttack](#fai_setspellcanattack).
+>   * `info[]`: [FAI_INVALID_STRING](./Critical-defines). See [FAI_SetSpellInfo](#fai_setspellinfo).
 
 ##### FAI_GetSpellName
 > * **Description:** Get a spell's name.
