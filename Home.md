@@ -10,7 +10,7 @@ Questions can be asked in the [forum thread](http://forum.sa-mp.com/showthread.p
 * Optionally, [MapAndreas v1.2.1](http://forum.sa-mp.com/showthread.php?t=275492) if [FAI_USE_MAP_ANDREAS](./General-defines#fai_use_map_andreas) is defined true.
 
 ## Download
-The latest version can be found on the [releases page](/ziggi/FCNPC/releases).
+The latest version can be found on the [releases page](../../releases).
 
 ## Installation
 * Put the `FAI.inc` file in the `pawno/include` folder.
