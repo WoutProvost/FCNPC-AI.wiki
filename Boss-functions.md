@@ -122,7 +122,7 @@
 > * **Description:** Set the range at which the boss's TextDraws should appear for a player.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the displayRange of.
->   * `Float:range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0 the boss's TextDraws will never show.
+>   * `Float:range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0, the boss's TextDraws will never show.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
@@ -140,7 +140,7 @@
 > * **Description:** Set the range at which a player [aggros](./Boss-callbacks#fai_onplayergetaggro) the boss.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the aggroRange of.
->   * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0 no player will [take](./Boss-callbacks#fai_onplayergetaggro) aggro from the boss by approaching him.
+>   * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0, no player will [take](./Boss-callbacks#fai_onplayergetaggro) aggro from the boss by approaching him.
 >   * `bool:checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
 >      * `true`:
 >        1. `Target in range`: The target (if there is one) will keep aggro.
@@ -259,7 +259,7 @@
 > * **Description:** Set a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the rangedAttackInfo of.
->   * `Float:distance`: The rangedAttackDistance to set. Defaults to 20.0.
+>   * `Float:distance`: The rangedAttackDistance to set. Defaults to 20.0. If the value is -1, the boss will never move while ranged attacking.
 >   * `delay`: The rangedAttackDelay to set. Defaults to -1.
 >   * `bool:setAngle`: The rangedAttackSetAngle to set. Defaults to true.
 > * **Return values:**
@@ -281,7 +281,7 @@
 > * **Description:** Set a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the meleeAttackInfo of.
->   * `Float:distance`: The meleeAttackDistance to set. Defaults to 1.0.
+>   * `Float:distance`: The meleeAttackDistance to set. Defaults to 1.0. If the value is -1, the boss will never move while melee attacking.
 >   * `delay`: The meleeAttackDelay to set. Defaults to -1.
 >   * `bool:useFightStyle `: The useFightStyle to set. Defaults to false.
 > * **Return values:**
