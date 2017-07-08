@@ -183,7 +183,7 @@
 > * **Description:** Set a boss's currentHealth which is displayed in TextDraw 2 and represented by the TextDraw 0 health bar.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the currentHealth of.
->   * `Float:health`: The currentHealth to set. If a value == 0.0 was given, the boss will die immediately. If a value < 0.0 was given, it will be reset to the boss's [maxHealth](#fai_setbossmaxhealth).
+>   * `Float:health`: The currentHealth to set. If a value < 0.0 was given, it will be reset to the boss's [maxHealth](#fai_setbossmaxhealth). If the value is 0.0, the boss will die immediately. 
 >   * `bool:keepHealthPercent `: Should maxHealth be adapted? Defaults to false.
 >      * `true`: This will update the boss's max health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; currentHealth is set to 400, maxHealth will change to 1000, percent is still 0.4.
 >      * `false`:
