@@ -99,7 +99,6 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the maxHealth of.
 >   * `Float:health`: The maxHealth to set. If a value <= 0.0 was given, it will be reset to 0.0 and the boss will die immediately.
->     * `Note`: When using very large values like > = 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 >   * `bool:keepHealthPercent `: Should [currentHealth](#fai_setbosscurrenthealth) be adapted? Defaults to false.
 >      * `true`: This will update the boss's currentHealth as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
 >      * `false`:
@@ -108,6 +107,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
+> * **Notes:** When using very large values like > = 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 
 ##### FAI_GetBossDisplayRange
 > * **Description:** Get a boss's displayRange.
@@ -141,7 +141,6 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the aggroRange of.
 >   * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0 no player will [take](./Boss-callbacks#fai_onplayergetaggro) aggro from the boss by approaching him.
->     * `Note`: If aggroRange is 0.0, a target can still be set with [FAI_SetBossTarget](#fai_setbosstarget) or when the boss takes damage from a player. But the encounter will [stop](Boss-callbacks#fai_onbossencounterstart) when his current target becomes invalid.
 >   * `bool:checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
 >      * `true`:
 >        1. `Target in range`: The target (if there is one) will keep aggro.
@@ -150,6 +149,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
+> * **Notes:** If aggroRange is 0.0, a target can still be set with [FAI_SetBossTarget](#fai_setbosstarget) or when the boss takes damage from a player. But the encounter will [stop](Boss-callbacks#fai_onbossencounterstart) when his current target becomes invalid.
 
 ##### FAI_GetBossDisplayIfDead
 > * **Description:** Get a boss's displayIfDead.
@@ -184,7 +184,6 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the currentHealth of.
 >   * `Float:health`: The currentHealth to set. If a value == 0.0 was given, the boss will die immediately. If a value < 0.0 was given, it will be reset to the boss's [maxHealth](#fai_setbossmaxhealth).
->     * `Note`: When using very large values like > = 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 >   * `bool:keepHealthPercent `: Should maxHealth be adapted? Defaults to false.
 >      * `true`: This will update the boss's max health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; currentHealth is set to 400, maxHealth will change to 1000, percent is still 0.4.
 >      * `false`:
@@ -193,6 +192,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
+> * **Notes:** When using very large values like > = 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 
 ##### FAI_GetBossTarget
 > * **Description:** Get a boss's target.
