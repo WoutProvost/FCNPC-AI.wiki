@@ -34,10 +34,10 @@
 >   * `bool:moveUseMapAndreas`: false. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >   * `Float:moveRadius`: 0.0. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >   * `bool:moveSetAngle`: true. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
->   * `Float:rangedAttackDistance`: 20.0. See [FAI_SetBossRangedAttackInfo](#fai_setbossrangedattackinfo).
+>   * `Float:rangedAttackRange`: 20.0. See [FAI_SetBossRangedAttackInfo](#fai_setbossrangedattackinfo).
 >   * `rangedAttackDelay`: -1. See [FAI_SetBossRangedAttackInfo](#fai_setbossrangedattackinfo).
 >   * `bool:rangedAttackSetAngle`: true. See [FAI_SetBossRangedAttackInfo](#fai_setbossrangedattackinfo).
->   * `Float:meleeAttackDistance`: 1.0. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
+>   * `Float:meleeAttackRange`: 1.0. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >   * `meleeAttackDelay`: -1. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >   * `bool:meleeAttackUseFightStyle`: false. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >   * `bool:allowNPCTargets`: true. See [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` false.
@@ -245,10 +245,10 @@
 > * **Notes:** If `useMapAndreas` is true, [FAI_USE_MAP_ANDREAS](./General-defines#fai_use_map_andreas) must not be false to take effect.
 
 ##### FAI_GetBossRangedAttackInfo
-> * **Description:** Get a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle.
+> * **Description:** Get a boss's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to get the rangedAttackInfo of.
->   * `&Float:distance`: The variable into which to store the rangedAttackDistance, passed by reference.
+>   * `&Float:range`: The variable into which to store the rangedAttackRange, passed by reference.
 >   * `&delay`: The variable into which to store the rangedAttackDelay, passed by reference.
 >   * `&bool:setAngle`: The variable into which to store the rangedAttackSetAngle, passed by reference.
 > * **Return values:**
@@ -256,10 +256,10 @@
 >   * `0`: The function failed to execute. An invalid bossid was given.
 
 ##### FAI_SetBossRangedAttackInfo
-> * **Description:** Set a boss's rangedAttackDistance, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
+> * **Description:** Set a boss's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the rangedAttackInfo of.
->   * `Float:distance`: The rangedAttackDistance to set. Defaults to 20.0. If the value is -1, the boss will never move while ranged attacking and will thus ranged attack from any distance.
+>   * `Float:range`: The rangedAttackRange to set. Defaults to 20.0. If the value is -1, the boss will never move while ranged attacking and will thus ranged attack from any distance.
 >   * `delay`: The rangedAttackDelay to set. Defaults to -1.
 >   * `bool:setAngle`: The rangedAttackSetAngle to set. Defaults to true.
 > * **Return values:**
@@ -267,10 +267,10 @@
 >   * `0`: The function failed to execute. An invalid bossid was given.
 
 ##### FAI_GetBossMeleeAttackInfo
-> * **Description:** Get a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle.
+> * **Description:** Get a boss's meleeAttackRange, meleeAttackDelay and useFightStyle.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to get the meleeAttackInfo of.
->   * `&Float:distance`: The variable into which to store the meleeAttackDistance, passed by reference.
+>   * `&Float:range`: The variable into which to store the meleeAttackRange, passed by reference.
 >   * `&delay`: The variable into which to store the meleeAttackDelay, passed by reference.
 >   * `&bool:useFightStyle`: The variable into which to store the useFightStyle, passed by reference.
 > * **Return values:**
@@ -278,10 +278,10 @@
 >   * `0`: The function failed to execute. An invalid bossid was given.
 
 ##### FAI_SetBossMeleeAttackInfo
-> * **Description:** Set a boss's meleeAttackDistance, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
+> * **Description:** Set a boss's meleeAttackRange, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the meleeAttackInfo of.
->   * `Float:distance`: The meleeAttackDistance to set. Defaults to 1.0. If the value is -1, the boss will never move while melee attacking and will thus melee attack from any distance.
+>   * `Float:range`: The meleeAttackRange to set. Defaults to 1.0. If the value is -1, the boss will never move while melee attacking and will thus melee attack from any distance.
 >   * `delay`: The meleeAttackDelay to set. Defaults to -1.
 >   * `bool:useFightStyle `: The useFightStyle to set. Defaults to false.
 > * **Return values:**
