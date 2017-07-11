@@ -1,7 +1,5 @@
 [Home](Home) ▸ [Functions](Functions) ▸ **Spell functions**
 
-* Cast progress is always a positive number and will always increase while casting (even if [FAI_SetSpellCastBarInverted](#fai_setspellcastbarinverted) or [FAI_SetSpellCastTimeInverted](#fai_setspellcasttimeinverted) are set to true). The representation on the TextDraw is just adapted.
-
 ##### FAI_CreateSpell
 > * **Description:** Creates a spell.
 > * **Parameters:**
