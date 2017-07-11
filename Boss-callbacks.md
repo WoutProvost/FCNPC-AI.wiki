@@ -32,4 +32,7 @@
 >   * `playerid`: The ID of the player that lost aggro from the boss.
 >   * `bossid`: The ID of the boss that the player lost aggro from.
 > * **Return values:** This callback does not handle returns.
-> * **Notes:** Can be called multiple times for different players during the whole encounter.
+> * **Notes:**
+>   * Can be called multiple times for different players during the whole encounter.
+>   *  A player will lose aggro from a boss if that player becomes [invalid](./Boss-functions#fai_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
+>   * A player will lose aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [FAI_SetBossAggroRange](./Boss-functions#fai_setbossaggrorange) with `checkForTarget` true is used, or if the target is an NPC when [FAI_SetBossAllowNPCTargets](./Boss-functions#fai_setbossallownpctargets) with `checkForTarget` true is used, or if [FAI_SetBossBehaviour](./Boss-functions#fai_setbossbehaviour) with `checkForTarget` true is used.
