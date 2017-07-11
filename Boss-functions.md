@@ -41,6 +41,7 @@
 >   * `meleeAttackDelay`: -1. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >   * `bool:meleeAttackUseFightStyle`: false. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >   * `bool:allowNPCTargets`: true. See [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` false.
+>   * `behaviour`: [FAI_BOSS_BEHAVIOUR_NEUTRAL](./Behaviours#fai_boss_behaviour_neutral). See [FAI_SetBossBehaviour](#fai_setbossbehaviour) with `checkForTarget` false.
 
 ##### FAI_GetBossFullName
 > * **Description:** Get a boss's fullName.
@@ -316,6 +317,28 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
+
+##### FAI_GetBossBehaviour
+> * **Description:** Get a boss's behaviour.
+> * **Parameters:**
+>   * `bossid`: The ID of the boss to get the behaviour of.
+> * **Return values:**
+>   * `Valid behaviour`: The function executed successfully.
+>   * `-1`: The function failed to execute. An invalid bossid was given.
+
+##### FAI_SetBossBehaviour
+> * **Description:** Set wether the boss will attack on sight, on damage or not at all.
+> * **Parameters:**
+>   * `bossid`: The ID of the boss to set the behaviour of.
+>   * `behaviour`: The [behaviour](./Behaviours) to set.
+>   * `bool:checkForTarget`: Should there be checked if the boss's target is conform with the behaviour? Defaults to false.
+>      * `true`:
+>        1. `Behaviour is not FRIENDLY`: The target (if there is one) will keep aggro.
+>        2. `Behaviour is FRIENDLY`: The target (if there is one) will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro.
+>      * `false`: The target (if there is one) will keep aggro.
+> * **Return values:**
+>   * `1`: The function executed successfully.
+>   * `0`: The function failed to execute. An invalid bossid was given, or an invalid behaviour was given.
 
 ##### FAI_DestroyBoss
 > * **Description:** Destroys a boss that was created using one of the [FAI_CreateBoss](#fai_createbossfull) functions.
