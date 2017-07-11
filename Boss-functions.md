@@ -149,7 +149,9 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
-> * **Notes:** If aggroRange is 0.0, a target can still be set with [FAI_SetBossTarget](#fai_setbosstarget) or when the boss takes damage from a player. But the encounter will [stop](Boss-callbacks#fai_onbossencounterstart) when his current target becomes invalid.
+> * **Notes:**
+>   * If aggroRange is 0.0, a target can still be set with [FAI_SetBossTarget](#fai_setbosstarget) or when the boss takes damage from a player. But the encounter will [stop](Boss-callbacks#fai_onbossencounterstart) when his current target becomes invalid.
+>   * The aggroRange is different from the [ranged](#fai_setbossrangedattackinfo) and [melee](#fai_setbossmeleeattackinfo) attack ranges.
 
 ##### FAI_GetBossDisplayIfDead
 > * **Description:** Get a boss's displayIfDead.
