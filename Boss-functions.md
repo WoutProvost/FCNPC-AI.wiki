@@ -2,9 +2,6 @@
 
 * A player will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro from a boss if that player becomes [invalid](#fai_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
 * A player will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [FAI_SetBossAggroRange](#fai_setbossaggrorange) with `checkForTarget` true is used, or if the target is an NPC when [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` true is used, or if [FAI_SetBossBehaviour](#fai_setbossbehaviour) with `checkForTarget` true is used.
-* The boss's textdraws will show for a player if the boss is [valid](#fai_isbossvalidforplayer) for that player.
-* If the player is in the [displayRange](#fai_getbossdisplayrange) of more than 1 boss, only the closest boss will show for that player.
-* If you don't want to show a boss's textdraws at all, set that boss's [displayRange](#fai_setbossdisplayrange) to 0.0.
 
 ##### FAI_CreateBoss
 > * **Description:** Creates a boss.
@@ -123,6 +120,10 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
+> * **Notes:**
+>   * The boss's textdraws will show for a player if the boss is [valid](#fai_isbossvalidforplayer) for that player.
+>   * If the player is in the displayRange of more than 1 boss, only the closest boss will show for that player.
+>   * If you don't want to show a boss's textdraws at all, set that boss's displayRange to 0.0.
 
 ##### FAI_GetBossAggroRange
 > * **Description:** Get a boss's aggroRange.
