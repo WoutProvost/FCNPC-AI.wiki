@@ -120,6 +120,7 @@
 > * **Notes:**
 >   * The boss's textdraws will show for a player if the boss is [valid](#fai_isbossvalidforplayer) for that player.
 >   * If the player is in the displayRange of more than 1 boss, only the closest boss will show for that player.
+>   * All boss/spell textdraws are hidden for a player if that player dies.
 >   * If you don't want to show a boss's textdraws at all, set that boss's displayRange to 0.0.
 
 ##### FAI_GetBossAggroRange
