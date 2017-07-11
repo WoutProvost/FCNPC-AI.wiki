@@ -145,7 +145,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
 > * **Notes:**
->   * Setting the aggro has no effect if the boss's [behaviour](#fai_setbossbehaviour) is FRIENDLY.
+>   * Setting the aggro has no effect if the boss's [behaviour](#fai_setbossbehaviour) is FRIENDLY, so if you don't want a boss to aggro anyone at all, set that boss's behaviour to FRIENDLY.
 >   * The aggroRange is different from the [ranged](#fai_setbossrangedattackinfo) and [melee](#fai_setbossmeleeattackinfo) attack ranges.
 
 ##### FAI_GetBossDisplayIfDead
