@@ -267,6 +267,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
+> * **Notes:** The rangedAttackRange is different from the [aggro](#fai_setbossaggrorange) range.
 
 ##### FAI_GetBossMeleeAttackInfo
 > * **Description:** Get a boss's meleeAttackRange, meleeAttackDelay and useFightStyle.
@@ -289,7 +290,9 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
-> * **Notes:** If the boss should attack with the equipped melee weapon instead of with his fists, set `useFightStyle` to false. If the boss should attack with his fists, regardless if he has a melee weapon equipped, set `useFightStyle` to true.
+> * **Notes:**
+>   * If the boss should attack with the equipped melee weapon instead of with his fists, set `useFightStyle` to false. If the boss should attack with his fists, regardless if he has a melee weapon equipped, set `useFightStyle` to true.
+>   * The meleeAttackRange is different from the [aggro](#fai_setbossaggrorange) range.
 
 ##### FAI_GetBossAllowNPCTargets
 > * **Description:** Get a boss's allowNPCTargets.
