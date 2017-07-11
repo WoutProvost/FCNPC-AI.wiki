@@ -1,7 +1,5 @@
 [Home](Home) ▸ [Functions](Functions) ▸ **Casting functions**
 
-* The castbar is shown a bit longer after the cast has finished. This can be changed by defining [FAI_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#fai_cast_bar_show_extra_time) as 0.
-* Instant spells don't show the cast bar for an additional time, regardless of the value of [FAI_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#fai_cast_bar_show_extra_time).
 * Instant spells don't increase the cast progress, because [FAI_OnBossStopCasting](./Casting-callbacks#fai_onbossstopcasting) will be called immediately after [FAI_OnBossStartCasting](./Casting-callbacks#fai_onbossstartcasting).
 * If the cast bar is still shown for the [additional time](./General-defines#fai_cast_bar_show_extra_time), the boss isn't casting anymore!
 
@@ -96,6 +94,9 @@ dead, or the boss is not casting.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given, or the boss is dead, or the cast bar was not being shown for the additional time (this includes when the boss is still casting).
+> * **Note:**
+>   * The castbar is shown a bit longer after the cast has finished. This can be changed by defining [FAI_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#fai_cast_bar_show_extra_time) as 0.
+>   * Instant spells don't show the cast bar for an additional time, regardless of the value of FAI_CAST_BAR_SHOW_EXTRA_TIME.
 
 ##### FAI_StopAllBossesCasting
 > * **Description:** Stops all bosses from casting, regardless of the spell that they are casting.
