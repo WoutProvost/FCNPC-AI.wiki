@@ -4,6 +4,7 @@
   * [General defines](./General-defines)
   * [Boss defines](./Boss-defines)
   * [Spell defines](./Spell-defines)
+  * [Behaviours](./Behaviours)
 * [Functions](./Functions)
   * [Boss functions](./Boss-functions)
   * [Spell functions](./Spell-functions)
