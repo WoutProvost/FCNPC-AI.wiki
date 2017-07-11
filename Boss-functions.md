@@ -1,8 +1,5 @@
 [Home](Home) ▸ [Functions](Functions) ▸ **Boss functions**
 
-* A player will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro from a boss if that player becomes [invalid](#fai_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
-* A player will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [FAI_SetBossAggroRange](#fai_setbossaggrorange) with `checkForTarget` true is used, or if the target is an NPC when [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` true is used, or if [FAI_SetBossBehaviour](#fai_setbossbehaviour) with `checkForTarget` true is used.
-
 ##### FAI_CreateBoss
 > * **Description:** Creates a boss.
 > * **Parameters:**
