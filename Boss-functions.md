@@ -1,8 +1,5 @@
 [Home](Home) ▸ [Functions](Functions) ▸ **Boss functions**
 
-* A player will [aggro](./Boss-callbacks#fai_onplayergetaggro) an idle boss, if the player damages him from afar, either by using [FAI_DamageBoss](#fai_damageboss) or by [physically afflicting damage](https://github.com/Open-GTO/FCNPC#callbacks) to the boss.
-* A player will [aggro](./Boss-callbacks#fai_onplayergetaggro) an idle boss, if he comes within the boss's [aggroRange](#fai_getbossaggrorange).
-* If you don't want a player to [aggro](./Boss-callbacks#fai_onplayergetaggro) a boss if they come too close to that boss, set that boss's [aggroRange](#fai_setbossaggrorange) to 0.0.
 * A player will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro from a boss if that player becomes [invalid](#fai_isbossvalidforplayer) for the boss, or if the boss [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
 * A player will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro if the boss: dies, is respawned, is destroyed, out of aggro range when [FAI_SetBossAggroRange](#fai_setbossaggrorange) with `checkForTarget` true is used, or if the target is an NPC when [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` true is used.
 * If the boss's target becomes [invalid](#fai_isbossvalidforplayer), he will try to find a new valid target within his [aggroRange](#fai_getbossaggrorange). If there are multiple players in his aggro range, the closest player will be chosen. If he doesn't find a player, the encounter [stops](./Boss-callbacks#fai_onbossencounterstop).
