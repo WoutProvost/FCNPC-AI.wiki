@@ -354,7 +354,7 @@
 >   * `bossid`: The ID of the boss to check.
 > * **Return values: (bool)**
 >   * `true`: The player is in the displayRange.
->   * `false`: The player is not in the displayRange, or the player is not connected or the boss is not valid.
+>   * `false`: The player is not in the displayRange, or the player is not connected or the boss is not valid or the player is not valid for the boss.
 
 ##### FAI_IsPlayerInAggroRange
 > * **Description:** Checks if a player is in the [aggroRange](#fai_getbossaggrorange) of a boss.
@@ -363,7 +363,7 @@
 >   * `bossid`: The ID of the boss to check.
 > * **Return values: (bool)**
 >   * `true`: The player is in the aggroRange .
->   * `false`: The player is not in the aggroRange , or the player is not connected or the boss is not valid.
+>   * `false`: The player is not in the aggroRange , or the player is not connected or the boss is not valid or the player is not valid for the boss.
 
 ##### FAI_BossHasMeleeWeapons
 > * **Description:** Checks if a boss currently has a [melee weapon](https://wiki.sa-mp.com/wiki/Weapons) equipped.
@@ -435,7 +435,7 @@
 >   * `Float:amount`: The amount of healing to be afflicted.
 > * **Return values:**
 >   * `1`: The boss healed fully because of the healing.
->   * `0`: The boss didn't heal fully, or the boss is not valid, or the healrid is not connected, or the boss is dead.
+>   * `0`: The boss didn't heal fully, or the boss is not valid, or the healerid is not connected, or the boss is dead.
 
 ##### FAI_IsEncounterStarted
 > * **Description:** Checks if a boss encounter is [started](./Boss-callbacks#fai_onbossencounterstart).
