@@ -107,7 +107,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
-> * **Notes:** When using very large values like > = 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
+> * **Notes:** When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 
 ##### FAI_GetBossDisplayRange
 > * **Description:** Get a boss's displayRange.
@@ -192,7 +192,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
-> * **Notes:** When using very large values like > = 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
+> * **Notes:** When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 
 ##### FAI_GetBossTarget
 > * **Description:** Get a boss's target.
