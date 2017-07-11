@@ -1,7 +1,5 @@
 [Home](Home) ▸ [Functions](Functions) ▸ **Casting functions**
 
-* If the cast bar is still shown for the [additional time](./General-defines#fai_cast_bar_show_extra_time), the boss isn't casting anymore!
-
 ##### FAI_StartBossCastingSpell
 > * **Description:** Start a boss casting a spell.
 > * **Parameters:**
@@ -138,7 +136,9 @@ dead, or the boss is not casting.
 > * **Return values: (bool)**
 >   * `true`: The boss is casting.
 >   * `false`: An invalid bossid was given, or an invalid spellid was given, or the boss is not casting.
-> * **Note:** When the boss has finished casting, but the cast bar is still shown for the [additional time](./General-defines#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsBossCastBarExtra](#fai_isbosscastbarextra) instead.
+> * **Note:**
+>   * When the boss has finished casting, but the cast bar is still shown for the [additional time](./General-defines#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsBossCastBarExtra](#fai_isbosscastbarextra) instead.
+>   * If the cast bar is still shown for the [additional time](./General-defines#fai_cast_bar_show_extra_time), the boss isn't casting anymore!
 
 ##### FAI_IsBossCastingSpell
 > * **Description:** Checks if a boss is casting a particular spell.
