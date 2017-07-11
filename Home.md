@@ -18,6 +18,8 @@ The latest version can be found on the [releases page](../releases).
 * Any [redefinitions](./Defines) should be put before `#include <FAI>`.
 
 ## Notes
+All setters update the functionality without the need of recreating the boss/spell or waiting for the [update timer](./General-defines#fai_update_time) to tick. The change gets executed immediately and any functionality that uses the feature gets updated automatically.
+
 I chose not to use many timers and work with only 1 timer that handles everything. This however has the disadvantage of slight inaccuracy.
 * **Method 1:**
   * We use only 1 global timer.
