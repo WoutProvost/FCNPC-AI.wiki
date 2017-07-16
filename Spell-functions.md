@@ -50,7 +50,7 @@
 > * **Description:** Set a spell's castTime which is displayed in a TextDraw 7.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the castTime of.
->   * `castTime`: The castTime to set. If a value < 0 was given, it will be reset to 0 and the spell will be instant and [FAI_OnBossStopCasting](./Casting-callbacks#fai_onbossstopcasting) gets called immediately with `castComplete` true.
+>   * `castTime`: The castTime to set. If a value < 0 was given, it will be reset to 0. If the value is 0, the spell will be instant and [FAI_OnBossStopCasting](./Casting-callbacks#fai_onbossstopcasting) gets called immediately with `castComplete` true.
 >   * `bool:keepCastPercent `: Should any boss that is casting this spell his [castProgress](./Casting-functions#fai_getbosscastingprogress) be adapted? Defaults to false.
 >      * `true`: This will update any boss that is casting this spell his castProgress as well so that the boss keeps the same cast percentage. For example: castTime 500, castProgress 200, percent is 0.4 &#10132; castTime set to 1000, castProgress will change to 400, percent is still 0.4.
 >      * `false`:
