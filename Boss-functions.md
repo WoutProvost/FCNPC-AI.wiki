@@ -89,7 +89,7 @@
 > * **Description:** Set a boss's maxHealth.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the maxHealth of.
->   * `Float:health`: The maxHealth to set. If a value <= 0.0 was given, it will be reset to 0.0 and the boss will die immediately.
+>   * `Float:health`: The maxHealth to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0, the boss will die immediately.
 >   * `bool:keepHealthPercent `: Should [currentHealth](#fai_setbosscurrenthealth) be adapted? Defaults to false.
 >      * `true`: This will update the boss's currentHealth as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
 >      * `false`:
