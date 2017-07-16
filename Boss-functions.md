@@ -11,7 +11,7 @@
 >   * `fullName[]`: [FAI_INVALID_STRING](./Critical-defines). See [FAI_SetBossFullName](#fai_setbossfullname).
 >   * `iconid`: [FAI_INVALID_ICON_ID](./Critical-defines). See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
 >   * `iconMarker`: 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid. See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
->   * `iconColor`: [0xff0000ff](http://www.colorpicker.com/FF0000). See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
+>   * `iconColor`: [0xff0000ff](https://www.webpagefx.com/web-design/color-picker/FF0000). See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
 >   * `iconStyle`: [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle). See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
 >   * `Float:maxHealth`: 100.0. See [FAI_SetBossMaxHealth](#fai_setbossmaxhealth) with `keepHealthPercent` false.
 >   * `Float:rangeDisplay`: 0.0. See [FAI_SetBossDisplayRange](#fai_setbossdisplayrange).
@@ -70,7 +70,7 @@
 >   * `bossid`: The ID of the boss to set the mapiconInfo of.
 >   * `iconid`: The iconid to set. Defaults to [FAI_INVALID_ICON_ID](./Critical-defines).
 >   * `iconMarker`: The iconMarker to set. Defaults to 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
->   * `iconColor`: The iconColor to set. Defaults to [0xff0000ff](http://www.colorpicker.com/FF0000).
+>   * `iconColor`: The iconColor to set. Defaults to [0xff0000ff](https://www.webpagefx.com/web-design/color-picker/FF0000).
 >   * `iconStyle`: The iconStyle to set. Defaults to [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle).
 > * **Return values:**
 >   * `1`: The function executed successfully.
