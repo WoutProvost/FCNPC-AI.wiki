@@ -10,8 +10,8 @@
 > * **Notes:** The other settings have the following default values:
 >   * `castTime`: 2000. See [FAI_SetSpellCastTime](#fai_setspellcasttime) with `keepCastPercent` false.
 >   * `Float:amount`: 0.0. See [FAI_SetSpellAmount](#fai_setspellamount).
->   * `castBarColorDark`: [0x645005ff](http://www.colorpicker.com/645005). See [FAI_SetSpellCastBarColorDark](#fai_setspellcastbarcolordark).
->   * `castBarColorLight`: [0xb4820aff](http://www.colorpicker.com/B4820A). See [FAI_SetSpellCastBarColorLight](#fai_setspellcastbarcolorlight).
+>   * `castBarColorDark`: [0x645005ff](https://www.webpagefx.com/web-design/color-picker/645005). See [FAI_SetSpellCastBarColorDark](#fai_setspellcastbarcolordark).
+>   * `castBarColorLight`: [0xb4820aff](https://www.webpagefx.com/web-design/color-picker/B4820A). See [FAI_SetSpellCastBarColorLight](#fai_setspellcastbarcolorlight).
 >   * `bool:castBarInverted`: false. See [FAI_SetSpellCastBarInverted](#fai_setspellcastbarinverted) with `invertProgressMade` false.
 >   * `bool:castTimeInverted`: false. See [FAI_SetSpellCastTimeInverted](#fai_setspellcasttimeinverted) with `invertProgressMade` false.
 >   * `bool:canMove`: false. See [FAI_SetSpellCanMove](#fai_setspellcanmove).
@@ -234,7 +234,7 @@
 >   * `spellid`: The ID of the spell to get the name + info of.
 >   * `string[]`: An array into which to store the name + info, passed by reference.
 >   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_SPELL_NAME + FAI_MAX_SPELL_INFO + 15](./Spell-defines#fai_max_spell_info).
->   * `bool:allowDefaultColors`: Should the string be colored with the system default colors? Defaults to true. The spell name will have color [0xffffffff](http://www.colorpicker.com/ffffff) and the spell info will have color [0xffd517ff](http://www.colorpicker.com/ffd517).
+>   * `bool:allowDefaultColors`: Should the string be colored with the system default colors? Defaults to true. The spell name will have color [0xffffffff](https://www.webpagefx.com/web-design/color-picker/ffffff) and the spell info will have color [0xffd517ff](https://www.webpagefx.com/web-design/color-picker/ffd517).
 > * **Return values:**
 >   * `String length`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid spellid was given.
