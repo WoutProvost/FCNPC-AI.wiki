@@ -19,8 +19,8 @@
 >   * `bool:displayIfDead`: true. See [FAI_SetBossDisplayIfDead](#fai_setbossdisplayifdead).
 >   * `Float:currentHealth`: -1.0. See [FAI_SetBossCurrentHealth](#fai_setbosscurrenthealth) with `keepHealthPercent` false.
 >   * `targetid`: INVALID_PLAYER_ID. See [FAI_SetBossTarget](#fai_setbosstarget) with `checkForAggroRange` false.
->   * `moveType`: [MOVE_TYPE_AUTO](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
->   * `Float:moveSpeed`: [MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
+>   * `moveType`: [FCNPC_MOVE_TYPE_AUTO](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
+>   * `Float:moveSpeed`: [FCNPC_MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >   * `bool:moveUseMapAndreas`: false. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >   * `Float:moveRadius`: 0.0. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >   * `bool:moveSetAngle`: true. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
@@ -232,8 +232,8 @@
 > * **Description:** Set a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the moveInfo of.
->   * `type`: The moveType to set. Defaults to [MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
->   * `Float:speed`: The moveSpeed to set. Defaults to [MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
+>   * `type`: The moveType to set. Defaults to [FCNPC_MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
+>   * `Float:speed`: The moveSpeed to set. Defaults to [FCNPC_MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
 >   * `bool:useMapAndreas`: The moveUseMapAndreas to set. Defaults to false.
 >   * `Float:radius`: The moveRadius to set. Defaults to 0.0.
 >   * `bool:setAngle`: The moveSetAngle to set. Defaults to true.
