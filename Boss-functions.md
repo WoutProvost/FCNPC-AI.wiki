@@ -232,7 +232,7 @@
 > * **Description:** Set a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the moveInfo of.
->   * `type`: The moveType to set. Defaults to [FCNPC_MOVE_TYPE_SPRINT](https://github.com/Open-GTO/FCNPC#definitions).
+>   * `type`: The moveType to set. Defaults to [FCNPC_MOVE_TYPE_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
 >   * `Float:speed`: The moveSpeed to set. Defaults to [FCNPC_MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
 >   * `bool:useMapAndreas`: The moveUseMapAndreas to set. Defaults to false.
 >   * `Float:radius`: The moveRadius to set. Defaults to 0.0.
