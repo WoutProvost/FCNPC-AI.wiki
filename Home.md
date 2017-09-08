@@ -23,14 +23,14 @@ All setters update the functionality without the need of recreating the boss/spe
 I chose not to use many timers and work with only 1 timer that handles everything. This however has the disadvantage of slight inaccuracy.
 * **Method 1:**
   * We use only 1 global timer.
-  * Say `FAI_UPDATE_TIME` == 50 ([default](./General-defines#fai_update_time)).
+  * Say `FCNPC_SetUpdateRate` == 50 (default).
   * Say Spell1 has a casttime of 2120 ms.
   * &#10132; The cast will take 2150 ms instead of 2120 ms.
   * &#10132; If you have 200 bosses, you wil still have only 1 timer.
-  * &#10132; A [FAI_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#fai_cast_bar_show_extra_time) or [castTime](./Spell-functions#fai_setspellcasttime) not equal to a multiple of [FAI_UPDATE_TIME](./General-defines#fai_update_time) will effectively act like they are equal to the first greater multiple of FAI_UPDATE_TIME.
+  * &#10132; A [FAI_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#fai_cast_bar_show_extra_time) or [castTime](./Spell-functions#fai_setspellcasttime) not equal to a multiple of FCNPC_SetUpdateRate will effectively act like they are equal to the first greater multiple of FCNPC_SetUpdateRate.
 * **Method 2:**
   * We use a timer for every boss.
-  * `FAI_UPDATE_TIME` is irrelevant.
+  * `FCNPC_SetUpdateRate` is irrelevant.
   * Say Spell1 has a casttime of 2120 ms.
   * &#10132; The cast will take 2120 ms.
   * &#10132; If you have 200 bosses, you wil have 200 timers!
