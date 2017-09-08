@@ -14,11 +14,6 @@
 > * **Default:** MAP_ANDREAS_MODE_FULL
 > * **Notes:** If MapAndreas was already initialized in another script, this include will not initialize it again, regardless if the value of FAI_MAP_ANDREAS_MODE is different from the already present mode.
 
-##### FAI_UPDATE_TIME
-> * **Description:** The amount in ms everything gets updated (show or hide textdraws, show or hide mapicon, increase boss cast progress, increase boss show castbar extra progress, set or unset boss target, boss attack or stop attacking target, boss move or stop moving to target).
-> * **Possible values:** Any valid [SetTimer](https://wiki.sa-mp.com/wiki/SetTimer) interval.
-> * **Default:** 50
-
 ##### FAI_CAST_BAR_SHOW_EXTRA_TIME
 > * **Description:** The amount in ms to continue to show the castbar after the cast has finished. If a new spell is cast while the castbar is shown extra, the castbar will be reset and will show the new values. The cast bar is not shown extra for instant spells.
 > * **Possible values:**
