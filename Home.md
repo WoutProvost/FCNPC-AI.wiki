@@ -18,7 +18,7 @@ The latest version can be found on the [releases page](../releases).
 * Any [redefinitions](./Defines) should be put before `#include <FAI>`.
 
 ## Notes
-All setters update the functionality without the need of recreating the boss/spell or waiting for the [update timer](./General-defines#fai_update_time) to tick. The change gets executed immediately and any functionality that uses the feature gets updated automatically.
+All setters update the functionality without the need of recreating the boss/spell or waiting for the update timer to tick. The change gets executed immediately and any functionality that uses the feature gets updated automatically. The update time is the default value of [FCNPC_SetUpdateRate](https://github.com/ziggi/FCNPC/wiki/Natives#fcnpc_setupdateraterate). It does the following things: show or hide textdraws, show or hide mapicon, increase boss cast progress, increase boss show castbar extra progress, set or unset boss target, boss attack or stop attacking target, boss move or stop moving to target.
 
 I chose not to use many timers and work with only 1 timer that handles everything. This however has the disadvantage of slight inaccuracy.
 * **Method 1:**
