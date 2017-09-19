@@ -159,7 +159,7 @@
 >   * `-1`: The function failed to execute. An invalid bossid was given.
 
 ##### FAI_SetBossDisplayIfDead
-> * **Description:** Set wether the boss's TextDraws should keep being shown to players when the boss is dead.
+> * **Description:** Set wether the boss's TextDraws and mapicon should keep being shown to players when the boss is dead.
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the displayIfDead of.
 >   * `bool:displayIfDead`: True to keep displaying the TextDraws, false to do not.
