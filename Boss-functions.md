@@ -13,12 +13,12 @@
 >   * `iconMarker`: 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid. See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
 >   * `iconColor`: [0xff0000ff](https://www.webpagefx.com/web-design/color-picker/FF0000). See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
 >   * `iconStyle`: [MAPICON_LOCAL](https://wiki.sa-mp.com/wiki/MapIconStyle). See [FAI_SetBossMapiconInfo](#fai_setbossmapiconinfo).
->   * `Float:maxHealth`: 100.0. See [FAI_SetBossMaxHealth](#fai_setbossmaxhealth) with `keepHealthPercent` false.
+>   * `Float:maxHealth`: 100.0. See [FAI_SetBossMaxHealth](#fai_setbossmaxhealth).
 >   * `Float:rangeDisplay`: 0.0. See [FAI_SetBossDisplayRange](#fai_setbossdisplayrange).
->   * `Float:rangeAggro`: 20.0. See [FAI_SetBossAggroRange](#fai_setbossaggrorange) with `checkForTarget` false.
+>   * `Float:rangeAggro`: 20.0. See [FAI_SetBossAggroRange](#fai_setbossaggrorange).
 >   * `bool:displayIfDead`: true. See [FAI_SetBossDisplayIfDead](#fai_setbossdisplayifdead).
->   * `Float:currentHealth`: -1.0. See [FAI_SetBossCurrentHealth](#fai_setbosscurrenthealth) with `keepHealthPercent` false.
->   * `targetid`: INVALID_PLAYER_ID. See [FAI_SetBossTarget](#fai_setbosstarget) with `checkForAggroRange` false.
+>   * `Float:currentHealth`: -1.0. See [FAI_SetBossCurrentHealth](#fai_setbosscurrenthealth) false.
+>   * `targetid`: INVALID_PLAYER_ID. See [FAI_SetBossTarget](#fai_setbosstarget) false.
 >   * `moveType`: [FCNPC_MOVE_TYPE_AUTO](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >   * `Float:moveSpeed`: [FCNPC_MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions). See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
 >   * `bool:moveUseMapAndreas`: false. See [FAI_SetBossMoveInfo](#fai_setbossmoveinfo).
@@ -30,8 +30,8 @@
 >   * `Float:meleeAttackRange`: 1.0. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >   * `meleeAttackDelay`: -1. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
 >   * `bool:meleeAttackUseFightStyle`: false. See [FAI_SetBossMeleeAttackInfo](#fai_setbossmeleeattackinfo).
->   * `bool:allowNPCTargets`: true. See [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) with `checkForTarget` false.
->   * `behaviour`: [FAI_BOSS_BEHAVIOUR_NEUTRAL](./Behaviours#fai_boss_behaviour_neutral). See [FAI_SetBossBehaviour](#fai_setbossbehaviour) with `checkForTarget` false.
+>   * `bool:allowNPCTargets`: true. See [FAI_SetBossAllowNPCTargets](#fai_setbossallownpctargets) false.
+>   * `behaviour`: [FAI_BOSS_BEHAVIOUR_NEUTRAL](./Behaviours#fai_boss_behaviour_neutral). See [FAI_SetBossBehaviour](#fai_setbossbehaviour) false.
 
 ##### FAI_GetBossFullName
 > * **Description:** Get a boss's fullName.
@@ -90,11 +90,6 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the maxHealth of.
 >   * `Float:health`: The maxHealth to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0, the boss will die immediately.
->   * `bool:keepHealthPercent `: Should [currentHealth](#fai_setbosscurrenthealth) be adapted? Defaults to false.
->      * `true`: This will update the boss's currentHealth as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth will change to 400, percent is still 0.4.
->      * `false`:
->        1. `Value > = currentHealth`: This will not change the boss's currentHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 1000, currentHealth is still 200, percent is now 0.2.
->        2. `Value < currentHealth`: This will as well lower the boss's currentHealth to be equal to the value given, because a boss can't have more currentHealth than maxHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; maxHealth set to 150, currentHealth will change to 150, percent is now 1.0.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
@@ -137,11 +132,6 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the aggroRange of.
 >   * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0, no player will [take](./Boss-callbacks#fai_onplayergetaggro) aggro from the boss by approaching him.
->   * `bool:checkForTarget `: Should there be checked if the boss's target is still within this new aggroRange? Defaults to false.
->      * `true`:
->        1. `Target in range`: The target (if there is one) will keep aggro.
->        2. `Target not in range`: The target (if there is one) will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro.
->      * `false`: The target (if there is one) will keep aggro.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
@@ -182,11 +172,6 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the currentHealth of.
 >   * `Float:health`: The currentHealth to set. If a value < 0.0 was given, it will be reset to the boss's [maxHealth](#fai_setbossmaxhealth). If the value is 0.0, the boss will die immediately. 
->   * `bool:keepHealthPercent `: Should maxHealth be adapted? Defaults to false.
->      * `true`: This will update the boss's max health as well so that the boss keeps the same health percentage. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; currentHealth is set to 400, maxHealth will change to 1000, percent is still 0.4.
->      * `false`:
->        1. `Value <= maxHealth`: This will not change the boss's max health. For example: maxHealth 1500, currentHealth 600, percent is 0.4 &#10132; currentHealth set to 1000, maxHealth is still 1500, percent is now 0.66.
->        2. `Value >  maxHealth`: This will as well lower the boss's max health to be equal to the value given, because a boss can't have more currentHealth than maxHealth. For example: maxHealth 500, currentHealth 200, percent is 0.4 &#10132; currentHealth set to 600, maxHealth will change to 600, percent is now 1.0.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
@@ -206,14 +191,9 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the target of.
 >   * `playerid`: The target to set. Can be INVALID_PLAYER_ID.
->   * `bool:checkForAggroRange`: Should there be checked if this new target is within the aggroRange? Defaults to false.
->      * `true`:
->        1. `Target in range`: The old target (if there is one) will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro. The target will be set to the new target and the new target will [get](./Boss-callbacks#fai_onplayergetaggro) aggro. If there was no target before, the encounter will [start](Boss-callbacks#fai_onbossencounterstart). If the new target is INVALID_PLAYER_ID, the encounter will [stop](Boss-callbacks#fai_onbossencounterstop).
->        2. `Target not in range`: The target will not be set and the old target (if there is one) will keep aggro.
->      * `false`: See `Target in range`.
 > * **Return values:**
 >   * `1`: The function executed successfully.
->   * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or the player was not in aggro range when `checkForAggroRange` was true, or the player was invalid for the boss, or the player was not streamed in for the boss.
+>   * `0`: The function failed to execute. An invalid bossid was given, or old target was equal to the new target, or the player was invalid for the boss, or the player was not streamed in for the boss.
 
 ##### FAI_GetBossMoveInfo
 > * **Description:** Get a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle.
@@ -304,11 +284,6 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the allowNPCTargets of.
 >   * `bool:allowNPCTargets`: True to allow NPC targets, false to do not.
->   * `bool:checkForTarget`: Should there be checked if the boss's target is an NPC? Defaults to false.
->      * `true`:
->        1. `Target is not an NPC`: The target (if there is one) will keep aggro.
->        2. `Target is an NPC`: The target (if there is one) will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro.
->      * `false`: The target (if there is one) will keep aggro.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given.
@@ -326,11 +301,6 @@
 > * **Parameters:**
 >   * `bossid`: The ID of the boss to set the behaviour of.
 >   * `behaviour`: The [behaviour](./Behaviours) to set.
->   * `bool:checkForTarget`: Should there be checked if the boss's target is conform with the behaviour? Defaults to false.
->      * `true`:
->        1. `Behaviour is not FRIENDLY`: The target (if there is one) will keep aggro.
->        2. `Behaviour is FRIENDLY`: The target (if there is one) will [lose](./Boss-callbacks#fai_onplayerloseaggro) aggro.
->      * `false`: The target (if there is one) will keep aggro.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid bossid was given, or an invalid behaviour was given.
