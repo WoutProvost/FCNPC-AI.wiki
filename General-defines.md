@@ -6,7 +6,7 @@
 >   * `true`: Use MapAndreas. Make sure you have the [plugin](http://forum.sa-mp.com/showthread.php?t=275492) installed. `#include <MapAndreas>` is done automatically in the script.
 >   * `false`: Don't use MapAndreas.
 > * **Default:** false
-> * **Notes:** This is a global value to include the MapAndreas plugin. It does not define the use of MapAndreas on an individual boss level. If any Boss should use MapAndreas, set this to true and set the boss's `moveUseMapAndreas` setting to true with [FAI_SetBossMoveInfo](./Boss-functions#fai_setbossmoveinfo).
+> * **Notes:** This is a global value to include the MapAndreas plugin. It does not define the use of MapAndreas on an individual NPC level. If any Boss should use MapAndreas, set this to true and set the NPC's `moveUseMapAndreas` setting to true with [FAI_SetBossMoveInfo](./Boss-functions#fai_setnpcmoveinfo).
 
 ##### FAI_MAP_ANDREAS_MODE
 > * **Description:** The MapAndreas mode to use if [FAI_USE_MAP_ANDREAS](#fai_use_map_andreas) is true.
@@ -33,8 +33,8 @@
 >   * Unsupported: Number systems with irregular digit grouping.
 
 ##### FAI_SHORTEN_NUMBERS
-> * **Description:** Shorten the displayed boss health and mana to K when above 999, to M when above 999999 and to B when above 999999999. The numbers will be displayed as a float with 2 decimals. So if the [decimal mark](#fai_decimal_mark) is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the numbers will always be displayed as an integer.
+> * **Description:** Shorten the displayed  health and mana to K when above 999, to M when above 999999 and to B when above 999999999. The numbers will be displayed as a float with 2 decimals. So if the [decimal mark](#fai_decimal_mark) is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the numbers will always be displayed as an integer.
 > * **Possible values:**
->   * `true`: Use shortened boss health and mana.
->   * `false`: Don't use shortened boss health and mana.
+>   * `true`: Use shortened  health and mana.
+>   * `false`: Don't use shortened  health and mana.
 > * **Default:** false
