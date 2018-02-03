@@ -220,7 +220,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
-> * **Notes:** If `useMapAndreas` is true, [FAI_USE_MAP_ANDREAS](./General-defines#fai_use_map_andreas) must not be false to take effect.
+> * **Notes:** If `useMapAndreas` is true, MapAndreas must be initialized with [MapAndreas_Init](http://forum.sa-mp.com/showthread.php?t=275492) and the plugin address must be passed to FCNPC with [FCNPC_InitMapAndreas](https://github.com/ziggi/FCNPC) must not be false to take effect.
 
 ##### FAI_GetRangedAttackInfo
 > * **Description:** Get an NPC's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle.
