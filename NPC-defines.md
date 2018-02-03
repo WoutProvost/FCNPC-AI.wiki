@@ -1,4 +1,4 @@
-[Home](Home) ▸ [Defines](Defines) ▸ **Boss defines**
+[Home](Home) ▸ [Defines](Defines) ▸ **NPC defines**
 
 ##### FAI_MAX_FULL_NAME
 > * **Description:** The maximum amount of characters an NPC full name can be.
