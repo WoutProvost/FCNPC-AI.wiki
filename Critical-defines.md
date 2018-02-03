@@ -12,9 +12,8 @@ FAI_MAX_TEXTDRAWS               8
 The following defines are only created when they are not defined somewhere else before. In other words, they are wrapped in `#if !defined` and `#endif`. They are not prefixed with `FAI_` because they are general functions that are used a lot in other scripts.
 
 ```Pawn
-INVALID_STRING              " "		
-INVALID_COLOR               -1		
-INVALID_TIMER_ID            -1		
+INVALID_COLOR               -1
+INVALID_TIMER_ID            -1
 INVALID_ICON_ID             -1
 strcpy(%0,%1,%2)            strcat((%0[0] = '\0', %0), %2, %1)
 strclr(%0)                  (%0[0] = '\0')
