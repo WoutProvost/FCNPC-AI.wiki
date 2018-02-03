@@ -7,7 +7,7 @@ Questions can be asked in the [forum thread](http://forum.sa-mp.com/showthread.p
 ## Requirements
 * A [samp version](http://www.sa-mp.com/download.php) which is compatible with the latest FCNPC version.
 * The latest working version of [FCNPC](http://forum.sa-mp.com/showthread.php?t=428066).
-* Optionally, [MapAndreas v1.2.1](http://forum.sa-mp.com/showthread.php?t=275492) if [FAI_USE_MAP_ANDREAS](./General-defines#fai_use_map_andreas) is defined true.
+* Optionally, [MapAndreas v1.2.1](http://forum.sa-mp.com/showthread.php?t=275492).
 
 ## Download
 The latest version can be found on the [releases page](../releases).
