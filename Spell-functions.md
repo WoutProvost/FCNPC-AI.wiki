@@ -16,7 +16,7 @@
 >   * `bool:castTimeInverted`: false. See [FAI_SetSpellCastTimeInverted](#fai_setspellcasttimeinverted) with `invertProgressMade` false.
 >   * `bool:canMove`: false. See [FAI_SetSpellCanMove](#fai_setspellcanmove).
 >   * `bool:canAttack`: false. See [FAI_SetSpellCanAttack](#fai_setspellcanattack).
->   * `info[]`: [INVALID_STRING](./Critical-defines). See [FAI_SetSpellInfo](#fai_setspellinfo).
+>   * `info[]`: `""`, which is an empty string. See [FAI_SetSpellInfo](#fai_setspellinfo).
 
 ##### FAI_GetSpellName
 > * **Description:** Get a spell's name.
@@ -32,10 +32,10 @@
 > * **Description:** Set a spell's name which is displayed in a TextDraw 6.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the name of.
->   * `name[]`: The name to set. Max length is [FAI_MAX_SPELL_NAME](./Spell-defines#fai_max_spell_name). Any string can be used, including a [null string](./Critical-defines) which is `""` and [INVALID_STRING](./Critical-defines).
+>   * `name[]`: The name to set. Max length is [FAI_MAX_SPELL_NAME](./Spell-defines#fai_max_spell_name).
 > * **Return values:**
 >   * `1`: The function executed successfully.
->   * `0`: The function failed to execute. An invalid spellid was given.
+>   * `0`: The function failed to execute. An invalid spellid was given, or the given name was `""` (an empty string).
 
 ##### FAI_GetSpellCastTime
 > * **Description:** Get a spell's castTime.
@@ -202,7 +202,7 @@
 > * **Description:** Set a spell's info.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the info of.
->   * `info[]`: The info to set. Max length is [FAI_MAX_SPELL_INFO](./Spell-defines#fai_max_spell_info). If [INVALID_STRING](./Critical-defines) is given, the system will generate a spellInfo based on the other spell settings. To give the spell no info, use a [null string](./Critical-defines) which is `""`.
+>   * `info[]`: The info to set. Max length is [FAI_MAX_SPELL_INFO](./Spell-defines#fai_max_spell_info). If `""` (an empty string) is given, the system will generate a spellInfo based on the other spell settings.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
