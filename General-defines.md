@@ -1,19 +1,5 @@
 [Home](Home) ▸ [Defines](Defines) ▸ **General defines**
 
-##### FAI_USE_MAP_ANDREAS
-> * **Description:** Use MapAndreas for npc z-position while moving.
-> * **Possible values:**
->   * `true`: Use MapAndreas. Make sure you have the [plugin](http://forum.sa-mp.com/showthread.php?t=275492) installed. `#include <MapAndreas>` is done automatically in the script.
->   * `false`: Don't use MapAndreas.
-> * **Default:** false
-> * **Notes:** This is a global value to include the MapAndreas plugin. It does not define the use of MapAndreas on an individual NPC level. If any NPC should use MapAndreas, set this to true and set the NPC's `moveUseMapAndreas` setting to true with [FAI_SetMoveInfo](./NPC-functions#fai_setmoveinfo).
-
-##### FAI_MAP_ANDREAS_MODE
-> * **Description:** The MapAndreas mode to use if [FAI_USE_MAP_ANDREAS](#fai_use_map_andreas) is true.
-> * **Possible values:** See the [MapAndreas thread](http://forum.sa-mp.com/showthread.php?t=275492).
-> * **Default:** MAP_ANDREAS_MODE_FULL
-> * **Notes:** If MapAndreas was already initialized in another script, this include will not initialize it again, regardless if the value of FAI_MAP_ANDREAS_MODE is different from the already present mode.
-
 ##### FAI_CAST_BAR_SHOW_EXTRA_TIME
 > * **Description:** The amount in ms to continue to show the castbar after the cast has finished. If a new spell is cast while the castbar is shown extra, the castbar will be reset and will show the new values. The cast bar is not shown extra for instant spells.
 > * **Possible values:**
