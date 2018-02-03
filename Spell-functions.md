@@ -216,7 +216,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 
 ##### FAI_DestroyAllSpells
-> * **Description:** Destroys all spells that were created using one of the [FAI_CreateSpell](#fai_createspellfull) functions. This function gets executed automatically when [OnFilterScriptExit](https://wiki.sa-mp.com/wiki/OnFilterScriptExit) is called, if the include is included in a filterscript, or when [OnGameModeExit](https://wiki.sa-mp.com/wiki/OnGameModeExit) is called, if the include is included in a gamemode.
+> * **Description:** Destroys all spells that were created using one of the [FAI_CreateSpell](#fai_createspellfull) functions. This function gets executed automatically when [OnFilterScriptExit](http://wiki.sa-mp.com/wiki/OnFilterScriptExit) is called, if the include is included in a filterscript, or when [OnGameModeExit](http://wiki.sa-mp.com/wiki/OnGameModeExit) is called, if the include is included in a gamemode.
 > * **Parameters:** This function has no parameters.
 > * **Return values:** This function always returns 1.
 
