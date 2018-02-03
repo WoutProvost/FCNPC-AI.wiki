@@ -18,9 +18,9 @@
 >   * Unsupported: Number systems with other than 3 grouped digits.
 >   * Unsupported: Number systems with irregular digit grouping.
 
-##### FAI_SHORTEN_NUMBERS
-> * **Description:** Shorten the displayed  health and mana to K when above 999, to M when above 999999 and to B when above 999999999. The numbers will be displayed as a float with 2 decimals. So if the [decimal mark](#fai_decimal_mark) is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the numbers will always be displayed as an integer.
+##### FAI_FORMAT_HUMAN_READABLE
+> * **Description:** Shorten the displayed health and mana to K when above 999, to M when above 999999 and to B when above 999999999. The numbers will be displayed as a float with 2 decimals. So if the [decimal mark](#fai_decimal_mark) is `'.'`, 1525 will be displayed as 15.25K. When below 1000 the numbers will always be displayed as an integer.
 > * **Possible values:**
->   * `true`: Use shortened  health and mana.
+>   * `true`: Use shortened health and mana.
 >   * `false`: Don't use shortened  health and mana.
 > * **Default:** false
