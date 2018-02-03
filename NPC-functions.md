@@ -8,8 +8,8 @@
 >   * `Valid npcid`: The function executed successfully.
 >   * `INVALID_PLAYER_ID`: The function failed to execute. [FCNPC_Create](https://github.com/Open-GTO/FCNPC#natives) failed.
 > * **Notes:** The other settings have the following default values: 
->   * `fullName[]`: [FAI_INVALID_STRING](./Critical-defines). See [FAI_SetFullName](#fai_setfullname).
->   * `iconid`: [FAI_INVALID_ICON_ID](./Critical-defines). See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
+>   * `fullName[]`: [INVALID_STRING](./Critical-defines). See [FAI_SetFullName](#fai_setfullname).
+>   * `iconid`: [INVALID_ICON_ID](./Critical-defines). See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
 >   * `iconMarker`: 23 which is the [Skull/Loco](http://wiki.sa-mp.com/wiki/MapIcons) markerid. See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
 >   * `iconColor`: [0xff0000ff](https://www.webpagefx.com/web-design/color-picker/FF0000). See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
 >   * `iconStyle`: [MAPICON_LOCAL](http://wiki.sa-mp.com/wiki/MapIconStyle). See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
@@ -47,7 +47,7 @@
 > * **Description:** Set an NPC's fullName which is displayed in TextDraw 3.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the fullName of.
->   * `name[]`: The name to set. Max length is [FAI_MAX_FULL_NAME](./NPC-defines#fai_max_full_name). If [FAI_INVALID_STRING](./Critical-defines) is given, this will be set to be the same as the playerName. To give the NPC no name, use a [null string](./Critical-defines) which is `""`.
+>   * `name[]`: The name to set. Max length is [FAI_MAX_FULL_NAME](./NPC-defines#fai_max_full_name). If [INVALID_STRING](./Critical-defines) is given, this will be set to be the same as the playerName. To give the NPC no name, use a [null string](./Critical-defines) which is `""`.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
@@ -65,10 +65,10 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 
 ##### FAI_SetMapiconInfo
-> * **Description:** Set an NPC's iconid, iconMarker, iconColor and iconStyle which will display on the map at the NPCs position. See [SetPlayerMapIcon](http://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [FAI_INVALID_ICON_ID](./Critical-defines) is used, no mapicon will display and the other values will be ignored.
+> * **Description:** Set an NPC's iconid, iconMarker, iconColor and iconStyle which will display on the map at the NPCs position. See [SetPlayerMapIcon](http://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [INVALID_ICON_ID](./Critical-defines) is used, no mapicon will display and the other values will be ignored.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the mapiconInfo of.
->   * `iconid`: The iconid to set. Defaults to [FAI_INVALID_ICON_ID](./Critical-defines).
+>   * `iconid`: The iconid to set. Defaults to [INVALID_ICON_ID](./Critical-defines).
 >   * `iconMarker`: The iconMarker to set. Defaults to 23 which is the [Skull/Loco](http://wiki.sa-mp.com/wiki/MapIcons) markerid.
 >   * `iconColor`: The iconColor to set. Defaults to [0xff0000ff](https://www.webpagefx.com/web-design/color-picker/FF0000).
 >   * `iconStyle`: The iconStyle to set. Defaults to [MAPICON_LOCAL](http://wiki.sa-mp.com/wiki/MapIconStyle).
