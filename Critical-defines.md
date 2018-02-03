@@ -10,6 +10,6 @@ FAI_INVALID_TIMER_ID            -1
 FAI_INVALID_ICON_ID             -1
 FAI_INVALID_SPELL_ID            -1
 FAI_INVALID_CAST_PROGRESS       -1
-FAI_MAX_BOSS_TEXTDRAWS          8
+FAI_MAX_TEXTDRAWS               8
 FAI_isnull(%1)                  ((!(%1[0])) || (((%1[0]) == '\1') && (!(%1[1]))))
 ```
