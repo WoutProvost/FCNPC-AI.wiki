@@ -1,4 +1,4 @@
 [Home](Home) ▸ **Callbacks**
 
-* [Boss callbacks](./Boss-callbacks)
+* [NPC callbacks](./NPC-callbacks)
 * [Casting callbacks](./Casting-callbacks)
