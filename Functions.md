@@ -1,5 +1,5 @@
 [Home](Home) ▸ **Functions**
 
-* [Boss functions](./Boss-functions)
+* [NPC functions](./NPC-functions)
 * [Spell functions](./Spell-functions)
 * [Casting functions](./Casting-functions)
