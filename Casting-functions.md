@@ -3,7 +3,7 @@
 ##### FAI_StartBossCastingSpell
 > * **Description:** Start a boss casting a spell.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to start the cast of.
+>   * `npcid`: The ID of the NPC to start the cast of.
 >   * `spellid`: The ID of the spell to start the cast of.
 >   * `targetid`: The ID of the player the spell should be cast on. Can be INVALID_PLAYER_ID. Defaults to INVALID_PLAYER_ID.
 > * **Return values:**
@@ -14,7 +14,7 @@
 ##### FAI_GetBossCastingSpell
 > * **Description:** Get a boss's casting spell.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the casting spell of.
+>   * `npcid`: The ID of the NPC to get the casting spell of.
 > * **Return values:**
 >   * `Valid spellid`: The function executed successfully. A spell is being cast.
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the boss wasn't casting.
@@ -22,7 +22,7 @@
 ##### FAI_SetBossCastingSpell
 > * **Description:** Replace a boss's spell he is casting, with another spell. The [casting target](#fai_getbosscastingtarget) doesn't change.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the casting spell of.
+>   * `npcid`: The ID of the NPC to set the casting spell of.
 >   * `spellid`: The ID of the spell to set.
 >   * `bool:keepCastPercent`: Should the boss's [castProgress](#fai_getbosscastingprogress) be adapted? Defaults to false.
 >      * `true`: This will update the boss's castProgress as well so that the boss keeps the same cast percentage. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 1000, castProgress will change to 400, percent is still 0.4.
@@ -37,7 +37,7 @@ dead, or the boss is not casting.
 ##### FAI_GetBossCastingProgress
 > * **Description:** Get a boss's casting progress.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the casting progress of.
+>   * `npcid`: The ID of the NPC to get the casting progress of.
 > * **Return values:**
 >   * `Valid progress`: The function executed successfully. A spell is being cast.
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the boss wasn't casting.
@@ -45,7 +45,7 @@ dead, or the boss is not casting.
 ##### FAI_SetBossCastingProgress
 > * **Description:** Change a boss's castProgress of a spell he is casting.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the castProgress of.
+>   * `npcid`: The ID of the NPC to set the castProgress of.
 >   * `progress`: The castProgress to set. If a value < 0 was given, it will be reset to 0.
 >      * `Value < castTime`: The castProgress will be set to the given value.
 >      * `Value > = castTime`: The castProgress will be set to the [castTime](./Spell-functions#fai_setspellcasttime), because a boss can't have more castProgress than castTime. For example: castTime 500, castProgress 200 &#10132; castProgress set to 550, castProgress will change to 500. [FAI_OnBossStopCasting](./Casting-callbacks#fai_onbossstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./General-defines#fai_cast_bar_show_extra_time) (if showExtraTime >  0), except if `castTime` was 0 (instant).
@@ -59,7 +59,7 @@ dead, or the boss is not casting.
 ##### FAI_GetBossCastingTarget
 > * **Description:** Get a boss's casting target. This is not the same as the [boss's target](./Boss-functions#fai_setbosstarget).
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the casting target of.
+>   * `npcid`: The ID of the NPC to get the casting target of.
 > * **Return values:**
 >   * `Valid target`: The function executed successfully. A spell is being cast on a player.
 >   * `INVALID_PLAYER_ID`: The function executed successfully. A spell is being cast on nobody.
@@ -68,7 +68,7 @@ dead, or the boss is not casting.
 ##### FAI_SetBossCastingTarget
 > * **Description:** Change a boss's casting target of a spell he is casting. This is not the same as the [boss's target](./Boss-functions#fai_setbosstarget).
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the casting target of.
+>   * `npcid`: The ID of the NPC to set the casting target of.
 >   * `targetid`: The ID of the player to set.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -78,7 +78,7 @@ dead, or the boss is not casting.
 ##### FAI_GetBossCastingExtraProgress
 > * **Description:** Get a boss's casting extra progress.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the casting extra progress of.
+>   * `npcid`: The ID of the NPC to get the casting extra progress of.
 > * **Return values:**
 >   * `Valid extra progress`: The function executed successfully. The cast bar is being shown for the [additional time](./General-defines#fai_cast_bar_show_extra_time).
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the cast bar was not being shown for the additional time (this includes when the boss is still casting).
@@ -86,7 +86,7 @@ dead, or the boss is not casting.
 ##### FAI_SetBossCastingExtraProgress
 > * **Description:** Change a boss's casting extra progress of a spell that is still showing for the [additional time](./General-defines#fai_cast_bar_show_extra_time).
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the casting extra progress of.
+>   * `npcid`: The ID of the NPC to set the casting extra progress of.
 >   * `progress`: The casting extra progress to set. If a value < 0 was given, it will be reset to 0.
 >      * `Value < FAI_CAST_BAR_SHOW_EXTRA_TIME`: The casting extra progress will be set to the given value.
 >      * `Value > = FAI_CAST_BAR_SHOW_EXTRA_TIME`: The casting extra progress will be set to [FAI_CAST_BAR_SHOW_EXTRA_TIME](./General-defines#fai_cast_bar_show_extra_time), because a boss can't have more casting extra progress than FAI_CAST_BAR_SHOW_EXTRA_TIME. For example: showExtraTime 500, showExtraProgress 200 &#10132; showExtraProgress set to 550, showExtraProgress will change to 500. The cast bar will disappear immediately.
@@ -113,7 +113,7 @@ dead, or the boss is not casting.
 ##### FAI_StopBossCasting
 > * **Description:** Stops a boss casting, regardless of the spell that is being cast.
 > * **Parameters:**
->   * `npcid`: The ID of the boss that should stop casting (if he is casting).
+>   * `npcid`: The ID of the NPC that should stop casting (if he is casting).
 > * **Return values:**
 >   * `1`: If the boss was casting, he stops casting and [FAI_OnBossStopCasting](./Casting-callbacks#fai_onbossstopcasting) is called with `castComplete` false.
 >   * `0`: An invalid npcid was given, or an invalid spellid was given.
@@ -122,7 +122,7 @@ dead, or the boss is not casting.
 ##### FAI_StopBossCastingSpell
 > * **Description:** Stops a boss casting a particular spell.
 > * **Parameters:**
->   * `npcid`: The ID of the boss that should stop casting (if he is casting).
+>   * `npcid`: The ID of the NPC that should stop casting (if he is casting).
 >   * `spellid`: The ID of the spell that the boss should stop casting.
 > * **Return values:**
 >   * `1`: If the boss was casting the given spell, he stops casting and [FAI_OnBossStopCasting](./Casting-callbacks#fai_onbossstopcasting) is called with `castComplete` false.
@@ -132,7 +132,7 @@ dead, or the boss is not casting.
 ##### FAI_IsBossCasting
 > * **Description:** Checks if a boss is casting, regardless of the spell that is being cast.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to check.
+>   * `npcid`: The ID of the NPC to check.
 > * **Return values: (bool)**
 >   * `true`: The boss is casting.
 >   * `false`: An invalid npcid was given, or an invalid spellid was given, or the boss is not casting.
@@ -143,7 +143,7 @@ dead, or the boss is not casting.
 ##### FAI_IsBossCastingSpell
 > * **Description:** Checks if a boss is casting a particular spell.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to check.
+>   * `npcid`: The ID of the NPC to check.
 >   * `spellid`: The ID of the spell to check.
 > * **Return values: (bool)**
 >   * `true`: The boss is casting the given spell.
@@ -153,7 +153,7 @@ dead, or the boss is not casting.
 ##### FAI_IsBossCastBarExtra
 > * **Description:** Checks if a boss is showing the cast bar for the [additional time](./General-defines#fai_cast_bar_show_extra_time), regardless of the spell shown.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to check.
+>   * `npcid`: The ID of the NPC to check.
 > * **Return values: (bool)**
 >   * `true`: The boss is showing the cast bar for the additional time.
 >   * `false`: An invalid npcid was given, or an invalid spellid was given, or the cast bar is not showing for the additional time.
@@ -162,7 +162,7 @@ dead, or the boss is not casting.
 ##### FAI_IsBossCastBarExtraForSpell
 > * **Description:** Checks if a boss is showing the cast bar for the [additional time](./General-defines#fai_cast_bar_show_extra_time) and the spell shown is a particular spell.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to check.
+>   * `npcid`: The ID of the NPC to check.
 >   * `spellid`: The ID of the spell to check.
 > * **Return values: (bool)**
 >   * `true`: The boss is showing the cast bar for the additional time and the spell shown is the given spell.
