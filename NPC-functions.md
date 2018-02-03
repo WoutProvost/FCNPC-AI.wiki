@@ -47,7 +47,7 @@
 > * **Description:** Set an NPC's fullName which is displayed in TextDraw 3.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the fullName of.
->   * `name[]`: The name to set. Max length is [FAI_MAX_FULL_NAME](./NPC-defines#fai_max_full_name). If `""`` (an empty string) is given, this will be set to be the same as the playerName. To give the NPC no name, use `"_"`.
+>   * `name[]`: The name to set. Max length is [FAI_MAX_FULL_NAME](./NPC-defines#fai_max_full_name). If `""`` (an empty string) is given, this will be set to be the same as the playerName. To display no name in the textdraw, use `"_"`.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
