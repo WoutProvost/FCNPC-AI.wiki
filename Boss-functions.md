@@ -36,7 +36,7 @@
 ##### FAI_GetBossFullName
 > * **Description:** Get a boss's fullName.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the fullName of.
+>   * `npcid`: The ID of the NPC to get the fullName of.
 >   * `name[]`: An array into which to store the fullName, passed by reference.
 >   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_BOSS_FULL_NAME](./Boss-defines#fai_max_boss_full_name).
 > * **Return values:**
@@ -46,7 +46,7 @@
 ##### FAI_SetBossFullName
 > * **Description:** Set a boss's fullName which is displayed in TextDraw 3.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the fullName of.
+>   * `npcid`: The ID of the NPC to set the fullName of.
 >   * `name[]`: The name to set. Max length is [FAI_MAX_BOSS_FULL_NAME](./Boss-defines#fai_max_boss_full_name). If [FAI_INVALID_STRING](./Critical-defines) is given, this will be set to be the same as the playerName. To give the boss no name, use a [null string](./Critical-defines) which is `""`.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -55,7 +55,7 @@
 ##### FAI_GetBossMapiconInfo
 > * **Description:** Get a boss's iconid, iconMarker, iconColor and iconStyle.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the mapiconInfo of.
+>   * `npcid`: The ID of the NPC to get the mapiconInfo of.
 >   * `&iconid`: The variable into which to store the iconid, passed by reference.
 >   * `&iconMarker`: The variable into which to store the iconMarker, passed by reference.
 >   * `&iconColor`: The variable into which to store the iconColor, passed by reference.
@@ -67,7 +67,7 @@
 ##### FAI_SetBossMapiconInfo
 > * **Description:** Set a boss's iconid, iconMarker, iconColor and iconStyle which will display on the map at the bosses position. See [SetPlayerMapIcon](https://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [FAI_INVALID_ICON_ID](./Critical-defines) is used, no mapicon will display and the other values will be ignored.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the mapiconInfo of.
+>   * `npcid`: The ID of the NPC to set the mapiconInfo of.
 >   * `iconid`: The iconid to set. Defaults to [FAI_INVALID_ICON_ID](./Critical-defines).
 >   * `iconMarker`: The iconMarker to set. Defaults to 23 which is the [Skull/Loco](https://wiki.sa-mp.com/wiki/MapIcons) markerid.
 >   * `iconColor`: The iconColor to set. Defaults to [0xff0000ff](https://www.webpagefx.com/web-design/color-picker/FF0000).
@@ -79,7 +79,7 @@
 ##### FAI_GetBossMaxHealth
 > * **Description:** Get a boss's maxHealth.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the maxHealth of.
+>   * `npcid`: The ID of the NPC to get the maxHealth of.
 >   * `&Float:health`: The variable into which to store the maxHealth, passed by reference.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -88,7 +88,7 @@
 ##### FAI_SetBossMaxHealth
 > * **Description:** Set a boss's maxHealth.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the maxHealth of.
+>   * `npcid`: The ID of the NPC to set the maxHealth of.
 >   * `Float:health`: The maxHealth to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0, the boss will die immediately.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -98,7 +98,7 @@
 ##### FAI_GetBossDisplayRange
 > * **Description:** Get a boss's displayRange.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the displayRange of.
+>   * `npcid`: The ID of the NPC to get the displayRange of.
 >   * `&Float:range`: The variable into which to store the displayRange, passed by reference.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -107,7 +107,7 @@
 ##### FAI_SetBossDisplayRange
 > * **Description:** Set the range at which the boss's TextDraws should appear for a player.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the displayRange of.
+>   * `npcid`: The ID of the NPC to set the displayRange of.
 >   * `Float:range`: The displayRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0, the boss's TextDraws will never show.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -121,7 +121,7 @@
 ##### FAI_GetBossAggroRange
 > * **Description:** Get a boss's aggroRange.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the aggroRange of.
+>   * `npcid`: The ID of the NPC to get the aggroRange of.
 >   * `&Float:range`: The variable into which to store the aggroRange, passed by reference.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -130,7 +130,7 @@
 ##### FAI_SetBossAggroRange
 > * **Description:** Set the range at which a player [aggros](./Boss-callbacks#fai_onplayergetaggro) the boss.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the aggroRange of.
+>   * `npcid`: The ID of the NPC to set the aggroRange of.
 >   * `Float:range`: The aggroRange to set. If a value < 0.0 was given, it will be reset to 0.0. If the value is 0.0, no player will [take](./Boss-callbacks#fai_onplayergetaggro) aggro from the boss by approaching him.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -142,7 +142,7 @@
 ##### FAI_GetBossDisplayIfDead
 > * **Description:** Get a boss's displayIfDead.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the displayIfDead of.
+>   * `npcid`: The ID of the NPC to get the displayIfDead of.
 > * **Return values:**
 >   * `1`: The function executed successfully. DisplayIfDead is true.
 >   * `0`: The function executed successfully. DisplayIfDead is false.
@@ -151,7 +151,7 @@
 ##### FAI_SetBossDisplayIfDead
 > * **Description:** Set wether the boss's TextDraws and mapicon should keep being shown to players when the boss is dead.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the displayIfDead of.
+>   * `npcid`: The ID of the NPC to set the displayIfDead of.
 >   * `bool:displayIfDead`: True to keep displaying the TextDraws, false to do not.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -161,7 +161,7 @@
 ##### FAI_GetBossCurrentHealth
 > * **Description:** Get a boss's currentHealth.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the currentHealth of.
+>   * `npcid`: The ID of the NPC to get the currentHealth of.
 >   * `&Float:health`: The variable into which to store the currentHealth, passed by reference.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -170,7 +170,7 @@
 ##### FAI_SetBossCurrentHealth
 > * **Description:** Set a boss's currentHealth which is displayed in TextDraw 2 and represented by the TextDraw 0 health bar.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the currentHealth of.
+>   * `npcid`: The ID of the NPC to set the currentHealth of.
 >   * `Float:health`: The currentHealth to set. If a value < 0.0 was given, it will be reset to the boss's [maxHealth](#fai_setbossmaxhealth). If the value is 0.0, the boss will die immediately. 
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -180,7 +180,7 @@
 ##### FAI_GetBossTarget
 > * **Description:** Get a boss's target.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the target of.
+>   * `npcid`: The ID of the NPC to get the target of.
 > * **Return values:**
 >   * `Valid playerid`: The function executed successfully. The boss has a target.
 >   * `INVALID_PLAYER_ID`: The function executed successfully. The boss has no target.
@@ -189,7 +189,7 @@
 ##### FAI_SetBossTarget
 > * **Description:** Set boss's target which he will move to and attack.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the target of.
+>   * `npcid`: The ID of the NPC to set the target of.
 >   * `playerid`: The target to set. Can be INVALID_PLAYER_ID.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -198,7 +198,7 @@
 ##### FAI_GetBossMoveInfo
 > * **Description:** Get a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the moveInfo of.
+>   * `npcid`: The ID of the NPC to get the moveInfo of.
 >   * `&type`: The variable into which to store the moveType, passed by reference.
 >   * `&Float:speed`: The variable into which to store the moveSpeed, passed by reference.
 >   * `&bool:useMapAndreas`: The variable into which to store the moveUseMapAndreas, passed by reference.
@@ -211,7 +211,7 @@
 ##### FAI_SetBossMoveInfo
 > * **Description:** Set a boss's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the moveInfo of.
+>   * `npcid`: The ID of the NPC to set the moveInfo of.
 >   * `type`: The moveType to set. Defaults to [FCNPC_MOVE_TYPE_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
 >   * `Float:speed`: The moveSpeed to set. Defaults to [FCNPC_MOVE_SPEED_AUTO](https://github.com/Open-GTO/FCNPC#definitions).
 >   * `bool:useMapAndreas`: The moveUseMapAndreas to set. Defaults to false.
@@ -225,7 +225,7 @@
 ##### FAI_GetBossRangedAttackInfo
 > * **Description:** Get a boss's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the rangedAttackInfo of.
+>   * `npcid`: The ID of the NPC to get the rangedAttackInfo of.
 >   * `&Float:range`: The variable into which to store the rangedAttackRange, passed by reference.
 >   * `&delay`: The variable into which to store the rangedAttackDelay, passed by reference.
 >   * `&bool:setAngle`: The variable into which to store the rangedAttackSetAngle, passed by reference.
@@ -236,7 +236,7 @@
 ##### FAI_SetBossRangedAttackInfo
 > * **Description:** Set a boss's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the rangedAttackInfo of.
+>   * `npcid`: The ID of the NPC to set the rangedAttackInfo of.
 >   * `Float:range`: The rangedAttackRange to set. Defaults to 20.0. If the value is -1, the boss will never move while ranged attacking and will thus ranged attack from any distance.
 >   * `delay`: The rangedAttackDelay to set. Defaults to -1.
 >   * `bool:setAngle`: The rangedAttackSetAngle to set. Defaults to true.
@@ -248,7 +248,7 @@
 ##### FAI_GetBossMeleeAttackInfo
 > * **Description:** Get a boss's meleeAttackRange, meleeAttackDelay and useFightStyle.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the meleeAttackInfo of.
+>   * `npcid`: The ID of the NPC to get the meleeAttackInfo of.
 >   * `&Float:range`: The variable into which to store the meleeAttackRange, passed by reference.
 >   * `&delay`: The variable into which to store the meleeAttackDelay, passed by reference.
 >   * `&bool:useFightStyle`: The variable into which to store the useFightStyle, passed by reference.
@@ -259,7 +259,7 @@
 ##### FAI_SetBossMeleeAttackInfo
 > * **Description:** Set a boss's meleeAttackRange, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the meleeAttackInfo of.
+>   * `npcid`: The ID of the NPC to set the meleeAttackInfo of.
 >   * `Float:range`: The meleeAttackRange to set. Defaults to 1.0. If the value is -1, the boss will never move while melee attacking and will thus melee attack from any distance.
 >   * `delay`: The meleeAttackDelay to set. Defaults to -1.
 >   * `bool:useFightStyle `: The useFightStyle to set. Defaults to false.
@@ -273,7 +273,7 @@
 ##### FAI_GetBossAllowNPCTargets
 > * **Description:** Get a boss's allowNPCTargets.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the allowNPCTargets of.
+>   * `npcid`: The ID of the NPC to get the allowNPCTargets of.
 > * **Return values:**
 >   * `1`: The function executed successfully. AllowNPCTargets is true.
 >   * `0`: The function executed successfully. AllowNPCTargets is false.
@@ -282,7 +282,7 @@
 ##### FAI_SetBossAllowNPCTargets
 > * **Description:** Set wether the boss can target NPC's.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the allowNPCTargets of.
+>   * `npcid`: The ID of the NPC to set the allowNPCTargets of.
 >   * `bool:allowNPCTargets`: True to allow NPC targets, false to do not.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -291,7 +291,7 @@
 ##### FAI_GetBossBehaviour
 > * **Description:** Get a boss's behaviour.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the behaviour of.
+>   * `npcid`: The ID of the NPC to get the behaviour of.
 > * **Return values:**
 >   * `Valid behaviour`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
@@ -299,7 +299,7 @@
 ##### FAI_SetBossBehaviour
 > * **Description:** Set wether the boss will attack on sight, on damage or not at all.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to set the behaviour of.
+>   * `npcid`: The ID of the NPC to set the behaviour of.
 >   * `behaviour`: The [behaviour](./Behaviours) to set.
 > * **Return values:**
 >   * `1`: The function executed successfully.
@@ -308,7 +308,7 @@
 ##### FAI_DestroyBoss
 > * **Description:** Destroys a boss that was created using one of the [FAI_CreateBoss](#fai_createbossfull) functions.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to destroy.
+>   * `npcid`: The ID of the NPC to destroy.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
@@ -322,7 +322,7 @@
 > * **Description:** Checks if a player is valid for a boss.
 > * **Parameters:**
 >   * `playerid`: The ID of the player to check if he is valid for the boss.
->   * `npcid`: The ID of the boss to check the player for.
+>   * `npcid`: The ID of the NPC to check the player for.
 > * **Return values: (bool)**
 >   * `true`: The player is connected, the boss is valid, the player is not equal to the boss's npcid, (the boss is not dead or the boss's displayIfDead is true), (the player is no npc and his interior equals the boss's interior and his world equals the boss's world and his state is not equal to PLAYER_STATE_NONE and his state is not equal to PLAYER_STATE_WASTED and his state is not equal to PLAYER_STATE_SPAWNED and his state is not equal to PLAYER_STATE_SPECTATING and he hasn't got his game paused) or (the player is an npc created with FCNPC and he is valid and he is spawned and he is not dead and his interior equals the boss's interior and his world equals the boss's world).
 >   * `false`: The player is not valid for the boss.
@@ -331,7 +331,7 @@
 > * **Description:** Checks if a player is in the [displayRange](#fai_getbossdisplayrange) of a boss.
 > * **Parameters:**
 >   * `playerid`: The ID of the player to check.
->   * `npcid`: The ID of the boss to check.
+>   * `npcid`: The ID of the NPC to check.
 > * **Return values: (bool)**
 >   * `true`: The player is in the displayRange.
 >   * `false`: The player is not in the displayRange, or the player is not connected or the boss is not valid or the player is not valid for the boss.
@@ -340,7 +340,7 @@
 > * **Description:** Checks if a player is in the [aggroRange](#fai_getbossaggrorange) of a boss.
 > * **Parameters:**
 >   * `playerid`: The ID of the player to check.
->   * `npcid`: The ID of the boss to check.
+>   * `npcid`: The ID of the NPC to check.
 > * **Return values: (bool)**
 >   * `true`: The player is in the aggroRange .
 >   * `false`: The player is not in the aggroRange , or the player is not connected or the boss is not valid or the player is not valid for the boss.
@@ -348,7 +348,7 @@
 ##### FAI_BossHasMeleeWeapons
 > * **Description:** Checks if a boss currently has a [melee weapon](https://wiki.sa-mp.com/wiki/Weapons) equipped.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to check.
+>   * `npcid`: The ID of the NPC to check.
 > * **Return values: (bool)**
 >   * `true`: The boss has a melee weapon equipped.
 >   * `false`: The boss has no melee weapon equipped. Or an invalid npcid was given.
@@ -356,7 +356,7 @@
 ##### FAI_GetBossTextDraw
 > * **Description:** Get one of a boss's TextDraw IDs.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the TextDraw of.
+>   * `npcid`: The ID of the NPC to get the TextDraw of.
 >   * `textdraw`: The TextDraw of the boss.
 > * **Return values: (Text)**
 >   * `Text:Valid TextDraw`: The function executed successfully.
@@ -365,7 +365,7 @@
 ##### FAI_GetBossCurrentHealthPercent
 > * **Description:** Get a boss's currentHealthPercent which is displayed in TextDraw 1. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to get the currentHealthPercent of.
+>   * `npcid`: The ID of the NPC to get the currentHealthPercent of.
 > * **Return values:**
 >   * `Valid percent`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
@@ -373,7 +373,7 @@
 ##### FAI_DamageBoss
 > * **Description:** Damage a boss.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to damage.
+>   * `npcid`: The ID of the NPC to damage.
 >   * `damagerid`: The ID of the player that gets credit for the damage. Can be INVALID_PLAYER_ID.
 >   * `Float:amount`: The amount of damage to be afflicted.
 > * **Return values:**
@@ -384,7 +384,7 @@
 ##### FAI_HealBoss
 > * **Description:** Heal a boss.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to heal.
+>   * `npcid`: The ID of the NPC to heal.
 >   * `healerid`: The ID of the player that gets credit for the healing. Can be INVALID_PLAYER_ID.
 >   * `Float:amount`: The amount of healing to be afflicted.
 > * **Return values:**
@@ -394,7 +394,7 @@
 ##### FAI_IsEncounterStarted
 > * **Description:** Checks if a boss encounter is [started](./Boss-callbacks#fai_onbossencounterstart).
 > * **Parameters:**
->   * `npcid`: The ID of the boss to check the encounter state of.
+>   * `npcid`: The ID of the NPC to check the encounter state of.
 > * **Return values: (bool)**
 >   * `true`: The boss's encounter has started.
 >   * `false`: The boss's encounter has not been started. Or an invalid npcid was given.
@@ -402,7 +402,7 @@
 ##### FAI_StopEncounter
 > * **Description:** Stop an encounter of a boss.
 > * **Parameters:**
->   * `npcid`: The ID of the boss to stop the encounter of.
+>   * `npcid`: The ID of the NPC to stop the encounter of.
 > * **Return values:**
 >   * `1`: The function executed successfully, regardless if the boss's encounter was started or not.
 >   * `0`: An invalid npcid was given.
