@@ -7,7 +7,6 @@ FAI_VERSION                     The current FCNPC A.I. version.
 FAI_INVALID_STRING              " "
 FAI_INVALID_COLOR               -1
 FAI_INVALID_TIMER_ID            -1
-FAI_INVALID_BOSS_ID             -1
 FAI_INVALID_ICON_ID             -1
 FAI_INVALID_SPELL_ID            -1
 FAI_INVALID_CAST_PROGRESS       -1
