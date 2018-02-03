@@ -34,5 +34,5 @@
 > * **Return values:** This callback does not handle returns.
 > * **Notes:**
 >   * Can be called multiple times for different players during the whole encounter.
->   *  A player will lose aggro from an NPC if that player becomes [invalid](./NPC-functions#fai_isvalidforplayer) for the NPC, or if the NPC [streames out](https://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
+>   *  A player will lose aggro from an NPC if that player becomes [invalid](./NPC-functions#fai_isvalidforplayer) for the NPC, or if the NPC [streames out](http://wiki.sa-mp.com/wiki/OnPlayerStreamOut) for that player.
 >   * A player will lose aggro if the NPC: dies, is respawned, is destroyed, out of aggro range when [FAI_SetAggroRange](./NPC-functions#fai_setaggrorange) with `checkForTarget` true is used, or if the target is an NPC when [FAI_SetAllowNPCTargets](./NPC-functions#fai_setallownpctargets) with `checkForTarget` true is used, or if [FAI_SetBehaviour](./NPC-functions#fai_setbehaviour) with `checkForTarget` true is used.
