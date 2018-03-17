@@ -15,7 +15,7 @@ The following defines are only created when they are not defined somewhere else 
 INVALID_COLOR               -1
 INVALID_TIMER_ID            -1
 INVALID_ICON_ID             -1
-strcpy(%0,%1,%2)            strcat((%0[0] = '\0', %0), %2, %1)
+strcpy(%0,%1,%2)            strcat((%0[0] = '\0', %0), %1, %2)
 strclr(%0)                  (%0[0] = '\0')
 strempty(%1)                ((!(%1[0])) || (((%1[0]) == '\1') && (!(%1[1]))))
 ```
