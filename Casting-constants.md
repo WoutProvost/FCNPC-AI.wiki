@@ -1,4 +1,4 @@
-[Home](Home) ▸ [Defines](Defines) ▸ **Casting defines**
+[Home](Home) ▸ [Constants](Constants) ▸ **Casting constants**
 
 ##### FAI_CAST_BAR_SHOW_EXTRA_TIME
 > * **Description:** The amount in ms to continue to show the castbar after the cast has finished. If a new spell is cast while the castbar is shown extra, the castbar will be reset and will show the new values. The cast bar is not shown extra for instant spells.
