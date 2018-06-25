@@ -1,4 +1,4 @@
-[Home](Home) ▸ [Defines](Defines) ▸ **Spell defines**
+[Home](Home) ▸ [Constants](Constants) ▸ **Spell constants**
 
 ##### FAI_MAX_SPELLS
 > * **Description:** The maximum amount of spells your server will use.
