@@ -9,7 +9,7 @@
 >   * `INVALID_PLAYER_ID`: The function failed to execute. [FCNPC_Create](https://github.com/Open-GTO/FCNPC#natives) failed.
 > * **Notes:** The other settings have the following default values: 
 >   * `fullName[]`: `""`, which is an empty string. See [FAI_SetFullName](#fai_setfullname).
->   * `iconid`: [INVALID_ICON_ID](./Critical-defines). See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
+>   * `iconid`: [INVALID_ICON_ID](./Critical-constants). See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
 >   * `iconMarker`: 23 which is the [Skull/Loco](http://wiki.sa-mp.com/wiki/MapIcons) markerid. See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
 >   * `iconColor`: [0xff0000ff](https://www.webpagefx.com/web-design/color-picker/FF0000). See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
 >   * `iconStyle`: [MAPICON_LOCAL](http://wiki.sa-mp.com/wiki/MapIconStyle). See [FAI_SetMapiconInfo](#fai_setmapiconinfo).
@@ -38,7 +38,7 @@
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the fullName of.
 >   * `name[]`: An array into which to store the fullName, passed by reference.
->   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_FULL_NAME](./NPC-defines#fai_max_full_name).
+>   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_FULL_NAME](./NPC-constants#fai_max_full_name).
 > * **Return values:**
 >   * `FullName length`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
@@ -47,7 +47,7 @@
 > * **Description:** Set an NPC's fullName which is displayed in TextDraw 3.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the fullName of.
->   * `name[]`: The name to set. Max length is [FAI_MAX_FULL_NAME](./NPC-defines#fai_max_full_name). If `""` (an empty string) is given, this will be set to be the same as the playername.
+>   * `name[]`: The name to set. Max length is [FAI_MAX_FULL_NAME](./NPC-constants#fai_max_full_name). If `""` (an empty string) is given, this will be set to be the same as the playername.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
@@ -65,10 +65,10 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 
 ##### FAI_SetMapiconInfo
-> * **Description:** Set an NPC's iconid, iconMarker, iconColor and iconStyle which will display on the map at the NPCs position. See [SetPlayerMapIcon](http://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [INVALID_ICON_ID](./Critical-defines) is used, no mapicon will display and the other values will be ignored.
+> * **Description:** Set an NPC's iconid, iconMarker, iconColor and iconStyle which will display on the map at the NPCs position. See [SetPlayerMapIcon](http://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [INVALID_ICON_ID](./Critical-constants) is used, no mapicon will display and the other values will be ignored.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the mapiconInfo of.
->   * `iconid`: The iconid to set. Defaults to [INVALID_ICON_ID](./Critical-defines).
+>   * `iconid`: The iconid to set. Defaults to [INVALID_ICON_ID](./Critical-constants).
 >   * `iconMarker`: The iconMarker to set. Defaults to 23 which is the [Skull/Loco](http://wiki.sa-mp.com/wiki/MapIcons) markerid.
 >   * `iconColor`: The iconColor to set. Defaults to [0xff0000ff](https://www.webpagefx.com/web-design/color-picker/FF0000).
 >   * `iconStyle`: The iconStyle to set. Defaults to [MAPICON_LOCAL](http://wiki.sa-mp.com/wiki/MapIconStyle).
@@ -360,7 +360,7 @@
 >   * `textdraw`: The TextDraw of the NPC.
 > * **Return values: (Text)**
 >   * `Text:Valid TextDraw`: The function executed successfully.
->   * `Text:INVALID_TEXT_DRAW`: The function failed to execute. An invalid npcid was given, or a textdraw < 0 was given, or a textdraw > = [FAI_MAX_TEXTDRAWS](./Critical-defines) was given.
+>   * `Text:INVALID_TEXT_DRAW`: The function failed to execute. An invalid npcid was given, or a textdraw < 0 was given, or a textdraw > = [FAI_MAX_TEXTDRAWS](./Critical-constants) was given.
 
 ##### FAI_GetCurrentHealthPercent
 > * **Description:** Get an NPC's currentHealthPercent which is displayed in TextDraw 1. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
