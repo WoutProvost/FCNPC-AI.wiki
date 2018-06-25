@@ -6,7 +6,7 @@
 >   * `name[]`: See [FAI_SetSpellName](#fai_setspellname).
 > * **Return values:**
 >   * `Valid spellid`: The function executed successfully.
->   * `FAI_INVALID_SPELL_ID`: The function failed to execute. [FAI_MAX_SPELLS](./Spell-defines#fai_max_spells) limit was reached before.
+>   * `FAI_INVALID_SPELL_ID`: The function failed to execute. [FAI_MAX_SPELLS](./Spell-constants#fai_max_spells) limit was reached before.
 > * **Notes:** The other settings have the following default values:
 >   * `castTime`: 2000. See [FAI_SetSpellCastTime](#fai_setspellcasttime) with `keepCastPercent` false.
 >   * `Float:amount`: 0.0. See [FAI_SetSpellAmount](#fai_setspellamount).
@@ -23,7 +23,7 @@
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the name of.
 >   * `name[]`: An array into which to store the name, passed by reference.
->   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_SPELL_NAME](./Spell-defines#fai_max_spell_name).
+>   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_SPELL_NAME](./Spell-constants#fai_max_spell_name).
 > * **Return values:**
 >   * `Name length`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid spellid was given.
@@ -32,7 +32,7 @@
 > * **Description:** Set a spell's name which is displayed in a TextDraw 6.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the name of.
->   * `name[]`: The name to set. Max length is [FAI_MAX_SPELL_NAME](./Spell-defines#fai_max_spell_name).
+>   * `name[]`: The name to set. Max length is [FAI_MAX_SPELL_NAME](./Spell-constants#fai_max_spell_name).
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given, or the given name was `""` (an empty string).
@@ -55,7 +55,7 @@
 >      * `true`: This will update any NPC that is casting this spell his castProgress as well so that the NPC keeps the same cast percentage. For example: castTime 500, castProgress 200, percent is 0.4 &#10132; castTime set to 1000, castProgress will change to 400, percent is still 0.4.
 >      * `false`:
 >        1. `Value >  castProgress`: This will not change the NPC's castProgress. For example: castTime 500, castProgress 200, percent is 0.4 &#10132; castTime set to 1000, castProgress is still 200, percent is now 0.2.
->        2. `Value <= castProgress`: This will as well lower the NPC's castProgress to be equal to the value given, because an NPC can't have more castProgress than castTime. For example: castTime 500, castProgress 200, percent is 0.4 &#10132; castTime set to 150, castProgress will change to 150, percent is now 1.0. [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./Casting-defines#fai_cast_bar_show_extra_time) (if showExtraTime >  0), except if `castTime` was 0 (instant).
+>        2. `Value <= castProgress`: This will as well lower the NPC's castProgress to be equal to the value given, because an NPC can't have more castProgress than castTime. For example: castTime 500, castProgress 200, percent is 0.4 &#10132; castTime set to 150, castProgress will change to 150, percent is now 1.0. [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./Casting-constants#fai_cast_bar_show_extra_time) (if showExtraTime >  0), except if `castTime` was 0 (instant).
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
@@ -193,7 +193,7 @@
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the info of.
 >   * `info[]`: An array into which to store the info, passed by reference.
->   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_SPELL_INFO](./Spell-defines#fai_max_spell_info).
+>   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_SPELL_INFO](./Spell-constants#fai_max_spell_info).
 > * **Return values:**
 >   * `Info length`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid spellid was given.
@@ -202,7 +202,7 @@
 > * **Description:** Set a spell's info.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the info of.
->   * `info[]`: The info to set. Max length is [FAI_MAX_SPELL_INFO](./Spell-defines#fai_max_spell_info). If `""` (an empty string) is given, the system will generate a spellInfo based on the other spell settings.
+>   * `info[]`: The info to set. Max length is [FAI_MAX_SPELL_INFO](./Spell-constants#fai_max_spell_info). If `""` (an empty string) is given, the system will generate a spellInfo based on the other spell settings.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
@@ -226,14 +226,14 @@
 >   * `spellid`: The ID of the spell to check.
 > * **Return values: (bool)**
 >   * `true`: The spell is created.
->   * `false`: The spell is not created, or a spellid < 0 was given, or a spellid > = [FAI_MAX_SPELLS](./Spell-defines#fai_max_spells) was given.
+>   * `false`: The spell is not created, or a spellid < 0 was given, or a spellid > = [FAI_MAX_SPELLS](./Spell-constants#fai_max_spells) was given.
 
 ##### FAI_SpellToString
 > * **Description:** Get a spell's name + info.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the name + info of.
 >   * `string[]`: An array into which to store the name + info, passed by reference.
->   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_SPELL_NAME + FAI_MAX_SPELL_INFO + 15](./Spell-defines#fai_max_spell_info).
+>   * `len`: The length of the string that should be stored. Recommended to be [FAI_MAX_SPELL_NAME + FAI_MAX_SPELL_INFO + 15](./Spell-constants#fai_max_spell_info).
 >   * `bool:allowDefaultColors`: Should the string be colored with the system default colors? Defaults to true. The spell name will have color [0xffffffff](https://www.webpagefx.com/web-design/color-picker/ffffff) and the spell info will have color [0xffd517ff](https://www.webpagefx.com/web-design/color-picker/ffd517).
 > * **Return values:**
 >   * `String length`: The function executed successfully.
