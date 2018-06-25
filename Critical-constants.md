@@ -1,6 +1,6 @@
-[Home](Home) ▸ [Defines](Defines) ▸ **Critical defines**
+[Home](Home) ▸ [Constants](Constants) ▸ **Critical constants**
 
-Don't try to change the following defines. If you do, you might break the include.
+Don't try to change the following constants. If you do, you might break the include.
 
 ```Pawn
 FAI_VERSION                     The current FCNPC-A.I. version.
@@ -9,7 +9,7 @@ FAI_INVALID_CAST_PROGRESS       -1
 FAI_MAX_TEXTDRAWS               8
 ```
 
-The following defines are only created when they are not defined somewhere else before. In other words, they are wrapped in `#if !defined` and `#endif`. They are not prefixed with `FAI_` because they are general functions that are used a lot in other scripts.
+The following constantsare only created when they are not defined somewhere else before. In other words, they are wrapped in `#if !defined` and `#endif`. They are not prefixed with `FAI_` because they are general functions that are used a lot in other scripts.
 
 ```Pawn
 INVALID_COLOR               -1
