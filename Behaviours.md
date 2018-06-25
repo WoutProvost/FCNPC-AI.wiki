@@ -1,4 +1,4 @@
-[Home](Home) ▸ [Defines](Defines) ▸ **Behaviours**
+[Home](Home) ▸ [Constants](Constants) ▸ **Behaviours**
 
 ##### FAI__BEHAVIOUR_FRIENDLY
 > * **Description:** The NPC will never attack, not even when damaged.
