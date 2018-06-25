@@ -9,7 +9,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or an invalid spellid was given, or the NPC is dead, or the NPC is casting already, or the player is not connected (except INVALID_PLAYER_ID).
-> * **Notes:** The spell will not be replaced when another spell is currently being cast. Use [FAI_StopCasting](#fai_stopcasting) first or [FAI_SetCastingSpell](#fai_setcastingspell) instead. The spell will be replaced when the cast bar is still shown for the [additional time](./Casting-defines#fai_cast_bar_show_extra_time).
+> * **Notes:** The spell will not be replaced when another spell is currently being cast. Use [FAI_StopCasting](#fai_stopcasting) first or [FAI_SetCastingSpell](#fai_setcastingspell) instead. The spell will be replaced when the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time).
 
 ##### FAI_GetCastingSpell
 > * **Description:** Get an NPC's casting spell.
@@ -28,7 +28,7 @@
 >      * `true`: This will update the NPC's castProgress as well so that the NPC keeps the same cast percentage. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 1000, castProgress will change to 400, percent is still 0.4.
 >      * `false`:
 >        1. `CastTime spell2 >  castProgress`: This will not change the NPC's castProgress. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 1000, castProgress is still 200, percent is now 0.2.
->        2. `CastTime spell2 <= castProgress`: This will as well lower the NPC's castProgress to be equal to the [castTime](./Spell-functions#fai_setspellcasttime) of the new spell, because an NPC can't have more castProgress than castTime. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 150, castProgress will change to 150, percent is now 1.0. [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./Casting-defines#fai_cast_bar_show_extra_time) (if showExtraTime >  0), except if the castTime of the new spell was 0 (instant).
+>        2. `CastTime spell2 <= castProgress`: This will as well lower the NPC's castProgress to be equal to the [castTime](./Spell-functions#fai_setspellcasttime) of the new spell, because an NPC can't have more castProgress than castTime. For example: castTime spell1 500, castProgress 200, percent is 0.4 &#10132; castTime spell2 150, castProgress will change to 150, percent is now 1.0. [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./Casting-constants#fai_cast_bar_show_extra_time) (if showExtraTime >  0), except if the castTime of the new spell was 0 (instant).
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or an invalid spellid was given, or the NPC is
@@ -48,7 +48,7 @@ dead, or the NPC is not casting.
 >   * `npcid`: The ID of the NPC to set the castProgress of.
 >   * `progress`: The castProgress to set. If a value < 0 was given, it will be reset to 0.
 >      * `Value < castTime`: The castProgress will be set to the given value.
->      * `Value > = castTime`: The castProgress will be set to the [castTime](./Spell-functions#fai_setspellcasttime), because an NPC can't have more castProgress than castTime. For example: castTime 500, castProgress 200 &#10132; castProgress set to 550, castProgress will change to 500. [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./Casting-defines#fai_cast_bar_show_extra_time) (if showExtraTime >  0), except if `castTime` was 0 (instant).
+>      * `Value > = castTime`: The castProgress will be set to the [castTime](./Spell-functions#fai_setspellcasttime), because an NPC can't have more castProgress than castTime. For example: castTime 500, castProgress 200 &#10132; castProgress set to 550, castProgress will change to 500. [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) gets called immediately with `castComplete` true. Cast bar starts [showing extra](./Casting-constants#fai_cast_bar_show_extra_time) (if showExtraTime >  0), except if `castTime` was 0 (instant).
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or the NPC is dead, or the NPC is not casting.
@@ -80,21 +80,21 @@ dead, or the NPC is not casting.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the casting extra progress of.
 > * **Return values:**
->   * `Valid extra progress`: The function executed successfully. The cast bar is being shown for the [additional time](./Casting-defines#fai_cast_bar_show_extra_time).
+>   * `Valid extra progress`: The function executed successfully. The cast bar is being shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time).
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the cast bar was not being shown for the additional time (this includes when the NPC is still casting).
 
 ##### FAI_SetCastingExtraProgress
-> * **Description:** Change an NPC's casting extra progress of a spell that is still showing for the [additional time](./Casting-defines#fai_cast_bar_show_extra_time).
+> * **Description:** Change an NPC's casting extra progress of a spell that is still showing for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time).
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the casting extra progress of.
 >   * `progress`: The casting extra progress to set. If a value < 0 was given, it will be reset to 0.
 >      * `Value < FAI_CAST_BAR_SHOW_EXTRA_TIME`: The casting extra progress will be set to the given value.
->      * `Value > = FAI_CAST_BAR_SHOW_EXTRA_TIME`: The casting extra progress will be set to [FAI_CAST_BAR_SHOW_EXTRA_TIME](./Casting-defines#fai_cast_bar_show_extra_time), because an NPC can't have more casting extra progress than FAI_CAST_BAR_SHOW_EXTRA_TIME. For example: showExtraTime 500, showExtraProgress 200 &#10132; showExtraProgress set to 550, showExtraProgress will change to 500. The cast bar will disappear immediately.
+>      * `Value > = FAI_CAST_BAR_SHOW_EXTRA_TIME`: The casting extra progress will be set to [FAI_CAST_BAR_SHOW_EXTRA_TIME](./Casting-constants#fai_cast_bar_show_extra_time), because an NPC can't have more casting extra progress than FAI_CAST_BAR_SHOW_EXTRA_TIME. For example: showExtraTime 500, showExtraProgress 200 &#10132; showExtraProgress set to 550, showExtraProgress will change to 500. The cast bar will disappear immediately.
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or the NPC is dead, or the cast bar was not being shown for the additional time (this includes when the NPC is still casting).
 > * **Notes:**
->   * The castbar is shown a bit longer after the cast has finished. This can be changed by defining [FAI_CAST_BAR_SHOW_EXTRA_TIME](./Casting-defines#fai_cast_bar_show_extra_time) as 0.
+>   * The castbar is shown a bit longer after the cast has finished. This can be changed by defining [FAI_CAST_BAR_SHOW_EXTRA_TIME](./Casting-constants#fai_cast_bar_show_extra_time) as 0.
 >   * Instant spells don't show the cast bar for an additional time, regardless of the value of FAI_CAST_BAR_SHOW_EXTRA_TIME.
 
 ##### FAI_StopAllesCasting
@@ -137,8 +137,8 @@ dead, or the NPC is not casting.
 >   * `true`: The NPC is casting.
 >   * `false`: An invalid npcid was given, or an invalid spellid was given, or the NPC is not casting.
 > * **Notes:**
->   * When the NPC has finished casting, but the cast bar is still shown for the [additional time](./Casting-defines#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsCastBarExtra](#fai_iscastbarextra) instead.
->   * If the cast bar is still shown for the [additional time](./Casting-defines#fai_cast_bar_show_extra_time), the NPC isn't casting anymore!
+>   * When the NPC has finished casting, but the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsCastBarExtra](#fai_iscastbarextra) instead.
+>   * If the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), the NPC isn't casting anymore!
 
 ##### FAI_IsCastingSpell
 > * **Description:** Checks if an NPC is casting a particular spell.
@@ -148,10 +148,10 @@ dead, or the NPC is not casting.
 > * **Return values: (bool)**
 >   * `true`: The NPC is casting the given spell.
 >   * `false`: An invalid npcid was given, or an invalid spellid was given, or the NPC is not casting, or the given spell is not the spell that is being cast.
-> * **Notes:** When the NPC has finished casting, but the cast bar is still shown for the [additional time](./Casting-defines#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsCastBarExtraForSpell](#fai_iscastbarextraforspell) instead.
+> * **Notes:** When the NPC has finished casting, but the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsCastBarExtraForSpell](#fai_iscastbarextraforspell) instead.
 
 ##### FAI_IsCastBarExtra
-> * **Description:** Checks if an NPC is showing the cast bar for the [additional time](./Casting-defines#fai_cast_bar_show_extra_time), regardless of the spell shown.
+> * **Description:** Checks if an NPC is showing the cast bar for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), regardless of the spell shown.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to check.
 > * **Return values: (bool)**
@@ -160,7 +160,7 @@ dead, or the NPC is not casting.
 > * **Notes:** When the NPC is casting, this function will return false! Use [FAI_IsCasting](#fai_iscasting) instead.
 
 ##### FAI_IsCastBarExtraForSpell
-> * **Description:** Checks if an NPC is showing the cast bar for the [additional time](./Casting-defines#fai_cast_bar_show_extra_time) and the spell shown is a particular spell.
+> * **Description:** Checks if an NPC is showing the cast bar for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time) and the spell shown is a particular spell.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to check.
 >   * `spellid`: The ID of the spell to check.
