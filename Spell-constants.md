@@ -9,8 +9,3 @@
 > * **Description:** The maximum amount of characters a spell name can be.
 > * **Possible values:** Any valid [textdraw string length](http://wiki.sa-mp.com/wiki/Limits).
 > * **Default:** 30
-
-##### FAI_MAX_SPELL_INFO
-> * **Description:** The maximum amount of characters a spell info can be.
-> * **Possible values:** Any valid [text output size](http://wiki.sa-mp.com/wiki/Limits).
-> * **Default:** 144
