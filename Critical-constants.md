@@ -8,7 +8,7 @@ Don't try to change the following constants. If you do, you might break the incl
 #define FAI_INVALID_CAST_PROGRESS       -1
 #define FAI_MAX_TEXTDRAWS               8
 
-#undef FCNPC_DISABLE_VERSION_CHECK
+#undef FAI_DISABLE_VERSION_CHECK
 ```
 
 ##### FAI_DISABLE_VERSION_CHECK
