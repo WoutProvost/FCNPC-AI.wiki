@@ -16,6 +16,3 @@ The latest version can be found on the [releases page](../releases).
 * Put the `FAI.inc` file in the `pawno/include` folder.
 * Put `#include <FAI>` in the filterscript/gamemode you want to use the include in.
 * Any [redefinitions](./Constants) should be put before `#include <FAI>`.
-
-## Notes
-All setters update the functionality without the need of recreating the NPC/spell or waiting for the update timer to tick. The change gets executed immediately and any functionality that uses the feature gets updated automatically. The update time is the default value of [FCNPC_SetUpdateRate](https://github.com/ziggi/FCNPC/wiki/Natives#fcnpc_setupdateraterate). It does the following things: show or hide textdraws, show or hide mapicon, increase NPC cast progress, increase NPC show castbar extra progress, set or unset NPC target, NPC attack or stop attacking target, NPC move or stop moving to target.
