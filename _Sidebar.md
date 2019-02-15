@@ -12,5 +12,5 @@
 * [Callbacks](./Callbacks)
   * [NPC callbacks](./NPC-callbacks)
   * [Casting callbacks](./Casting-callbacks)
-* [Systems](./System)
+* [Systems](./Systems)
   * [Threat](./Threat)
