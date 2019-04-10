@@ -18,7 +18,7 @@ The following constants are only created when they are not defined somewhere els
 
 ```Pawn
 #define INVALID_TIMER_ID            -1
-#define INVALID_ICON_ID             -1
+#define INVALID_MAPICON_ID          -1
 #define strcpy(%0,%1,%2)            strcat((%0[0] = '\0', %0), %1, %2)
 #define strclr(%0)                  (%0[0] = '\0')
 #define strempty(%1)                ((!(%1[0])) || (((%1[0]) == '\1') && (!(%1[1]))))
