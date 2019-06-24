@@ -7,8 +7,6 @@ Don't try to change the following constants. If you do, you might break the incl
 #define FAI_INVALID_SPELL_ID            -1
 #define FAI_INVALID_CAST_PROGRESS       -1
 #define FAI_MAX_TEXTDRAWS               8
-
-#undef FAI_DISABLE_VERSION_CHECK
 ```
 
 The following constants are only created when they are not defined somewhere else before. In other words, they are wrapped in `#if !defined` and `#endif`. They are not prefixed with `FAI_` because they are general functions that are used a lot in other scripts.
