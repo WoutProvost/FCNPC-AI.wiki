@@ -4,6 +4,7 @@
 > * **Description:** The maximum amount of spells your server will use.
 > * **Possible values:** Any valid [array](http://wiki.sa-mp.com/wiki/Scripting_Basics#Arrays) size.
 > * **Default:** 20
+***
 
 ##### FAI_MAX_SPELL_NAME
 > * **Description:** The maximum amount of characters a spell name can be.
