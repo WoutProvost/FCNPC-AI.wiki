@@ -7,8 +7,8 @@ Questions can be asked in the [forum thread](http://forum.sa-mp.com/showthread.p
 
 ## Requirements
 * A [samp version](http://www.sa-mp.com/download.php) which is compatible with the latest FCNPC version.
-* The latest working version of [FCNPC](http://forum.sa-mp.com/showthread.php?t=428066).
-* Optionally, [MapAndreas v1.2.1](http://forum.sa-mp.com/showthread.php?t=275492).
+* The latest working version of [FCNPC](https://github.com/ziggi/FCNPC).
+* Optionally, [MapAndreas v1.2.1](https://github.com/Southclaws/samp-plugin-mapandreas).
 
 ## Download
 The latest version can be found on the [releases page](../releases).
