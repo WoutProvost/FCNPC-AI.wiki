@@ -32,6 +32,7 @@
 >   * `bool:meleeAttackUseFightStyle`: false. See [FAI_SetMeleeAttackInfo](#fai_setmeleeattackinfo).
 >   * `bool:allowNPCTargets`: true. See [FAI_SetAllowNPCTargets](#fai_setallownpctargets) false.
 >   * `behaviour`: [FAI_BEHAVIOUR_NEUTRAL](./Behaviours#fai_behaviour_neutral). See [FAI_SetBehaviour](#fai_setbehaviour) false.
+***
 
 ##### FAI_GetFullName
 > * **Description:** Get an NPC's fullName.
@@ -42,6 +43,7 @@
 > * **Return values:**
 >   * `FullName length`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetFullName
 > * **Description:** Set an NPC's fullName which is displayed in TextDraw 3.
@@ -51,6 +53,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_GetMapiconInfo
 > * **Description:** Get an NPC's iconid, iconMarker, iconColor and iconStyle.
@@ -63,6 +66,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetMapiconInfo
 > * **Description:** Set an NPC's iconid, iconMarker, iconColor and iconStyle which will display on the map at the NPCs position. See [SetPlayerMapIcon](http://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [INVALID_ICON_ID](./Critical-constants) is used, no mapicon will display and the other values will be ignored.
@@ -75,6 +79,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_GetMaxHealth
 > * **Description:** Get an NPC's maxHealth.
@@ -84,6 +89,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetMaxHealth
 > * **Description:** Set an NPC's maxHealth.
@@ -94,6 +100,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
 > * **Notes:** When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
+***
 
 ##### FAI_GetDisplayRange
 > * **Description:** Get an NPC's displayRange.
@@ -103,6 +110,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetDisplayRange
 > * **Description:** Set the range at which the NPC's TextDraws should appear for a player.
@@ -117,6 +125,7 @@
 >   * If the player is in the displayRange of more than 1 NPC, only the closest NPC will show for that player.
 >   * All NPC/spell textdraws are hidden for a player if that player dies.
 >   * If you don't want to show an NPC's textdraws at all, set that NPC's displayRange to 0.0.
+***
 
 ##### FAI_GetAggroRange
 > * **Description:** Get an NPC's aggroRange.
@@ -126,6 +135,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetAggroRange
 > * **Description:** Set the range at which a player [aggros](./NPC-callbacks#fai_onplayergetaggro) the NPC.
@@ -138,6 +148,7 @@
 > * **Notes:**
 >   * Setting the aggro has no effect if the NPC's [behaviour](#fai_setbehaviour) is FRIENDLY, so if you don't want an NPC to aggro anyone at all, set that NPC's behaviour to FRIENDLY.
 >   * The aggroRange is different from the [ranged](#fai_setrangedattackinfo) and [melee](#fai_setmeleeattackinfo) attack ranges.
+***
 
 ##### FAI_GetDisplayIfDead
 > * **Description:** Get an NPC's displayIfDead.
@@ -147,6 +158,7 @@
 >   * `1`: The function executed successfully. DisplayIfDead is true.
 >   * `0`: The function executed successfully. DisplayIfDead is false.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetDisplayIfDead
 > * **Description:** Set wether the NPC's TextDraws and mapicon should keep being shown to players when the NPC is dead.
@@ -157,6 +169,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
 > * **Notes:** Setting this option to true has no effect if the NPC's [displayRange](#fai_getdisplayrange) is 0.
+***
 
 ##### FAI_GetCurrentHealth
 > * **Description:** Get an NPC's currentHealth.
@@ -166,6 +179,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetCurrentHealth
 > * **Description:** Set an NPC's currentHealth which is displayed in TextDraw 2 and represented by the TextDraw 0 health bar.
@@ -176,6 +190,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
 > * **Notes:** When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
+***
 
 ##### FAI_GetTarget
 > * **Description:** Get an NPC's target.
@@ -185,6 +200,7 @@
 >   * `Valid playerid`: The function executed successfully. The NPC has a target.
 >   * `INVALID_PLAYER_ID`: The function executed successfully. The NPC has no target.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetTarget
 > * **Description:** Set NPC's target which he will move to and attack.
@@ -194,6 +210,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or old target was equal to the new target, or the player was invalid for the NPC, or the player was not streamed in for the NPC.
+***
 
 ##### FAI_GetMoveInfo
 > * **Description:** Get an NPC's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle.
@@ -207,6 +224,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetMoveInfo
 > * **Description:** Set an NPC's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
@@ -221,6 +239,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
 > * **Notes:** If `useMapAndreas` is true, MapAndreas must be initialized with [MapAndreas_Init](http://forum.sa-mp.com/showthread.php?t=275492) and the plugin address must be passed to FCNPC with [FCNPC_InitMapAndreas](https://github.com/ziggi/FCNPC) to take effect.
+***
 
 ##### FAI_GetRangedAttackInfo
 > * **Description:** Get an NPC's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle.
@@ -232,6 +251,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetRangedAttackInfo
 > * **Description:** Set an NPC's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
@@ -244,6 +264,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
 > * **Notes:** The rangedAttackRange is different from the [aggro](#fai_setaggrorange) range.
+***
 
 ##### FAI_GetMeleeAttackInfo
 > * **Description:** Get an NPC's meleeAttackRange, meleeAttackDelay and useFightStyle.
@@ -255,6 +276,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetMeleeAttackInfo
 > * **Description:** Set an NPC's meleeAttackRange, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
@@ -269,6 +291,7 @@
 > * **Notes:**
 >   * If the NPC should attack with the equipped melee weapon instead of with his fists, set `useFightStyle` to false. If the NPC should attack with his fists, regardless if he has a melee weapon equipped, set `useFightStyle` to true.
 >   * The meleeAttackRange is different from the [aggro](#fai_setaggrorange) range.
+***
 
 ##### FAI_GetAllowNPCTargets
 > * **Description:** Get an NPC's allowNPCTargets.
@@ -278,6 +301,7 @@
 >   * `1`: The function executed successfully. AllowNPCTargets is true.
 >   * `0`: The function executed successfully. AllowNPCTargets is false.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetAllowNPCTargets
 > * **Description:** Set wether the NPC can target NPC's.
@@ -287,6 +311,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_GetBehaviour
 > * **Description:** Get an NPC's behaviour.
@@ -295,6 +320,7 @@
 > * **Return values:**
 >   * `Valid behaviour`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_SetBehaviour
 > * **Description:** Set wether the NPC will attack on sight, on damage or not at all.
@@ -304,6 +330,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or an invalid behaviour was given.
+***
 
 ##### FAI_DestroyNPC
 > * **Description:** Destroys an NPC that was created using one of the [FAI_Create](#fai_create) functions.
@@ -312,11 +339,13 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_DestroyAll
 > * **Description:** Destroys all NPCs that were created using one of the [FAI_Create](#fai_create) functions. This function gets executed automatically when [OnFilterScriptExit](http://wiki.sa-mp.com/wiki/OnFilterScriptExit) is called, if the include is included in a filterscript, or when [OnGameModeExit](http://wiki.sa-mp.com/wiki/OnGameModeExit) is called, if the include is included in a gamemode.
 > * **Parameters:** This function has no parameters.
 > * **Return values:** This function always returns 1.
+***
 
 ##### FAI_IsValidForPlayer
 > * **Description:** Checks if a player is valid for an NPC.
@@ -326,6 +355,7 @@
 > * **Return values: (bool)**
 >   * `true`: The player is connected, the NPC is valid, the player is not equal to the NPC's npcid, (the NPC is not dead or the NPC's displayIfDead is true), (the player is no npc and his interior equals the NPC's interior and his world equals the NPC's world and his state is not equal to PLAYER_STATE_NONE and his state is not equal to PLAYER_STATE_WASTED and his state is not equal to PLAYER_STATE_SPAWNED and his state is not equal to PLAYER_STATE_SPECTATING and he hasn't got his game paused) or (the player is an npc created with FCNPC and he is valid and he is spawned and he is not dead and his interior equals the NPC's interior and his world equals the NPC's world).
 >   * `false`: The player is not valid for the NPC.
+***
 
 ##### FAI_IsPlayerInDisplayRange
 > * **Description:** Checks if a player is in the [displayRange](#fai_getdisplayrange) of an NPC.
@@ -335,6 +365,7 @@
 > * **Return values: (bool)**
 >   * `true`: The player is in the displayRange.
 >   * `false`: The player is not in the displayRange, or the player is not connected or the NPC is not valid or the player is not valid for the NPC.
+***
 
 ##### FAI_IsPlayerInAggroRange
 > * **Description:** Checks if a player is in the [aggroRange](#fai_getaggrorange) of an NPC.
@@ -344,6 +375,7 @@
 > * **Return values: (bool)**
 >   * `true`: The player is in the aggroRange .
 >   * `false`: The player is not in the aggroRange , or the player is not connected or the NPC is not valid or the player is not valid for the NPC.
+***
 
 ##### FAI_HasMeleeWeapons
 > * **Description:** Checks if an NPC currently has a [melee weapon](http://wiki.sa-mp.com/wiki/Weapons) equipped.
@@ -352,6 +384,7 @@
 > * **Return values: (bool)**
 >   * `true`: The NPC has a melee weapon equipped.
 >   * `false`: The NPC has no melee weapon equipped. Or an invalid npcid was given.
+***
 
 ##### FAI_GetTextDraw
 > * **Description:** Get one of an NPC's TextDraw IDs.
@@ -361,6 +394,7 @@
 > * **Return values: (Text)**
 >   * `Text:Valid TextDraw`: The function executed successfully.
 >   * `Text:INVALID_TEXT_DRAW`: The function failed to execute. An invalid npcid was given, or a textdraw < 0 was given, or a textdraw > = [FAI_MAX_TEXTDRAWS](./Critical-constants) was given.
+***
 
 ##### FAI_GetCurrentHealthPercent
 > * **Description:** Get an NPC's currentHealthPercent which is displayed in TextDraw 1. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
@@ -369,6 +403,7 @@
 > * **Return values:**
 >   * `Valid percent`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid npcid was given.
+***
 
 ##### FAI_Damage
 > * **Description:** Damage an NPC.
@@ -380,6 +415,7 @@
 >   * `1`: The NPC died because of the damage.
 >   * `0`: The NPC didn't die, or the NPC is not valid, or the damagerid is not connected, or the NPC is already dead, or the players's interior doesn't equal the NPC's interior.
 > * **Notes:** Internally, there will be checked if the NPC's interior is equal to the players's interior, because the NPC is visible and thus damagable in other interiors.
+***
 
 ##### FAI_Heal
 > * **Description:** Heal an NPC.
@@ -390,6 +426,7 @@
 > * **Return values:**
 >   * `1`: The NPC healed fully because of the healing.
 >   * `0`: The NPC didn't heal fully, or the NPC is not valid, or the healerid is not connected, or the NPC is dead.
+***
 
 ##### FAI_IsEncounterStarted
 > * **Description:** Checks if an NPC encounter is [started](./NPC-callbacks#fai_onencounterstart).
@@ -398,6 +435,7 @@
 > * **Return values: (bool)**
 >   * `true`: The NPC's encounter has started.
 >   * `false`: The NPC's encounter has not been started. Or an invalid npcid was given.
+***
 
 ##### FAI_StopEncounter
 > * **Description:** Stop an encounter of an NPC.
