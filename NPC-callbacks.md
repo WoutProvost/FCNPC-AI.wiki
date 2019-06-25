@@ -8,6 +8,7 @@
 >   * `firstTarget`: The ID of the player that took aggro from the idle NPC.
 > * **Return values:** This callback does not handle returns.
 > * **Notes:** Called once during the whole encounter, which is at the start of the encounter.
+***
 
 ##### <a name="fai_onencounterstop">FAI_OnEncounterStop`(npcid, bool:reasonDeath, lastTarget)`</a>
 > * **Description:** This callback is called when no valid players are available for the NPC after the encounter started.
@@ -17,6 +18,7 @@
 >   * `lastTarget`: The ID of the last player that had aggro from the NPC.
 > * **Return values:** This callback does not handle returns.
 > * **Notes:** Called once during the whole encounter, which is at the end of the encounter.
+***
 
 ##### <a name="fai_onplayergetaggro">FAI_OnPlayerGetAggro`(playerid, npcid)`</a>
 > * **Description:** This callback is called when a player gets aggro from an NPC.
@@ -25,6 +27,7 @@
 >   * `npcid`: The ID of the NPC that the player aggroed.
 > * **Return values:** This callback does not handle returns.
 > * **Notes:** Can be called multiple times for different players during the whole encounter.
+***
 
 ##### <a name="fai_onplayerloseaggro">FAI_OnPlayerLoseAggro`(playerid, npcid)`</a>
 > * **Description:** This callback is called when a player loses aggro from an NPC.
