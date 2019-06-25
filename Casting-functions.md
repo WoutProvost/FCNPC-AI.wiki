@@ -10,6 +10,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or an invalid spellid was given, or the NPC is dead, or the NPC is casting already, or the player is not connected (except INVALID_PLAYER_ID).
 > * **Notes:** The spell will not be replaced when another spell is currently being cast. Use [FAI_StopCasting](#fai_stopcasting) first or [FAI_SetCastingSpell](#fai_setcastingspell) instead. The spell will be replaced when the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time).
+***
 
 ##### FAI_GetCastingSpell
 > * **Description:** Get an NPC's casting spell.
@@ -18,6 +19,7 @@
 > * **Return values:**
 >   * `Valid spellid`: The function executed successfully. A spell is being cast.
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the NPC wasn't casting.
+***
 
 ##### FAI_SetCastingSpell
 > * **Description:** Replace a NPC's spell he is casting, with another spell. The [casting target](#fai_getcastingtarget) doesn't change.
@@ -33,6 +35,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or an invalid spellid was given, or the NPC is
 dead, or the NPC is not casting.
+***
 
 ##### FAI_GetCastingProgress
 > * **Description:** Get a NPC's casting progress.
@@ -41,6 +44,7 @@ dead, or the NPC is not casting.
 > * **Return values:**
 >   * `Valid progress`: The function executed successfully. A spell is being cast.
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the NPC wasn't casting.
+***
 
 ##### FAI_SetCastingProgress
 > * **Description:** Change an NPC's castProgress of a spell he is casting.
@@ -55,6 +59,7 @@ dead, or the NPC is not casting.
 > * **Notes:**
 >   * Cast progress is always a positive number and will always increase while casting (even if [FAI_SetSpellCastBarInverted](./Spell-functions#fai_setspellcastbarinverted) or [FAI_SetSpellCastTimeInverted](./Spell-functions#fai_setspellcasttimeinverted) are set to true). The representation on the TextDraw is just adapted.
 >   * Instant spells don't increase the cast progress, because [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) will be called immediately after [FAI_OnStartCasting](./Casting-callbacks#fai_onstartcasting).
+***
 
 ##### FAI_GetCastingTarget
 > * **Description:** Get an NPC's casting target. This is not the same as the [NPC's target](./NPC-functions#fai_settarget).
@@ -64,6 +69,7 @@ dead, or the NPC is not casting.
 >   * `Valid target`: The function executed successfully. A spell is being cast on a player.
 >   * `INVALID_PLAYER_ID`: The function executed successfully. A spell is being cast on nobody.
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the NPC wasn't casting.
+***
 
 ##### FAI_SetCastingTarget
 > * **Description:** Change an NPC's casting target of a spell he is casting. This is not the same as the [NPC's target](./NPC-functions#fai_settarget).
@@ -74,6 +80,7 @@ dead, or the NPC is not casting.
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid npcid was given, or the NPC is dead, or the NPC is not casting, or the player is not connected (except INVALID_PLAYER_ID).
 > * **Notes:** The target doesn't have to be valid for the NPC, doesn't have to be streamed in for the NPC and doesn't have to be within the aggro range of the NPC.
+***
 
 ##### FAI_GetCastingExtraProgress
 > * **Description:** Get an NPC's casting extra progress.
@@ -82,6 +89,7 @@ dead, or the NPC is not casting.
 > * **Return values:**
 >   * `Valid extra progress`: The function executed successfully. The cast bar is being shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time).
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the cast bar was not being shown for the additional time (this includes when the NPC is still casting).
+***
 
 ##### FAI_SetCastingExtraProgress
 > * **Description:** Change an NPC's casting extra progress of a spell that is still showing for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time).
@@ -96,11 +104,13 @@ dead, or the NPC is not casting.
 > * **Notes:**
 >   * The castbar is shown a bit longer after the cast has finished. This can be changed by defining [FAI_CAST_BAR_SHOW_EXTRA_TIME](./Casting-constants#fai_cast_bar_show_extra_time) as 0.
 >   * Instant spells don't show the cast bar for an additional time, regardless of the value of FAI_CAST_BAR_SHOW_EXTRA_TIME.
+***
 
 ##### FAI_StopAllesCasting
 > * **Description:** Stops all NPCs from casting, regardless of the spell that they are casting.
 > * **Parameters:** This function has no parameters.
 > * **Return values:** This function always returns 1.
+***
 
 ##### FAI_StopAllesCastingSpell
 > * **Description:** Stops all NPCs from casting a particular spell.
@@ -109,6 +119,7 @@ dead, or the NPC is not casting.
 > * **Return values:**
 >   * `1`: All NPCs stopped casting the given spell.
 >   * `0`: An invalid spellid was given.
+***
 
 ##### FAI_StopCasting
 > * **Description:** Stops an NPC casting, regardless of the spell that is being cast.
@@ -118,6 +129,7 @@ dead, or the NPC is not casting.
 >   * `1`: If the NPC was casting, he stops casting and [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) is called with `castComplete` false.
 >   * `0`: An invalid npcid was given, or an invalid spellid was given.
 > * **Notes:** If the NPC was not casting, FAI_OnStopCasting will not be called.
+***
 
 ##### FAI_StopCastingSpell
 > * **Description:** Stops an NPC casting a particular spell.
@@ -128,6 +140,7 @@ dead, or the NPC is not casting.
 >   * `1`: If the NPC was casting the given spell, he stops casting and [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) is called with `castComplete` false.
 >   * `0`: An invalid npcid was given, or an invalid spellid was given, or the given spell is not the spell that is being cast.
 > * **Notes:** If the NPC was not casting the given spell, FAI_OnStopCasting will not be called.
+***
 
 ##### FAI_IsCasting
 > * **Description:** Checks if an NPC is casting, regardless of the spell that is being cast.
@@ -139,6 +152,7 @@ dead, or the NPC is not casting.
 > * **Notes:**
 >   * When the NPC has finished casting, but the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsCastBarExtra](#fai_iscastbarextra) instead.
 >   * If the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), the NPC isn't casting anymore!
+***
 
 ##### FAI_IsCastingSpell
 > * **Description:** Checks if an NPC is casting a particular spell.
@@ -149,6 +163,7 @@ dead, or the NPC is not casting.
 >   * `true`: The NPC is casting the given spell.
 >   * `false`: An invalid npcid was given, or an invalid spellid was given, or the NPC is not casting, or the given spell is not the spell that is being cast.
 > * **Notes:** When the NPC has finished casting, but the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsCastBarExtraForSpell](#fai_iscastbarextraforspell) instead.
+***
 
 ##### FAI_IsCastBarExtra
 > * **Description:** Checks if an NPC is showing the cast bar for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), regardless of the spell shown.
@@ -158,6 +173,7 @@ dead, or the NPC is not casting.
 >   * `true`: The NPC is showing the cast bar for the additional time.
 >   * `false`: An invalid npcid was given, or an invalid spellid was given, or the cast bar is not showing for the additional time.
 > * **Notes:** When the NPC is casting, this function will return false! Use [FAI_IsCasting](#fai_iscasting) instead.
+***
 
 ##### FAI_IsCastBarExtraForSpell
 > * **Description:** Checks if an NPC is showing the cast bar for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time) and the spell shown is a particular spell.
