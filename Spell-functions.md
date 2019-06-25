@@ -1,6 +1,6 @@
 [Home](Home) ▸ [Functions](Functions) ▸ **Spell functions**
 
-##### FAI_CreateSpell
+##### <a name="fai_createspell">FAI_CreateSpell`(name[])`</a>
 > * **Description:** Creates a spell.
 > * **Parameters:**
 >   * `name[]`: See [FAI_SetSpellName](#fai_setspellname).
@@ -19,7 +19,7 @@
 >   * `info[]`: `""`, which is an empty string. See [FAI_SetSpellInfo](#fai_setspellinfo).
 ***
 
-##### FAI_GetSpellName
+##### <a name="fai_getspellname">FAI_GetSpellName`(spellid, name[], len)`</a>
 > * **Description:** Get a spell's name.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the name of.
@@ -30,7 +30,7 @@
 >   * `-1`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_SetSpellName
+##### <a name="fai_setspellname">FAI_SetSpellName`(spellid, name[])`</a>
 > * **Description:** Set a spell's name which is displayed in a TextDraw 6.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the name of.
@@ -40,7 +40,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given, or the given name was `""` (an empty string).
 ***
 
-##### FAI_GetSpellCastTime
+##### <a name="fai_getspellcasttime">FAI_GetSpellCastTime`(spellid)`</a>
 > * **Description:** Get a spell's castTime.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the castTime of.
@@ -50,12 +50,12 @@
 >   * `-1`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_SetSpellCastTime
+##### <a name="fai_setspellcasttime">FAI_SetSpellCastTime`(spellid, castTime, bool:keepCastPercent)`</a>
 > * **Description:** Set a spell's castTime which is displayed in a TextDraw 7.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the castTime of.
 >   * `castTime`: The castTime to set. If a value < 0 was given, it will be reset to 0. If the value is 0, the spell will be instant and [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) gets called immediately with `castComplete` true.
->   * `bool:keepCastPercent `: Should any NPC that is casting this spell his [castProgress](./Casting-functions#fai_getcastingprogress) be adapted? Defaults to false.
+>   * `bool:keepCastPercent`: Should any NPC that is casting this spell his [castProgress](./Casting-functions#fai_getcastingprogress) be adapted? Defaults to false.
 >      * `true`: This will update any NPC that is casting this spell his castProgress as well so that the NPC keeps the same cast percentage. For example: castTime 500, castProgress 200, percent is 0.4 &#10132; castTime set to 1000, castProgress will change to 400, percent is still 0.4.
 >      * `false`:
 >        1. `Value >  castProgress`: This will not change the NPC's castProgress. For example: castTime 500, castProgress 200, percent is 0.4 &#10132; castTime set to 1000, castProgress is still 200, percent is now 0.2.
@@ -65,7 +65,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_GetSpellAmount
+##### <a name="fai_getspellamount">FAI_GetSpellAmount`(spellid, &Float:amount)`</a>
 > * **Description:** Get a spell's amount.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the amount of.
@@ -75,7 +75,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_SetSpellAmount
+##### <a name="fai_setspellamount">FAI_SetSpellAmount`(spellid, Float:amount)`</a>
 > * **Description:** Set a spell's amount.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the amount of.
@@ -85,7 +85,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_GetSpellCastBarColorDark
+##### <a name="fai_getspellcastbarcolordark">FAI_GetSpellCastBarColorDark`(spellid)`</a>
 > * **Description:** Get a spell's castBarColorDark.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the castBarColorDark of.
@@ -94,7 +94,7 @@
 >   * `-1`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_SetSpellCastBarColorDark
+##### <a name="fai_setspellcastbarcolordark">FAI_SetSpellCastBarColorDark`(spellid, color)`</a>
 > * **Description:** Set a spell's background color which is displayed in a TextDraw 4.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the castBarColorDark of.
@@ -104,7 +104,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_GetSpellCastBarColorLight
+##### <a name="fai_getspellcastbarcolorlight">FAI_GetSpellCastBarColorLight`(spellid)`</a>
 > * **Description:** Get a spell's castBarColorLight.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the castBarColorLight of.
@@ -113,7 +113,7 @@
 >   * `-1`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_SetSpellCastBarColorLight
+##### <a name="fai_setspellcastbarcolorlight">FAI_SetSpellCastBarColorLight`(spellid, color)`</a>
 > * **Description:** Set a spell's foreground color which is displayed in a TextDraw 5.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the castBarColorLight of.
@@ -123,7 +123,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_GetSpellCastBarInverted
+##### <a name="fai_getspellcastbarinverted">FAI_GetSpellCastBarInverted`(spellid)`</a>
 > * **Description:** Get a spell's castBarInverted.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the castBarInverted of.
@@ -132,7 +132,7 @@
 >   * `false`: CastBarInverted is false, or an invalid spellid was given.
 ***
 
-##### FAI_SetSpellCastBarInverted
+##### <a name="fai_setspellcastbarinverted">FAI_SetSpellCastBarInverted`(spellid, bool:inverted, bool:invertProgressMade)`</a>
 > * **Description:** Set wether the spell's cast bar TextDraw 5 should go from full to empty, instead of the normal empty to full.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the castBarInverted of.
@@ -146,7 +146,7 @@
 > * **Notes:** If `invertProgressMade` is true, but the cast bar was already inverted, the progress will not be changed.
 ***
 
-##### FAI_GetSpellCastTimeInverted
+##### <a name="fai_getspellcasttimeinverted">FAI_GetSpellCastTimeInverted`(spellid)`</a>
 > * **Description:** Get a spell's castTimeInverted.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the castTimeInverted of.
@@ -155,7 +155,7 @@
 >   * `false`: CastTimeInverted is false, or an invalid spellid was given.
 ***
 
-##### FAI_SetSpellCastTimeInverted
+##### <a name="fai_setspellcasttimeinverted">FAI_SetSpellCastTimeInverted`(spellid, bool:inverted, bool:invertProgressMade)`</a>
 > * **Description:** Set wether the spell's cast bar TextDraw 7 should go from [castTime](#fai_setspellcasttime) to 0, instead of the normal 0 to castTime.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the castTimeInverted of.
@@ -169,7 +169,7 @@
 > * **Notes:** If `invertProgressMade` is true, but the cast time was already inverted, the progress will not be changed.
 ***
 
-##### FAI_GetSpellCanMove
+##### <a name="fai_getspellcanmove">FAI_GetSpellCanMove`(spellid)`</a>
 > * **Description:** Get a spell's canMove.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the canMove of.
@@ -178,7 +178,7 @@
 >   * `false`: CanMove is false, or an invalid spellid was given.
 ***
 
-##### FAI_SetSpellCanMove
+##### <a name="fai_setspellcanmove">FAI_SetSpellCanMove`(spellid, bool:canMove)`</a>
 > * **Description:** Set wether an NPC can move while he is casting the spell.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the canMove of.
@@ -188,7 +188,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_GetSpellCanAttack
+##### <a name="fai_getspellcanattack">FAI_GetSpellCanAttack`(spellid)`</a>
 > * **Description:** Get a spell's canAttack.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the canAttack of.
@@ -197,7 +197,7 @@
 >   * `false`: CanAttack is false, or an invalid spellid was given.
 ***
 
-##### FAI_SetSpellCanAttack
+##### <a name="fai_setspellcanattack">FAI_SetSpellCanAttack`(spellid, bool:canAttack)`</a>
 > * **Description:** Set wether an NPC can attack while he is casting the spell.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the canAttack of.
@@ -207,7 +207,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_GetSpellInfo
+##### <a name="fai_getspellinfo">FAI_GetSpellInfo`(spellid, info[], len)`</a>
 > * **Description:** Get a spell's info.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the info of.
@@ -218,7 +218,7 @@
 >   * `-1`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_SetSpellInfo
+##### <a name="fai_setspellinfo">FAI_SetSpellInfo`(spellid, info[])`</a>
 > * **Description:** Set a spell's info.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to set the info of.
@@ -228,7 +228,7 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_DestroySpell
+##### <a name="fai_destroyspell">FAI_DestroySpell`(spellid)`</a>
 > * **Description:** Destroys a spell that was created using one of the [FAI_CreateSpell](#fai_createspellfull) functions.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to destroy.
@@ -237,13 +237,13 @@
 >   * `0`: The function failed to execute. An invalid spellid was given.
 ***
 
-##### FAI_DestroyAllSpells
+##### <a name="fai_destroyallspells">FAI_DestroyAllSpells`()`</a>
 > * **Description:** Destroys all spells that were created using one of the [FAI_CreateSpell](#fai_createspellfull) functions. This function gets executed automatically when [OnFilterScriptExit](http://wiki.sa-mp.com/wiki/OnFilterScriptExit) is called, if the include is included in a filterscript, or when [OnGameModeExit](http://wiki.sa-mp.com/wiki/OnGameModeExit) is called, if the include is included in a gamemode.
 > * **Parameters:** This function has no parameters.
 > * **Return values:** This function always returns 1.
 ***
 
-##### FAI_IsValidSpell
+##### <a name="fai_isvalidspell">FAI_IsValidSpell`(spellid)`</a>
 > * **Description:** Checks if a spell is created.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to check.
@@ -252,7 +252,7 @@
 >   * `false`: The spell is not created, or a spellid < 0 was given, or a spellid > = [FAI_MAX_SPELLS](./Spell-constants#fai_max_spells) was given.
 ***
 
-##### FAI_SpellToString
+##### <a name="fai_spelltostring">FAI_SpellToString`(spellid, string[], len, bool:allowDefaultColors)`</a>
 > * **Description:** Get a spell's name + info.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell to get the name + info of.
