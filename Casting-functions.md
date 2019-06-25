@@ -1,6 +1,6 @@
 [Home](Home) ▸ [Functions](Functions) ▸ **Casting functions**
 
-##### FAI_StartCastingSpell
+##### <a name="fai_startcastingspell">FAI_StartCastingSpell`(npcid, spellid, targetid)`</a>
 > * **Description:** Start an NPC casting a spell.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to start the cast of.
@@ -12,7 +12,7 @@
 > * **Notes:** The spell will not be replaced when another spell is currently being cast. Use [FAI_StopCasting](#fai_stopcasting) first or [FAI_SetCastingSpell](#fai_setcastingspell) instead. The spell will be replaced when the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time).
 ***
 
-##### FAI_GetCastingSpell
+##### <a name="fai_getcastingspell">FAI_GetCastingSpell`(npcid)`</a>
 > * **Description:** Get an NPC's casting spell.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the casting spell of.
@@ -21,7 +21,7 @@
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the NPC wasn't casting.
 ***
 
-##### FAI_SetCastingSpell
+##### <a name="fai_setcastingspell">FAI_SetCastingSpell`(npcid, spellid, bool:keepCastPercent)`</a>
 > * **Description:** Replace a NPC's spell he is casting, with another spell. The [casting target](#fai_getcastingtarget) doesn't change.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the casting spell of.
@@ -37,7 +37,7 @@
 dead, or the NPC is not casting.
 ***
 
-##### FAI_GetCastingProgress
+##### <a name="fai_getcastingprogress">FAI_GetCastingProgress`(npcid)`</a>
 > * **Description:** Get a NPC's casting progress.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the casting progress of.
@@ -46,7 +46,7 @@ dead, or the NPC is not casting.
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the NPC wasn't casting.
 ***
 
-##### FAI_SetCastingProgress
+##### <a name="fai_setcastingprogress">FAI_SetCastingProgress`(npcid, progress)`</a>
 > * **Description:** Change an NPC's castProgress of a spell he is casting.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the castProgress of.
@@ -61,7 +61,7 @@ dead, or the NPC is not casting.
 >   * Instant spells don't increase the cast progress, because [FAI_OnStopCasting](./Casting-callbacks#fai_onstopcasting) will be called immediately after [FAI_OnStartCasting](./Casting-callbacks#fai_onstartcasting).
 ***
 
-##### FAI_GetCastingTarget
+##### <a name="fai_getcastingtarget">FAI_GetCastingTarget`(npcid)`</a>
 > * **Description:** Get an NPC's casting target. This is not the same as the [NPC's target](./NPC-functions#fai_settarget).
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the casting target of.
@@ -71,7 +71,7 @@ dead, or the NPC is not casting.
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the NPC wasn't casting.
 ***
 
-##### FAI_SetCastingTarget
+##### <a name="fai_setcastingtarget">FAI_SetCastingTarget`(npcid, targetid)`</a>
 > * **Description:** Change an NPC's casting target of a spell he is casting. This is not the same as the [NPC's target](./NPC-functions#fai_settarget).
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the casting target of.
@@ -82,7 +82,7 @@ dead, or the NPC is not casting.
 > * **Notes:** The target doesn't have to be valid for the NPC, doesn't have to be streamed in for the NPC and doesn't have to be within the aggro range of the NPC.
 ***
 
-##### FAI_GetCastingExtraProgress
+##### <a name="fai_getcastingextraprogress">FAI_GetCastingExtraProgress`(npcid)`</a>
 > * **Description:** Get an NPC's casting extra progress.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the casting extra progress of.
@@ -91,7 +91,7 @@ dead, or the NPC is not casting.
 >   * `-1`: The function failed to execute. An invalid npcid was given, or the cast bar was not being shown for the additional time (this includes when the NPC is still casting).
 ***
 
-##### FAI_SetCastingExtraProgress
+##### <a name="fai_setcastingextraprogress">FAI_SetCastingExtraProgress`(npcid, progress)`</a>
 > * **Description:** Change an NPC's casting extra progress of a spell that is still showing for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time).
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the casting extra progress of.
@@ -106,13 +106,13 @@ dead, or the NPC is not casting.
 >   * Instant spells don't show the cast bar for an additional time, regardless of the value of FAI_CAST_BAR_SHOW_EXTRA_TIME.
 ***
 
-##### FAI_StopAllesCasting
+##### <a name="fai_stopallescasting">FAI_StopAllesCasting`()`</a>
 > * **Description:** Stops all NPCs from casting, regardless of the spell that they are casting.
 > * **Parameters:** This function has no parameters.
 > * **Return values:** This function always returns 1.
 ***
 
-##### FAI_StopAllesCastingSpell
+##### <a name="fai_stopallescastingspell">FAI_StopAllesCastingSpell`(spellid)`</a>
 > * **Description:** Stops all NPCs from casting a particular spell.
 > * **Parameters:**
 >   * `spellid`: The ID of the spell that should stop being cast by all NPCs (if they are casting it).
@@ -121,7 +121,7 @@ dead, or the NPC is not casting.
 >   * `0`: An invalid spellid was given.
 ***
 
-##### FAI_StopCasting
+##### <a name="fai_stopcasting">FAI_StopCasting`(npcid)`</a>
 > * **Description:** Stops an NPC casting, regardless of the spell that is being cast.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC that should stop casting (if he is casting).
@@ -131,7 +131,7 @@ dead, or the NPC is not casting.
 > * **Notes:** If the NPC was not casting, FAI_OnStopCasting will not be called.
 ***
 
-##### FAI_StopCastingSpell
+##### <a name="fai_stopcastingspell">FAI_StopCastingSpell`(npcid, spellid)`</a>
 > * **Description:** Stops an NPC casting a particular spell.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC that should stop casting (if he is casting).
@@ -142,7 +142,7 @@ dead, or the NPC is not casting.
 > * **Notes:** If the NPC was not casting the given spell, FAI_OnStopCasting will not be called.
 ***
 
-##### FAI_IsCasting
+##### <a name="fai_iscasting">FAI_IsCasting`(npcid)`</a>
 > * **Description:** Checks if an NPC is casting, regardless of the spell that is being cast.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to check.
@@ -154,7 +154,7 @@ dead, or the NPC is not casting.
 >   * If the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), the NPC isn't casting anymore!
 ***
 
-##### FAI_IsCastingSpell
+##### <a name="fai_iscastingspell">FAI_IsCastingSpell`(npcid, spellid)`</a>
 > * **Description:** Checks if an NPC is casting a particular spell.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to check.
@@ -165,7 +165,7 @@ dead, or the NPC is not casting.
 > * **Notes:** When the NPC has finished casting, but the cast bar is still shown for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), this function will return false! Use [FAI_IsCastBarExtraForSpell](#fai_iscastbarextraforspell) instead.
 ***
 
-##### FAI_IsCastBarExtra
+##### <a name="fai_iscastbarextra">FAI_IsCastBarExtra`(npcid)`</a>
 > * **Description:** Checks if an NPC is showing the cast bar for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time), regardless of the spell shown.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to check.
@@ -175,7 +175,7 @@ dead, or the NPC is not casting.
 > * **Notes:** When the NPC is casting, this function will return false! Use [FAI_IsCasting](#fai_iscasting) instead.
 ***
 
-##### FAI_IsCastBarExtraForSpell
+##### <a name="fai_iscastbarextraforspell">FAI_IsCastBarExtraForSpell`(npcid, spellid)`</a>
 > * **Description:** Checks if an NPC is showing the cast bar for the [additional time](./Casting-constants#fai_cast_bar_show_extra_time) and the spell shown is a particular spell.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to check.
