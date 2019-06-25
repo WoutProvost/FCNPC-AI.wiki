@@ -17,6 +17,7 @@
 >   * `bool:canMove`: false. See [FAI_SetSpellCanMove](#fai_setspellcanmove).
 >   * `bool:canAttack`: false. See [FAI_SetSpellCanAttack](#fai_setspellcanattack).
 >   * `info[]`: `""`, which is an empty string. See [FAI_SetSpellInfo](#fai_setspellinfo).
+***
 
 ##### FAI_GetSpellName
 > * **Description:** Get a spell's name.
@@ -27,6 +28,7 @@
 > * **Return values:**
 >   * `Name length`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_SetSpellName
 > * **Description:** Set a spell's name which is displayed in a TextDraw 6.
@@ -36,6 +38,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given, or the given name was `""` (an empty string).
+***
 
 ##### FAI_GetSpellCastTime
 > * **Description:** Get a spell's castTime.
@@ -45,6 +48,7 @@
 >   * `CastTime >  0`: The function executed successfully. The spell is not instant.
 >   * `CastTime == 0`: The function executed successfully. The spell is instant.
 >   * `-1`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_SetSpellCastTime
 > * **Description:** Set a spell's castTime which is displayed in a TextDraw 7.
@@ -59,6 +63,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_GetSpellAmount
 > * **Description:** Get a spell's amount.
@@ -68,6 +73,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_SetSpellAmount
 > * **Description:** Set a spell's amount.
@@ -77,6 +83,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_GetSpellCastBarColorDark
 > * **Description:** Get a spell's castBarColorDark.
@@ -85,6 +92,7 @@
 > * **Return values:**
 >   * `Valid color`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_SetSpellCastBarColorDark
 > * **Description:** Set a spell's background color which is displayed in a TextDraw 4.
@@ -94,6 +102,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_GetSpellCastBarColorLight
 > * **Description:** Get a spell's castBarColorLight.
@@ -102,6 +111,7 @@
 > * **Return values:**
 >   * `Valid color`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_SetSpellCastBarColorLight
 > * **Description:** Set a spell's foreground color which is displayed in a TextDraw 5.
@@ -111,6 +121,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_GetSpellCastBarInverted
 > * **Description:** Get a spell's castBarInverted.
@@ -119,6 +130,7 @@
 > * **Return values: (bool)**
 >   * `true`: CastBarInverted is true.
 >   * `false`: CastBarInverted is false, or an invalid spellid was given.
+***
 
 ##### FAI_SetSpellCastBarInverted
 > * **Description:** Set wether the spell's cast bar TextDraw 5 should go from full to empty, instead of the normal empty to full.
@@ -132,6 +144,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
 > * **Notes:** If `invertProgressMade` is true, but the cast bar was already inverted, the progress will not be changed.
+***
 
 ##### FAI_GetSpellCastTimeInverted
 > * **Description:** Get a spell's castTimeInverted.
@@ -140,6 +153,7 @@
 > * **Return values: (bool)**
 >   * `true`: CastTimeInverted is true.
 >   * `false`: CastTimeInverted is false, or an invalid spellid was given.
+***
 
 ##### FAI_SetSpellCastTimeInverted
 > * **Description:** Set wether the spell's cast bar TextDraw 7 should go from [castTime](#fai_setspellcasttime) to 0, instead of the normal 0 to castTime.
@@ -153,6 +167,7 @@
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
 > * **Notes:** If `invertProgressMade` is true, but the cast time was already inverted, the progress will not be changed.
+***
 
 ##### FAI_GetSpellCanMove
 > * **Description:** Get a spell's canMove.
@@ -161,6 +176,7 @@
 > * **Return values: (bool)**
 >   * `true`: CanMove is true.
 >   * `false`: CanMove is false, or an invalid spellid was given.
+***
 
 ##### FAI_SetSpellCanMove
 > * **Description:** Set wether an NPC can move while he is casting the spell.
@@ -170,6 +186,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_GetSpellCanAttack
 > * **Description:** Get a spell's canAttack.
@@ -178,6 +195,7 @@
 > * **Return values: (bool)**
 >   * `true`: CanAttack is true.
 >   * `false`: CanAttack is false, or an invalid spellid was given.
+***
 
 ##### FAI_SetSpellCanAttack
 > * **Description:** Set wether an NPC can attack while he is casting the spell.
@@ -187,6 +205,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_GetSpellInfo
 > * **Description:** Get a spell's info.
@@ -197,6 +216,7 @@
 > * **Return values:**
 >   * `Info length`: The function executed successfully.
 >   * `-1`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_SetSpellInfo
 > * **Description:** Set a spell's info.
@@ -206,6 +226,7 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_DestroySpell
 > * **Description:** Destroys a spell that was created using one of the [FAI_CreateSpell](#fai_createspellfull) functions.
@@ -214,11 +235,13 @@
 > * **Return values:**
 >   * `1`: The function executed successfully.
 >   * `0`: The function failed to execute. An invalid spellid was given.
+***
 
 ##### FAI_DestroyAllSpells
 > * **Description:** Destroys all spells that were created using one of the [FAI_CreateSpell](#fai_createspellfull) functions. This function gets executed automatically when [OnFilterScriptExit](http://wiki.sa-mp.com/wiki/OnFilterScriptExit) is called, if the include is included in a filterscript, or when [OnGameModeExit](http://wiki.sa-mp.com/wiki/OnGameModeExit) is called, if the include is included in a gamemode.
 > * **Parameters:** This function has no parameters.
 > * **Return values:** This function always returns 1.
+***
 
 ##### FAI_IsValidSpell
 > * **Description:** Checks if a spell is created.
@@ -227,6 +250,7 @@
 > * **Return values: (bool)**
 >   * `true`: The spell is created.
 >   * `false`: The spell is not created, or a spellid < 0 was given, or a spellid > = [FAI_MAX_SPELLS](./Spell-constants#fai_max_spells) was given.
+***
 
 ##### FAI_SpellToString
 > * **Description:** Get a spell's name + info.
