@@ -1,6 +1,6 @@
 [Home](Home) ▸ [Functions](Functions) ▸ **NPC functions**
 
-##### FAI_Create
+##### <a name="fai_create">FAI_Create`(name[])`</a>
 > * **Description:** Creates an NPC.
 > * **Parameters:**
 >   * `name[]`: The playername the NPC should have. See [SetPlayerName](http://wiki.sa-mp.com/wiki/SetPlayerName) for any restrictions.
@@ -34,7 +34,7 @@
 >   * `behaviour`: [FAI_BEHAVIOUR_NEUTRAL](./Behaviours#fai_behaviour_neutral). See [FAI_SetBehaviour](#fai_setbehaviour) false.
 ***
 
-##### FAI_GetFullName
+##### <a name="fai_getfullname">FAI_GetFullName`(npcid, name[], len)`</a>
 > * **Description:** Get an NPC's fullName.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the fullName of.
@@ -45,7 +45,7 @@
 >   * `-1`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetFullName
+##### <a name="fai_setfullname">FAI_SetFullName`(npcid, name[])`</a>
 > * **Description:** Set an NPC's fullName which is displayed in TextDraw 3.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the fullName of.
@@ -55,7 +55,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_GetMapiconInfo
+##### <a name="fai_getmapiconinfo">FAI_GetMapiconInfo`(npcid, &iconid, &iconMarker, &iconColor, &iconStyle)`</a>
 > * **Description:** Get an NPC's iconid, iconMarker, iconColor and iconStyle.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the mapiconInfo of.
@@ -68,7 +68,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetMapiconInfo
+##### <a name="fai_setmapiconinfo">FAI_SetMapiconInfo`(npcid, iconid, iconMarker, iconColor, iconStyle)`</a>
 > * **Description:** Set an NPC's iconid, iconMarker, iconColor and iconStyle which will display on the map at the NPCs position. See [SetPlayerMapIcon](http://wiki.sa-mp.com/wiki/SetPlayerMapIcon). If [INVALID_ICON_ID](./Critical-constants) is used, no mapicon will display and the other values will be ignored.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the mapiconInfo of.
@@ -81,7 +81,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_GetMaxHealth
+##### <a name="fai_getmaxhealth">FAI_GetMaxHealth`(npcid, &Float:health)`</a>
 > * **Description:** Get an NPC's maxHealth.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the maxHealth of.
@@ -91,7 +91,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetMaxHealth
+##### <a name="fai_setmaxhealth">FAI_SetMaxHealth`(npcid, Float:health)`</a>
 > * **Description:** Set an NPC's maxHealth.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the maxHealth of.
@@ -102,7 +102,7 @@
 > * **Notes:** When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 ***
 
-##### FAI_GetDisplayRange
+##### <a name="fai_getdisplayrange">FAI_GetDisplayRange`(npcid, &Float:range)`</a>
 > * **Description:** Get an NPC's displayRange.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the displayRange of.
@@ -112,7 +112,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetDisplayRange
+##### <a name="fai_setdisplayrange">FAI_SetDisplayRange`(npcid, Float:range)`</a>
 > * **Description:** Set the range at which the NPC's TextDraws should appear for a player.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the displayRange of.
@@ -127,7 +127,7 @@
 >   * If you don't want to show an NPC's textdraws at all, set that NPC's displayRange to 0.0.
 ***
 
-##### FAI_GetAggroRange
+##### <a name="fai_getaggrorange">FAI_GetAggroRange`(npcid, &Float:range)`</a>
 > * **Description:** Get an NPC's aggroRange.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the aggroRange of.
@@ -137,7 +137,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetAggroRange
+##### <a name="fai_setaggrorange">FAI_SetAggroRange`(npcid, Float:range)`</a>
 > * **Description:** Set the range at which a player [aggros](./NPC-callbacks#fai_onplayergetaggro) the NPC.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the aggroRange of.
@@ -150,7 +150,7 @@
 >   * The aggroRange is different from the [ranged](#fai_setrangedattackinfo) and [melee](#fai_setmeleeattackinfo) attack ranges.
 ***
 
-##### FAI_GetDisplayIfDead
+##### <a name="fai_getdisplayifdead">FAI_GetDisplayIfDead`(npcid)`</a>
 > * **Description:** Get an NPC's displayIfDead.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the displayIfDead of.
@@ -160,7 +160,7 @@
 >   * `-1`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetDisplayIfDead
+##### <a name="fai_setdisplayifdead">FAI_SetDisplayIfDead`(npcid, bool:displayIfDead)`</a>
 > * **Description:** Set wether the NPC's TextDraws and mapicon should keep being shown to players when the NPC is dead.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the displayIfDead of.
@@ -171,7 +171,7 @@
 > * **Notes:** Setting this option to true has no effect if the NPC's [displayRange](#fai_getdisplayrange) is 0.
 ***
 
-##### FAI_GetCurrentHealth
+##### <a name="fai_getcurrenthealth">FAI_GetCurrentHealth`(npcid, &Float:health)`</a>
 > * **Description:** Get an NPC's currentHealth.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the currentHealth of.
@@ -181,7 +181,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetCurrentHealth
+##### <a name="fai_setcurrenthealth">FAI_SetCurrentHealth`(npcid, Float:health)`</a>
 > * **Description:** Set an NPC's currentHealth which is displayed in TextDraw 2 and represented by the TextDraw 0 health bar.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the currentHealth of.
@@ -192,7 +192,7 @@
 > * **Notes:** When using very large values like >= 2 billion, bugs can occur due to [overflow](https://en.wikipedia.org/wiki/Arithmetic_overflow).
 ***
 
-##### FAI_GetTarget
+##### <a name="fai_gettarget">FAI_GetTarget`(npcid)`</a>
 > * **Description:** Get an NPC's target.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the target of.
@@ -202,7 +202,7 @@
 >   * `-1`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetTarget
+##### <a name="fai_settarget">FAI_SetTarget`(npcid, playerid)`</a>
 > * **Description:** Set NPC's target which he will move to and attack.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the target of.
@@ -212,7 +212,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given, or old target was equal to the new target, or the player was invalid for the NPC, or the player was not streamed in for the NPC.
 ***
 
-##### FAI_GetMoveInfo
+##### <a name="fai_getmoveinfo">FAI_GetMoveInfo`(npcid, &type, &Float:speed, &bool:useMapAndreas, &Float:radius, &bool:setAngle)`</a>
 > * **Description:** Get an NPC's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the moveInfo of.
@@ -226,7 +226,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetMoveInfo
+##### <a name="fai_setmoveinfo">FAI_SetMoveInfo`(npcid, type, Float:speed, bool:useMapAndreas, Float:radius, bool:setAngle)`</a>
 > * **Description:** Set an NPC's moveType, moveSpeed, moveUseMapAndreas, moveRadius and moveSetAngle which will determine his movement settings. See [FCNPC_GoToPlayer](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the moveInfo of.
@@ -241,7 +241,7 @@
 > * **Notes:** If `useMapAndreas` is true, MapAndreas must be initialized with [MapAndreas_Init](http://forum.sa-mp.com/showthread.php?t=275492) and the plugin address must be passed to FCNPC with [FCNPC_InitMapAndreas](https://github.com/ziggi/FCNPC) to take effect.
 ***
 
-##### FAI_GetRangedAttackInfo
+##### <a name="fai_getrangedattackinfo">FAI_GetRangedAttackInfo`(npcid, &Float:range, &delay, &bool:setAngle)`</a>
 > * **Description:** Get an NPC's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the rangedAttackInfo of.
@@ -253,7 +253,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetRangedAttackInfo
+##### <a name="fai_setrangedattackinfo">FAI_SetRangedAttackInfo`(npcid, Float:range, delay, bool:setAngle)`</a>
 > * **Description:** Set an NPC's rangedAttackRange, rangedAttackDelay and rangedAttackSetAngle which will determine his ranged attack settings. See [FCNPC_AimAtPlayer](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the rangedAttackInfo of.
@@ -266,7 +266,7 @@
 > * **Notes:** The rangedAttackRange is different from the [aggro](#fai_setaggrorange) range.
 ***
 
-##### FAI_GetMeleeAttackInfo
+##### <a name="fai_getmeleeattackinfo">FAI_GetMeleeAttackInfo`(npcid, &Float:range, &delay, &bool:useFightStyle)`</a>
 > * **Description:** Get an NPC's meleeAttackRange, meleeAttackDelay and useFightStyle.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the meleeAttackInfo of.
@@ -278,7 +278,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetMeleeAttackInfo
+##### <a name="fai_setmeleeattackinfo">FAI_SetMeleeAttackInfo`(npcid, Float:range, delay, bool:useFightStyle)`</a>
 > * **Description:** Set an NPC's meleeAttackRange, meleeAttackDelay and useFightStyle which will determine his melee attack settings. See [FCNPC_MeleeAttack](https://github.com/Open-GTO/FCNPC#natives).
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the meleeAttackInfo of.
@@ -293,7 +293,7 @@
 >   * The meleeAttackRange is different from the [aggro](#fai_setaggrorange) range.
 ***
 
-##### FAI_GetAllowNPCTargets
+##### <a name="fai_getallownpctargets">FAI_GetAllowNPCTargets`(npcid)`</a>
 > * **Description:** Get an NPC's allowNPCTargets.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the allowNPCTargets of.
@@ -303,7 +303,7 @@
 >   * `-1`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetAllowNPCTargets
+##### <a name="fai_setallownpctargets">FAI_SetAllowNPCTargets`(npcid, bool:allowNPCTargets)`</a>
 > * **Description:** Set wether the NPC can target NPC's.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the allowNPCTargets of.
@@ -313,7 +313,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_GetBehaviour
+##### <a name="fai_getbehaviour">FAI_GetBehaviour`(npcid)`</a>
 > * **Description:** Get an NPC's behaviour.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the behaviour of.
@@ -322,7 +322,7 @@
 >   * `-1`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_SetBehaviour
+##### <a name="fai_setbehaviour">FAI_SetBehaviour`(npcid, behaviour)`</a>
 > * **Description:** Set wether the NPC will attack on sight, on damage or not at all.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to set the behaviour of.
@@ -332,7 +332,7 @@
 >   * `0`: The function failed to execute. An invalid npcid was given, or an invalid behaviour was given.
 ***
 
-##### FAI_DestroyNPC
+##### <a name="fai_destroynpc">FAI_DestroyNPC`(npcid)`</a>
 > * **Description:** Destroys an NPC that was created using one of the [FAI_Create](#fai_create) functions.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to destroy.
@@ -341,13 +341,13 @@
 >   * `0`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_DestroyAll
+##### <a name="fai_destroyall">FAI_DestroyAll`()`</a>
 > * **Description:** Destroys all NPCs that were created using one of the [FAI_Create](#fai_create) functions. This function gets executed automatically when [OnFilterScriptExit](http://wiki.sa-mp.com/wiki/OnFilterScriptExit) is called, if the include is included in a filterscript, or when [OnGameModeExit](http://wiki.sa-mp.com/wiki/OnGameModeExit) is called, if the include is included in a gamemode.
 > * **Parameters:** This function has no parameters.
 > * **Return values:** This function always returns 1.
 ***
 
-##### FAI_IsValidForPlayer
+##### <a name="fai_isvalidforplayer">FAI_IsValidForPlayer`(playerid, npcid)`</a>
 > * **Description:** Checks if a player is valid for an NPC.
 > * **Parameters:**
 >   * `playerid`: The ID of the player to check if he is valid for the NPC.
@@ -357,7 +357,7 @@
 >   * `false`: The player is not valid for the NPC.
 ***
 
-##### FAI_IsPlayerInDisplayRange
+##### <a name="fai_isplayerindisplayrange">FAI_IsPlayerInDisplayRange`(playerid, npcid)`</a>
 > * **Description:** Checks if a player is in the [displayRange](#fai_getdisplayrange) of an NPC.
 > * **Parameters:**
 >   * `playerid`: The ID of the player to check.
@@ -367,7 +367,7 @@
 >   * `false`: The player is not in the displayRange, or the player is not connected or the NPC is not valid or the player is not valid for the NPC.
 ***
 
-##### FAI_IsPlayerInAggroRange
+##### <a name="fai_isplayerinaggrorange">FAI_IsPlayerInAggroRange`(playerid, npcid)`</a>
 > * **Description:** Checks if a player is in the [aggroRange](#fai_getaggrorange) of an NPC.
 > * **Parameters:**
 >   * `playerid`: The ID of the player to check.
@@ -377,7 +377,7 @@
 >   * `false`: The player is not in the aggroRange , or the player is not connected or the NPC is not valid or the player is not valid for the NPC.
 ***
 
-##### FAI_HasMeleeWeapons
+##### <a name="fai_hasmeleeweapons">FAI_HasMeleeWeapons`(npcid)`</a>
 > * **Description:** Checks if an NPC currently has a [melee weapon](http://wiki.sa-mp.com/wiki/Weapons) equipped.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to check.
@@ -386,7 +386,7 @@
 >   * `false`: The NPC has no melee weapon equipped. Or an invalid npcid was given.
 ***
 
-##### FAI_GetTextDraw
+##### <a name="fai_gettextdraw">FAI_GetTextDraw`(npcid, textdraw)`</a>
 > * **Description:** Get one of an NPC's TextDraw IDs.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the TextDraw of.
@@ -396,7 +396,7 @@
 >   * `Text:INVALID_TEXT_DRAW`: The function failed to execute. An invalid npcid was given, or a textdraw < 0 was given, or a textdraw > = [FAI_MAX_TEXTDRAWS](./Critical-constants) was given.
 ***
 
-##### FAI_GetCurrentHealthPercent
+##### <a name="fai_getcurrenthealthpercent">FAI_GetCurrentHealthPercent`(npcid)`</a>
 > * **Description:** Get an NPC's currentHealthPercent which is displayed in TextDraw 1. This will be different from just using `currentHealth / maxHealth * 100`, because `floatround_ceil` is used for various reasons.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to get the currentHealthPercent of.
@@ -405,7 +405,7 @@
 >   * `-1`: The function failed to execute. An invalid npcid was given.
 ***
 
-##### FAI_Damage
+##### <a name="fai_damage">FAI_Damage`(npcid, damagerid, Float:amount)`</a>
 > * **Description:** Damage an NPC.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to damage.
@@ -417,7 +417,7 @@
 > * **Notes:** Internally, there will be checked if the NPC's interior is equal to the players's interior, because the NPC is visible and thus damagable in other interiors.
 ***
 
-##### FAI_Heal
+##### <a name="fai_heal">FAI_Heal`(npcid, healerid, Float:amount)`</a>
 > * **Description:** Heal an NPC.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to heal.
@@ -428,7 +428,7 @@
 >   * `0`: The NPC didn't heal fully, or the NPC is not valid, or the healerid is not connected, or the NPC is dead.
 ***
 
-##### FAI_IsEncounterStarted
+##### <a name="fai_isencounterstarted">FAI_IsEncounterStarted`(npcid)`</a>
 > * **Description:** Checks if an NPC encounter is [started](./NPC-callbacks#fai_onencounterstart).
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to check the encounter state of.
@@ -437,7 +437,7 @@
 >   * `false`: The NPC's encounter has not been started. Or an invalid npcid was given.
 ***
 
-##### FAI_StopEncounter
+##### <a name="fai_stopencounter">FAI_StopEncounter`(npcid)`</a>
 > * **Description:** Stop an encounter of an NPC.
 > * **Parameters:**
 >   * `npcid`: The ID of the NPC to stop the encounter of.
