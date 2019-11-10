@@ -6,4 +6,4 @@ The threat system is based on the one used in World of Warcraft. Documentation o
 - The **target** is not necessarily the player with the most threat. When player0 is the target, player1 must do more than just exceed the threat of player0. For player1 to become the target, he must exceed **130%** of player0's threat.
 - There is no threat associated with **body-pulling**. The NPC just targets the player without the player generating threat.
 - Since 2 or more players can have the same threat value, the player with the **lowest ID** will have precedence.
-- When using a potential **taunt** ability, the taunting player should be given as much threat as the target. This means that there could be a player3 who has more threat than the target, due to 130% needed, that could easily overaggro the taunting player.
+- When using a potential **taunt** ability, the taunting player should be given as much threat as the target. This means that there could be a player2 who has more threat than the target, due to 130% needed, that could easily overaggro the taunting player.
