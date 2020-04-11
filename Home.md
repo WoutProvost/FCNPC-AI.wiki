@@ -14,6 +14,6 @@ Questions can be asked in the [forum thread](http://forum.sa-mp.com/showthread.p
 The latest version can be found on the [releases page](../releases).
 
 ## Installation
-* Put the `FAI.inc` file in the `pawno/include` folder.
-* Put `#include <FAI>` in the filterscript/gamemode you want to use the include in.
-* Any [redefinitions](./Constants) should be put before `#include <FAI>`.
+* Put the `FCNPC-AI.inc` file in the `pawno/include` folder.
+* Put `#include <FCNPC-AI>` in the filterscript/gamemode you want to use the include in.
+* Any [redefinitions](./Constants) should be put before `#include <FCNPC-AI>`.
