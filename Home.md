@@ -19,7 +19,7 @@ The latest version can be found on the [releases page](../releases).
 * Any [redefinitions](./Constants) should be put before `#include <FCNPC-AI>`.
 
 ## Special thanks
-Many people have (indirectly) contributed to make this system possible:	
+Many people have (indirectly) contributed to make this system possible:
 - [OrMisicL](https://forum.sa-mp.com/member.php?u=197901) and [ZiGGi](https://forum.sa-mp.com/member.php?u=36935) (and any others who worked on this awesome plugin) for the [FCNPC](https://github.com/ziggi/FCNPC) plugin.	
 - [Incognito](https://forum.sa-mp.com/member.php?u=925) for the [streamer](https://github.com/samp-incognito/samp-streamer-plugin) plugin used in (some of) the example scripts.	
 - SA-MP team for [SA-MP](https://www.sa-mp.com) and the server package.	
